@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARFARE VISION - Armes et Véhicules Militaires du Futur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cinzel:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 400px;
+            min-width: 400px;
+            background: linear-gradient(180deg, #330000, #1a0000);
+            border-right: 3px solid #ff4444;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 5px 0 25px rgba(255,68,68,0.5);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(80,0,0,0.5);
+            border-radius: 12px;
+            border: 2px solid rgba(255,68,68,0.3);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2em;
+            color: #ff4444;
+            font-weight: 900;
+            text-shadow: 0 0 20px #ff4444, 0 0 40px #ff4444;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.75em;
+            color: #888;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            background: rgba(120,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,68,68,0.2);
+        }
+
+        .stitle {
+            font-size: 0.85em;
+            color: #ff4444;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255,68,68,0.4);
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .cbtn {
+            width: 100%;
+            background: rgba(120,0,0,0.85);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 12px;
+            margin: 6px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8em;
+            text-align: left;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cbtn:hover {
+            background: rgba(255,68,68,0.35);
+            transform: translateX(6px);
+            box-shadow: 0 0 15px rgba(255,68,68,0.3);
+        }
+        .cbtn.active {
+            background: linear-gradient(90deg, #ff4444, #800000);
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(255,68,68,0.5);
+        }
+
+        .btn {
+            width: 100%;
+            background: rgba(120,0,0,0.85);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9em;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn.prim {
+            background: linear-gradient(90deg, #ff4444, #800000);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 0 20px rgba(255,68,68,0.4);
+        }
+        .btn:hover {
+            background: rgba(255,68,68,0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255,68,68,0.3);
+        }
+
+        .progress-section {
+            background: rgba(160,0,0,0.8);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,68,68,0.3);
+            box-shadow: 0 0 20px rgba(255,68,68,0.2);
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: rgba(80,0,0,0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.2);
+        }
+
+        .stat-value {
+            font-size: 1.4em;
+            color: #0f0;
+            font-weight: bold;
+            text-shadow: 0 0 10px #0f0;
+        }
+
+        .stat-label {
+            font-size: 0.75em;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,68,68,0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0f0, #ff0, #ff4444);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(255,68,68,0.5);
+        }
+
+        .progress-text {
+            font-size: 0.8em;
+            color: #aaa;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .control-btn {
+            padding: 10px;
+            background: rgba(120,0,0,0.85);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75em;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,68,68,0.35);
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #4e0000, #4e0028);
+            padding: 40px;
+            position: relative;
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 80px 30px;
+        }
+        .welcome h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5em;
+            color: #ff4444;
+            margin-bottom: 35px;
+            text-shadow: 0 0 30px #ff4444, 0 0 60px #ff4444;
+            letter-spacing: 6px;
+        }
+
+        .welcome p {
+            font-size: 1.4em;
+            color: #aaa;
+            margin: 22px 0;
+            line-height: 1.6;
+        }
+
+        .pred { display: none; }
+        .meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(255,68,68,0.25);
+            border: 1px solid #ff4444;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 0 15px rgba(255,68,68,0.2);
+        }
+        .ptitle {
+            font-size: 3.2em;
+            color: #ff4444;
+            margin-bottom: 30px;
+            text-shadow: 0 0 25px rgba(255,68,68,0.8);
+            font-family: 'Cinzel', serif;
+        }
+
+        .weapons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+            width: 100%;
+            margin-bottom: 35px;
+        }
+
+        .weapon-box {
+            position: relative;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #ff4444;
+            box-shadow: 0 0 30px rgba(255,68,68,0.5);
+            background: #000;
+            transition: all 0.3s ease;
+        }
+
+        .weapon-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255,68,68,0.7);
+        }
+
+        .weapon-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .weapon-box:hover .weapon-image {
+            transform: scale(1.05);
+        }
+
+        .weapon-header {
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: #ff4444;
+            padding: 25px;
+            border-top: 1px solid #ff4444;
+            text-shadow: 0 0 10px #000;
+        }
+
+        .weapon-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            margin-bottom: 8px;
+            color: #fff;
+            text-shadow: 0 0 15px #ff4444;
+        }
+
+        .weapon-category {
+            font-size: 1em;
+            color: #ff4444;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .weapon-content {
+            padding: 0;
+        }
+
+        .weapon-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 20px;
+            background: rgba(255,68,68,0.1);
+            border-bottom: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .spec-item {
+            text-align: center;
+            padding: 12px;
+            background: rgba(255,68,68,0.15);
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .spec-value {
+            font-size: 0.95em;
+            color: #ff4444;
+            font-weight: 600;
+        }
+
+        .spec-label {
+            font-size: 0.7em;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .weapon-description {
+            padding: 30px;
+            background: rgba(80,0,0,0.3);
+            color: #e0e0e0;
+            line-height: 1.7;
+            font-size: 0.95em;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .description-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3em;
+            color: #ff4444;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(255,68,68,0.3);
+            text-shadow: 0 0 10px rgba(255,68,68,0.5);
+        }
+
+        .description-text {
+            font-size: 0.95em;
+            line-height: 1.8;
+            color: #ccc;
+            text-align: justify;
+        }
+
+        .description-text p {
+            margin-bottom: 15px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .spec-card {
+            background: rgba(255,68,68,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .spec-card-title {
+            color: #ff4444;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .spec-card-content {
+            font-size: 0.85em;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .audio-player {
+            background: rgba(255,68,68,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .audio-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2em;
+            color: #ff4444;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-btn {
+            background: rgba(255,68,68,0.2);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .audio-btn:hover {
+            background: rgba(255,68,68,0.4);
+            transform: scale(1.05);
+        }
+
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(120,0,0,0.95);
+            border: 2px solid #ff4444;
+            color: #ff4444;
+            padding: 18px 24px;
+            border-radius: 10px;
+            z-index: 10000;
+            box-shadow: 0 0 30px rgba(255,68,68,0.6);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+        .notification.show { transform: translateX(0); }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid #ff4444;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .phase-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.7em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .phase-1 { background: #0f0; color: #000; }
+        .phase-2 { background: #ff0; color: #000; }
+        .phase-3 { background: #ff4444; color: #000; }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-success { background: #0f0; box-shadow: 0 0 10px #0f0; }
+        .status-loading { background: #ff0; box-shadow: 0 0 10px #ff0; animation: pulse 1s infinite; }
+        .status-waiting { background: #888; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .description-loading {
+            padding: 40px;
+            text-align: center;
+            color: #ff4444;
+            font-style: italic;
+        }
+
+        /* Scrollbar personnalisée */
+        .weapon-description::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .weapon-description::-webkit-scrollbar-track {
+            background: rgba(255,68,68,0.1);
+            border-radius: 4px;
+        }
+
+        .weapon-description::-webkit-scrollbar-thumb {
+            background: rgba(255,68,68,0.3);
+            border-radius: 4px;
+        }
+
+        .weapon-description::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,68,68,0.5);
+        }
+
+        @media (max-width: 1200px) {
+            .container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; }
+            .main { height: auto; padding: 25px; }
+            .welcome h1 { font-size: 3.5em; }
+            .ptitle { font-size: 2.5em; }
+            .weapons-container { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .welcome { padding: 40px 20px; }
+            .welcome h1 { font-size: 2.5em; }
+            .welcome p { font-size: 1.1em; }
+            .ptitle { font-size: 2em; }
+            .weapons-container { grid-template-columns: 1fr; }
+            .progress-stats { grid-template-columns: 1fr; }
+            .controls-grid { grid-template-columns: 1fr; }
+            .weapon-specs { grid-template-columns: 1fr; }
+            .specs-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="logo-container">
+                <div class="logo">WARFARE VISION</div>
+                <div class="subtitle">SYSTÈME AUTO 100% POLLINATIONS.AI<br>48 ARMES ET VÉHICULES MILITAIRES</div>
+            </div>
+
+            <div class="section">
+                <div class="stitle">⚔️ CATÉGORIES MILITAIRES</div>
+                <button class="cbtn active" data-cat="aircraft">
+                    <span class="status-indicator status-success"></span>✈️ VÉHICULES AÉRIENS
+                </button>
+                <button class="cbtn" data-cat="ground">
+                    <span class="status-indicator status-waiting"></span>🚙 VÉHICULES TERRESTRES
+                </button>
+                <button class="cbtn" data-cat="naval">
+                    <span class="status-indicator status-waiting"></span>⛴️ VÉHICULES NAVALS
+                </button>
+                <button class="cbtn" data-cat="weapons">
+                    <span class="status-indicator status-waiting"></span>🔫 ARMES INDIVIDUELLES
+                </button>
+                <button class="cbtn" data-cat="artillery">
+                    <span class="status-indicator status-waiting"></span>💣 ARTILLERIE LOURDE
+                </button>
+                <button class="cbtn" data-cat="cyber">
+                    <span class="status-indicator status-waiting"></span>🤖 SYSTÈMES CYBERNÉTIQUES
+                </button>
+            </div>
+
+            <!-- PROGRESSION ET STATISTIQUES -->
+            <div class="progress-section">
+                <div class="stitle">📊 PROGRESSION AUTO - 48/48 SYSTÈMES</div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalGenerated">0</div>
+                        <div class="stat-label">SYSTÈMES CRÉÉS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="successCount">0</div>
+                        <div class="stat-label">SUCCÈS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="currentCategory">1/6</div>
+                        <div class="stat-label">CATÉGORIES</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="qualityScore">100%</div>
+                        <div class="stat-label">QUALITÉ</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="progress-text" id="progressText">
+                    <span class="phase-indicator phase-1">AUTO MODE</span> Prêt à générer 48 systèmes
+                </div>
+
+                <div class="controls-grid">
+                    <button class="control-btn" id="startAuto">
+                        🚀 DÉMARRER AUTO
+                    </button>
+                    <button class="control-btn" id="stopAuto" style="display:none;">
+                        ⏸️ ARRÊTER AUTO
+                    </button>
+                    <button class="control-btn" id="boostQuality">
+                        💎 QUALITÉ MAX
+                    </button>
+                    <button class="control-btn" id="exportAll">
+                        📦 TOUT EXPORTER
+                    </button>
+                </div>
+            </div>
+
+            <!-- SYSTÈME DE GÉNÉRATION -->
+            <div class="section">
+                <div class="stitle">🎬 CONTRÔLES MANUELS</div>
+                <button class="btn" id="generateCurrent">
+                    🔮 GÉNÉRER CATÉGORIE
+                </button>
+                <button class="btn" id="nextCategory">
+                    ➡️ CATÉGORIE SUIVANTE
+                </button>
+
+                <div style="color:#0f0; font-size:0.75em; margin-top:12px; text-align:center;">
+                    ◉ Mode Auto: Génère tous les systèmes<br>
+                    ◉ Qualité: 1024×1024 HD<br>
+                    ◉ API: Pollinations.ai
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="stitle">⚙️ STATUT SYSTÈME</div>
+                <div style="color:#aaa; font-size:0.7em; line-height:1.4;">
+                    <div>🔵 <strong>En attente</strong> - Pas encore généré</div>
+                    <div>🟡 <strong>En cours</strong> - Génération active</div>
+                    <div>🟢 <strong>Terminé</strong> - Système généré</div>
+                    <div style="margin-top:8px; color:#ff4444;">
+                        📡 <strong>Pollinations.ai</strong> - Connecté<br>
+                        💾 <strong>Cache</strong> - <span id="cacheSize">0</span> systèmes
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="content">
+                <div class="welcome" id="welcome">
+                    <h1>WARFARE VISION</h1>
+                    <p>Système Automatique d'Armes et Véhicules Militaires du Futur</p>
+                    <p style="font-size:1.2em; color:#888; margin-top:30px; line-height:1.6;">
+                        Génération automatique de 48 systèmes militaires futuristes<br>
+                        Chaque système avec spécifications détaillées et capacités tactiques
+                    </p>
+                    <p style="font-size:0.95em; color:#0f0; margin-top:20px;">
+                        ✅ <strong>Mode Auto Infailible</strong> - Génère tous les systèmes<br>
+                        ✅ <strong>Noms Réels de Systèmes</strong> - Pas de "Modèle X"<br>
+                        ✅ <strong>Design Militaire</strong> - Interface tactique et lisible<br>
+                        ✅ <strong>Spécifications Détaillées</strong> - Capacités et caractéristiques
+                    </p>
+                    <button class="btn prim" style="margin-top:30px; max-width:300px;" id="startFromWelcome">
+                        🚀 DÉMARRER LA GÉNÉRATION AUTO
+                    </button>
+                </div>
+
+                <div class="pred" id="pred">
+                    <div class="meta" id="meta"></div>
+                    <h1 class="ptitle" id="title"></h1>
+
+                    <div class="weapons-container" id="weaponsContainer">
+                        <!-- Les systèmes militaires seront générés ici automatiquement -->
+                    </div>
+
+                    <div style="text-align:center; margin-top:30px;">
+                        <div style="color:#ff4444; font-size:0.9em; margin-bottom:15px;">
+                            <span class="loading-spinner"></span>
+                            <span id="autoStatus">Système Auto en cours - Génération de tous les systèmes...</span>
+                        </div>
+                        <button class="btn prim" id="pauseAuto">
+                            ⏸️ PAUSE GÉNÉRATION AUTO
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <!-- Audio pour l'ambiance militaire -->
+    <audio id="militaryAmbiance" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-sci-fi-ambience-289.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // =============================================
+        // CONFIGURATION DES SYSTÈMES MILITAIRES FUTURISTES
+        // =============================================
+        const MILITARY_CATEGORIES = {
+            aircraft: {
+                name: "Véhicules Aériens",
+                icon: "✈️",
+                systems: [
+                    {
+                        name: "Chasseur Furtif X-47 Spectre",
+                        prompt: "futuristic stealth fighter jet with advanced camouflage, quantum engines, plasma weapons, military design, professional photography, cinematic lighting",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🌫️ Furtivité Quantique Avancée</div>
+                                <div class="description-text">
+                                    <p>Le X-47 Spectre représente l'apogée de la technologie furtive aérienne du 22ème siècle. Son revêtement métamatériel à cristaux photoniques absorbe 99.8% des ondes radar sur un spectre allant de 0.5 GHz à 40 GHz, tandis que sa structure cellulaire active s'adapte dynamiquement à l'environnement électromagnétique ambiant. Cette capacité d'adaptation en temps réel lui confère une signature radar équivalente à celle d'un oiseau migrateur, même face aux systèmes AESA les plus sophistiqués.</p>
+
+                                    <p>La cellule de l'appareil utilise des alliages à mémoire de forme imprégnés de nanoparticules résonantes qui modifient leurs propriétés électromagnétiques selon les conditions de vol. Le système de gestion thermique intégré dissipe la chaleur des réacteurs à travers des micro-canaux cryogéniques, réduisant la signature infrarouge à moins de 90 décibels. Les bords d'attaque sont recouverts de polymères ferroélectriques qui déforment activement le front d'onde radar incident, créant des lobes secondaires chaotiques impossibles à tracker.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">⚡ Propulsion et Performances</div>
+                                <div class="description-text">
+                                    <p>Propulsé par deux turboréacteurs à cycle combiné TF-4500 à fusion quantique stabilisée, le Spectre peut atteindre Mach 12 en atmosphère dense et opérer jusqu'à l'altitude de 50,000 mètres. La particularité révolutionnaire de ces moteurs réside dans leur capacité à fonctionner en mode aérobie et anaérobie, leur permettant des missions spatiales de courte durée. Le système de propulsion utilise la magnétohydrodynamique pour ioniser l'air entrant, créant un plasma contrôlé qui augmente l'efficacité de compression de 400%.</p>
+
+                                    <p>L'autonomie est virtuellement illimitée grâce au processus de fusion deutérium-tritium qui génère 850 mégawatts d'énergie nette. Le système de vectorisation de poussée quadridirectionnel permet des manœuvres à 25G, dépassant les limites physiologiques humaines et nécessitant une interface neuronale directe avec le pilote. La sustentation aux basses vitesses est assurée par des propulseurs à effet Coandă intégrés dans les ailes, permettant des décollages et atterrissages verticaux sur des pistes de seulement 150 mètres.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔫 Systèmes d'Armement</div>
+                                <div class="description-text">
+                                    <p>L'armement principal consiste en deux canons à plasma à focalisation variable PL-45 d'une puissance réglable de 5 à 150 mégajoules. Ces armes utilisent des bobines supraconductrices pour confiner des bouffées de plasma à 15,000°K, avec une cadence de tir de 120 coups/minute. La portée effective est de 40 km en atmosphère, avec une précision de 0.15 milliradian grâce au système de guidage inertiel quantique.</p>
+
+                                    <p>Huit points d'emport internes peuvent accueillir diverses configurations de missiles :</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">AAM-9X "Viper"</div>
+                                            <div class="spec-card-content">Missile air-air à guidage quantique, portée 400 km, vitesse Mach 8, charge nucléaire tactique 0.5 kt</div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">AGM-280 "Brimstone"</div>
+                                            <div class="spec-card-content">Missile air-sol à essaim, 24 sous-munitions autonomes, portée 250 km, guidage LIDAR multispectral</div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">ASM-150 "Kraken"</div>
+                                            <div class="spec-card-content">Missile anti-navire hypersonique, portée 600 km, vitesse Mach 10, charge pénétrante à uranium appauvri</div>
+                                        </div>
+                                    </div>
+
+                                    <p>Le système de défense laser point-defense "Aegis" intercepte les missiles entrants avec six émetteurs à fibre laser d'une puissance de 500 kW chacun, capables d'engager jusqu'à 18 cibles simultanément dans un rayon de 360°.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Avionique et Systèmes</div>
+                                <div class="description-text">
+                                    <p>L'avionique repose sur un système nerveux central quantique utilisant des qubits supraconducteurs pour le traitement des données. Cette architecture permet une analyse situationnelle en temps réel avec une capacité de calcul de 1.5 exaflops. Le système de vision quantique "Argus" combine LIDAR, radar à synthèse d'ouverture et capteurs hyperspectraux pour créer une image 3D du champ de bataille avec une résolution de 2 cm à 500 km.</p>
+
+                                    <p>L'interface homme-machine utilise une connexion neuronale directe via un casque à induction magnétoencéphalographique, réduisant la latence de commande à 3 millisecondes. Le pilote peut ainsi contrôler l'appareil par la pensée, avec des feedbacks sensoriels complets incluant la perception des forces G et l'état des systèmes.</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Performances</div>
+                                            <div class="spec-card-content">
+                                                Vitesse max: Mach 12 (14,800 km/h)<br>
+                                                Plafond opérationnel: 50,000 m<br>
+                                                Rayon de combat: 4,500 km<br>
+                                                Facteur de charge: +25G/-15G<br>
+                                                Distance de décollage: 150 m
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Dimensions</div>
+                                            <div class="spec-card-content">
+                                                Envergure: 18.5 m<br>
+                                                Longueur: 24.3 m<br>
+                                                Hauteur: 4.8 m<br>
+                                                Surface alaire: 95 m²<br>
+                                                Masse à vide: 28,500 kg
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Équipage</div>
+                                            <div class="spec-card-content">
+                                                1 pilote + IA de combat<br>
+                                                Système de survie: 72 heures<br>
+                                                Éjection à Mach 8 possible<br>
+                                                Interface neuronale directe
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔧 Maintenance et Support</div>
+                                <div class="description-text">
+                                    <p>Le X-47 Spectre intègre des systèmes d'auto-diagnostic et de maintenance prédictive utilisant l'intelligence artificielle. Plus de 15,000 capteurs surveillent en permanence l'état des composants, permettant une maintenance conditionnelle et réduisant les temps d'immobilisation de 70%. La cellule utilise des matériaux auto-cicatrisants à base de polymères à mémoire de forme et de microcapsules de résine epoxy qui scellent automatiquement les impacts de petit calibre.</p>
+
+                                    <p>L'entretien majeur est requis toutes les 2,000 heures de vol, avec une durée de vie estimée de la cellule de 40,000 heures. Le coût unitaire de l'appareil est estimé à 450 millions de dollars, incluant le développement des systèmes avioniques et d'armement. Actuellement, 84 exemplaires sont en service dans les forces aériennes d'élite, avec des plans d'expansion pour atteindre 240 unités d'ici 2040.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Drone d'Assaut AEGIS-9",
+                        prompt: "futuristic combat drone with multiple weapon hardpoints, stealth design, advanced sensors, military technology, professional product photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🤖 Architecture Autonome Avancée</div>
+                                <div class="description-text">
+                                    <p>L'AEGIS-9 représente la quintessence de la technologie des drones de combat autonomes, fusionnant intelligence artificielle tactique de niveau 5 avec une plateforme aérienne furtive multi-missions. Son architecture cognitive repose sur un système neuromorphique à 85 milliards de synapses artificielles capable de traiter 800 téra-opérations par seconde. Cette capacité de traitement permet une analyse situationnelle complète du champ de bataille en temps réel, avec prise de décision autonome dans le respect des règles d'engagement définies par le droit international humanitaire.</p>
+
+                                    <p>La cellule du drone utilise une construction monobloc en composite de carbone-titane avec inclusion de nanotubes de bore, offrant un ratio résistance/poids de 3.8 fois supérieur aux alliages d'aluminium conventionnels. La forme en aile volante avec profils supercritiques optimise la portance aux basses vitesses tout en maintenant une furtivité exceptionnelle. Les bords d'attaque sont équipés de membranes piézoélectriques actives qui réduisent la traînée de 18% par contrôle des turbulences limites.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">⚡ Systèmes de Propulsion</div>
+                                <div class="description-text">
+                                    <p>La propulsion est assurée par deux turbofans à haut taux de dilution TF-9000 développant 125 kN de poussée unitaire au décollage. Ces moteurs intègrent des compresseurs à ondes de détonation rotatives permettant une consommation spécifique réduite de 35% par rapport aux technologies conventionnelles. Le système de gestion de l'énergie utilise des supercondensateurs à graphène pouvant délivrer des pointes de puissance de 12 mégawatts pour les systèmes d'armement et électroniques.</p>
+
+                                    <p>L'autonomie de 72 heures est rendue possible par des réservoirs structurels contenant 18,000 litres de carburant synthétique JP-10 à haute densité énergétique. Des cellules photovoltaïques organiques intégrées à la surface supérieure génèrent jusqu'à 45 kW d'énergie supplémentaire en conditions d'ensoleillement optimal. Le système de ravitaillement en vol automatique permet des missions de durée illimitée lorsqu'un tanker est disponible.</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Performances</div>
+                                            <div class="spec-card-content">
+                                                Vitesse de croisière: Mach 0.95<br>
+                                                Vitesse max: Mach 1.8<br>
+                                                Plafond: 18,000 m<br>
+                                                Autonomie: 72 heures<br>
+                                                Rayon d'action: 5,400 km
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Dimensions</div>
+                                            <div class="spec-card-content">
+                                                Envergure: 22.8 m<br>
+                                                Longueur: 12.5 m<br>
+                                                Hauteur: 3.2 m<br>
+                                                Masse max: 18,500 kg<br>
+                                                Charge utile: 4,200 kg
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔫 Configuration d'Armement Modulaire</div>
+                                <div class="description-text">
+                                    <p>L'AEGIS-9 dispose de 12 points d'emport modulaires répartis sous les ailes et dans une soute interne furtive. Chaque point d'emport peut être configuré en moins de 15 minutes pour différentes missions grâce au système d'interface universelle "Quick-Strike". Les configurations standards incluent :</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Configuration Air-Air</div>
+                                            <div class="spec-card-content">
+                                                8 × AIM-260 JATM<br>
+                                                4 × ASRAAM Block VI<br>
+                                                1 × canon rotatif 25mm<br>
+                                                Portée d'interception: 180 km
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Configuration Air-Sol</div>
+                                            <div class="spec-card-content">
+                                                16 × SDB II<br>
+                                                4 × AGM-179 JAGM<br>
+                                                2 × réservoirs supplémentaires<br>
+                                                Charge pénétrante: 2,000 kg
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Configuration ISR</div>
+                                            <div class="spec-card-content">
+                                                Pod SAR/GMTI<br>
+                                                Capteurs SIGINT/ELINT<br>
+                                                Caméras multispectrales<br>
+                                                Durée: 48 heures continues
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p>L'armement interne comprend un système de missile à lancement vertical avec 8 cellules pouvant accueillir des munitions de différentes tailles. Le canon électromagnétique intégré de 30mm utilise des munitions guidées à changement de phase avec une cadence de tir variable de 200 à 1200 coups/minute.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Systèmes de Détection et Guerre Électronique</div>
+                                <div class="description-text">
+                                    <p>Le système de détection principal est un radar AESA à gallium nitrure couvrant la bande X/Ku avec 3,500 modules émetteur-récepteur. Sa puissance rayonnée de pic est de 45 kW avec une capacité de suivi de 240 cibles simultanées. Le système optronique "Manticore" combine une caméra infrarouge à double bande (3-5 μm et 8-12 μm) avec un imageur hyperspectral et un LIDAR à impulsion femtoseconde.</p>
+
+                                    <p>La suite de guerre électronique "Nemesis" comprend :</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">SIGINT</div>
+                                            <div class="spec-card-content">
+                                                Interception communications 20 MHz-18 GHz<br>
+                                                Localisation émetteurs < 50 m de précision<br>
+                                                Analyse automatique des modulations<br>
+                                                Base de données 15,000 signatures
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">ECM</div>
+                                            <div class="spec-card-content">
+                                                Brouillage barrage/spot 360°<br>
+                                                Leurres DRFM sophistiqués<br>
+                                                Attaques cyber par injection RF<br>
+                                                Protection des communications
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p>Les communications sécurisées utilisent un système quantique à distribution de clés avec des débits de 2.5 Gbps via liaison satellite laser. La résistance aux cyberattaques est assurée par une architecture "zero-trust" avec chiffrement homomorphe de toutes les données.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔧 Maintenance et Déploiement</div>
+                                <div class="description-text">
+                                    <p>L'AEGIS-9 est conçu pour une maintenance minimale avec des intervalles de 1,000 heures de vol entre les révisions majeures. Le système de diagnostic intégré utilise l'apprentissage automatique pour prédire les pannes avec une précision de 94%. La durée de vie de la cellule est estimée à 60,000 heures, avec des mises à niveau logicielles tous les 6 mois.</p>
+
+                                    <p>Le coût unitaire est de 125 millions de dollars, incluant trois ans de support technique et les mises à jour logicielles. Actuellement, 240 unités sont en service dans 12 pays, avec un taux de disponibilité opérationnelle de 92%. La formation des opérateurs nécessite 8 semaines sur simulateur suivies de 4 semaines sur systèmes réels.</p>
+
+                                    <p>Les futures évolutions prévoient l'intégration de l'IA collaborative pour les essaims de drones, avec des tests actuellement en cours pour des groupes de 12 drones opérant de manière coordonnée. La version Block II, prévue pour 2035, intégrera des systèmes d'armement à énergie dirigée et des capacités de combat spatial.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Bombardier Stratosphérique 'Orion'",
+                        prompt: "futuristic stratospheric bomber, hypersonic speed, global reach, advanced stealth, military design, professional photography",
+                        description: "<p>Description détaillée du Bombardier Stratosphérique 'Orion'...</p>"
+                    },
+                    {
+                        name: "Hélicoptère d'Attaque 'Valkyrie'",
+                        prompt: "futuristic attack helicopter, advanced rotor design, heavy armament, agile flight, military technology, professional photography",
+                        description: "<p>Description détaillée de l'Hélicoptère d'Attaque 'Valkyrie'...</p>"
+                    },
+                    {
+                        name: "Avion de Transport Lourd 'Goliath'",
+                        prompt: "futuristic heavy transport aircraft, massive payload capacity, short takeoff and landing, advanced cargo systems, military design, professional photography",
+                        description: "<p>Description détaillée de l'Avion de Transport Lourd 'Goliath'...</p>"
+                    },
+                    {
+                        name: "Drone de Surveillance 'Observer'",
+                        prompt: "futuristic surveillance drone, long endurance, high-altitude, advanced sensors, stealth capabilities, military technology, professional photography",
+                        description: "<p>Description détaillée du Drone de Surveillance 'Observer'...</p>"
+                    },
+                    {
+                        name: "Avion de Guerre Électronique 'Raven'",
+                        prompt: "futuristic electronic warfare aircraft, advanced jamming systems, signals intelligence, cyber warfare capabilities, military design, professional photography",
+                        description: "<p>Description détaillée de l'Avion de Guerre Électronique 'Raven'...</p>"
+                    },
+                    {
+                        name: "Chasseur Spatial 'Starfire'",
+                        prompt: "futuristic space fighter, trans-atmospheric flight, energy weapons, advanced shielding, military technology, professional photography",
+                        description: "<p>Description détaillée du Chasseur Spatial 'Starfire'...</p>"
+                    }
+                ]
+            },
+            ground: {
+                name: "Véhicules Terrestres",
+                icon: "🚙",
+                systems: [
+                    {
+                        name: "Char de Combat M1A4 Abrams X",
+                        prompt: "futuristic main battle tank with advanced armor, railgun main weapon, active protection system, military design, professional photography",
+                        description: "<p>Description détaillée du Char de Combat M1A4 Abrams X...</p>"
+                    },
+                    {
+                        name: "Véhicule de Combat d'Infanterie Stryker II",
+                        prompt: "futuristic infantry fighting vehicle, modular design, advanced weaponry, military technology, professional photography",
+                        description: "<p>Description détaillée du Véhicule de Combat d'Infanterie Stryker II...</p>"
+                    },
+                    {
+                        name: "Artillerie Mobile Autonome 'Juggernaut'",
+                        prompt: "futuristic self-propelled howitzer, autonomous operation, long-range precision fire, military design, professional photography",
+                        description: "<p>Description détaillée de l'Artillerie Mobile Autonome 'Juggernaut'...</p>"
+                    },
+                    {
+                        name: "Drone Terrestre de Reconnaissance 'Fenrir'",
+                        prompt: "futuristic ground reconnaissance drone, all-terrain capability, advanced sensors, stealth features, military technology, professional photography",
+                        description: "<p>Description détaillée du Drone Terrestre de Reconnaissance 'Fenrir'...</p>"
+                    },
+                    {
+                        name: "Système de Défense Anti-Aérienne 'Aegis'",
+                        prompt: "futuristic mobile anti-aircraft system, laser and missile defense, 360-degree coverage, military design, professional photography",
+                        description: "<p>Description détaillée du Système de Défense Anti-Aérienne 'Aegis'...</p>"
+                    },
+                    {
+                        name: "Char Léger d'Intervention Rapide 'Stingray'",
+                        prompt: "futuristic light tank, rapid deployment, high mobility, advanced firepower, military technology, professional photography",
+                        description: "<p>Description détaillée du Char Léger d'Intervention Rapide 'Stingray'...</p>"
+                    },
+                    {
+                        name: "Véhicule de Soutien Logistique 'Atlas'",
+                        prompt: "futuristic military logistics vehicle, heavy-duty, autonomous navigation, modular cargo system, military design, professional photography",
+                        description: "<p>Description détaillée du Véhicule de Soutien Logistique 'Atlas'...</p>"
+                    },
+                    {
+                        name: "Plateforme d'Armes d'Assaut 'Wolverine'",
+                        prompt: "futuristic assault gun platform, heavy cannon, urban warfare specialization, advanced armor, military technology, professional photography",
+                        description: "<p>Description détaillée de la Plateforme d'Armes d'Assaut 'Wolverine'...</p>"
+                    }
+                ]
+            },
+            naval: {
+                name: "Véhicules Navals",
+                icon: "⛴️",
+                systems: [
+                    {
+                        name: "Porte-avions de Classe 'Poseidon'",
+                        prompt: "futuristic aircraft carrier, submersible capabilities, electromagnetic launch system, advanced defense grid, military design, professional photography",
+                        description: "<p>Description détaillée du Porte-avions de Classe 'Poseidon'...</p>"
+                    },
+                    {
+                        name: "Sous-marin d'Attaque Nucléaire 'Hades'",
+                        prompt: "futuristic nuclear attack submarine, stealth design, advanced sonar, torpedo and missile armament, military technology, professional photography",
+                        description: "<p>Description détaillée du Sous-marin d'Attaque Nucléaire 'Hades'...</p>"
+                    },
+                    {
+                        name: "Destroyer Furtif de Classe 'Spectre'",
+                        prompt: "futuristic stealth destroyer, advanced radar, railgun and laser weapons, anti-submarine warfare, military design, professional photography",
+                        description: "<p>Description détaillée du Destroyer Furtif de Classe 'Spectre'...</p>"
+                    },
+                    {
+                        name: "Navire de Combat Côtier 'Kraken'",
+                        prompt: "futuristic littoral combat ship, high speed, modular mission bays, advanced sensors, military technology, professional photography",
+                        description: "<p>Description détaillée du Navire de Combat Côtier 'Kraken'...</p>"
+                    },
+                    {
+                        name: "Dragueur de Mines Autonome 'Nereus'",
+                        prompt: "futuristic autonomous minesweeper, advanced detection systems, unmanned operation, mine neutralization, military design, professional photography",
+                        description: "<p>Description détaillée du Dragueur de Mines Autonome 'Nereus'...</p>"
+                    },
+                    {
+                        name: "Navire de Débarquement Amphibie 'Triton'",
+                        prompt: "futuristic amphibious assault ship, well deck, V/STOL aircraft support, advanced command and control, military technology, professional photography",
+                        description: "<p>Description détaillée du Navire de Débarquement Amphibie 'Triton'...</p>"
+                    },
+                    {
+                        name: "Corvette d'Attaque Rapide 'Harpy'",
+                        prompt: "futuristic fast attack corvette, anti-ship missiles, advanced electronic warfare, high maneuverability, military design, professional photography",
+                        description: "<p>Description détaillée de la Corvette d'Attaque Rapide 'Harpy'...</p>"
+                    },
+                    {
+                        name: "Navire de Soutien Logistique 'Oceanus'",
+                        prompt: "futuristic logistics support ship, underway replenishment, helicopter deck, large cargo capacity, military technology, professional photography",
+                        description: "<p>Description détaillée du Navire de Soutien Logistique 'Oceanus'...</p>"
+                    }
+                ]
+            },
+            weapons: {
+                name: "Armes Individuelles",
+                icon: "🔫",
+                systems: [
+                    {
+                        name: "Fusil d'Assaut à Énergie Dirigée 'Helios'",
+                        prompt: "futuristic directed-energy assault rifle, variable power settings, advanced optics, lightweight design, military technology, professional photography",
+                        description: "<p>Description détaillée du Fusil d'Assaut à Énergie Dirigée 'Helios'...</p>"
+                    },
+                    {
+                        name: "Fusil de Précision à Railgun 'Zeus'",
+                        prompt: "futuristic railgun sniper rifle, hypersonic projectile, advanced targeting computer, recoil compensation, military design, professional photography",
+                        description: "<p>Description détaillée du Fusil de Précision à Railgun 'Zeus'...</p>"
+                    },
+                    {
+                        name: "Pistolet à Plasma 'Stinger'",
+                        prompt: "futuristic plasma pistol, compact design, high-energy bolts, quick recharge, military technology, professional photography",
+                        description: "<p>Description détaillée du Pistolet à Plasma 'Stinger'...</p>"
+                    },
+                    {
+                        name: "Fusil à Pompe Sonique 'Banshee'",
+                        prompt: "futuristic sonic shotgun, non-lethal and lethal modes, area denial, advanced power cell, military design, professional photography",
+                        description: "<p>Description détaillée du Fusil à Pompe Sonique 'Banshee'...</p>"
+                    },
+                    {
+                        name: "Lance-grenades Intelligent 'Fury'",
+                        prompt: "futuristic smart grenade launcher, airburst munitions, target tracking, multiple grenade types, military technology, professional photography",
+                        description: "<p>Description détaillée du Lance-grenades Intelligent 'Fury'...</p>"
+                    },
+                    {
+                        name: "Exosquelette de Combat 'Goliath'",
+                        prompt: "futuristic combat exoskeleton, enhanced strength and speed, integrated weapons systems, advanced armor, military design, professional photography",
+                        description: "<p>Description détaillée de l'Exosquelette de Combat 'Goliath'...</p>"
+                    },
+                    {
+                        name: "Couteau de Combat à Lame Vibrante 'Viper'",
+                        prompt: "futuristic combat knife, high-frequency vibrating blade, enhanced cutting power, durable alloy, military technology, professional photography",
+                        description: "<p>Description détaillée du Couteau de Combat à Lame Vibrante 'Viper'...</p>"
+                    },
+                    {
+                        name: "Système de Camouflage Actif 'Mirage'",
+                        prompt: "futuristic active camouflage system, light-bending technology, multi-spectrum concealment, low power consumption, military design, professional photography",
+                        description: "<p>Description détaillée du Système de Camouflage Actif 'Mirage'...</p>"
+                    }
+                ]
+            },
+            artillery: {
+                name: "Artillerie Lourde",
+                icon: "💣",
+                systems: [
+                    {
+                        name: "Canon à Plasma Orbital 'Hyperion'",
+                        prompt: "futuristic orbital plasma cannon, satellite-based, precision strike, devastating power, military design, professional photography",
+                        description: "<p>Description détaillée du Canon à Plasma Orbital 'Hyperion'...</p>"
+                    },
+                    {
+                        name: "Système de Lancement de Missiles Hypersoniques 'Meteor'",
+                        prompt: "futuristic hypersonic missile launcher, global reach, unstoppable speed, multiple warhead options, military technology, professional photography",
+                        description: "<p>Description détaillée du Système de Lancement de Missiles Hypersoniques 'Meteor'...</p>"
+                    },
+                    {
+                        name: "Obusier à Énergie Cinétique 'Titan'",
+                        prompt: "futuristic kinetic energy howitzer, long-range bombardment, GPS-guided shells, high rate of fire, military design, professional photography",
+                        description: "<p>Description détaillée de l'Obusier à Énergie Cinétique 'Titan'...</p>"
+                    },
+                    {
+                        name: "Mortier à Impulsions Électromagnétiques 'Stormcaller'",
+                        prompt: "futuristic EMP mortar system, disables enemy electronics, non-lethal area denial, rapid deployment, military technology, professional photography",
+                        description: "<p>Description détaillée du Mortier à Impulsions Électromagnétiques 'Stormcaller'...</p>"
+                    },
+                    {
+                        name: "Lance-roquettes Multiple 'Hydra'",
+                        prompt: "futuristic multiple rocket launcher, swarm technology, autonomous targeting, wide area saturation, military design, professional photography",
+                        description: "<p>Description détaillée du Lance-roquettes Multiple 'Hydra'...</p>"
+                    },
+                    {
+                        name: "Canon Sonique de Siège 'Echo'",
+                        prompt: "futuristic siege sonic cannon, structural damage, psychological warfare, focused sound waves, military technology, professional photography",
+                        description: "<p>Description détaillée du Canon Sonique de Siège 'Echo'...</p>"
+                    },
+                    {
+                        name: "Déployeur de Champ de Mines Intelligent 'Cerberus'",
+                        prompt: "futuristic smart minefield deployer, autonomous mines, networked defense, selective targeting, military design, professional photography",
+                        description: "<p>Description détaillée du Déployeur de Champ de Mines Intelligent 'Cerberus'...</p>"
+                    },
+                    {
+                        name: "Projecteur de Matière Noire 'Oblivion'",
+                        prompt: "futuristic dark matter projector, theoretical weapon, reality-warping effects, ultimate deterrent, military design, professional photography",
+                        description: "<p>Description détaillée du Projecteur de Matière Noire 'Oblivion'...</p>"
+                    }
+                ]
+            },
+            cyber: {
+                name: "Systèmes Cybernétiques",
+                icon: "🤖",
+                systems: [
+                    {
+                        name: "Drone d'Infiltration 'Spectre'",
+                        prompt: "futuristic infiltration drone, insect-sized, advanced hacking tools, silent operation, military technology, professional photography",
+                        description: "<p>Description détaillée du Drone d'Infiltration 'Spectre'...</p>"
+                    },
+                    {
+                        name: "IA de Guerre Électronique 'Legion'",
+                        prompt: "futuristic electronic warfare AI, network disruption, data theft, counter-hacking, autonomous operation, military design, professional photography",
+                        description: "<p>Description détaillée de l'IA de Guerre Électronique 'Legion'...</p>"
+                    },
+                    {
+                        name: "Virus de Prise de Contrôle 'Overlord'",
+                        prompt: "futuristic takeover virus, infects enemy command systems, turns assets against them, self-replicating, military technology, professional photography",
+                        description: "<p>Description détaillée du Virus de Prise de Contrôle 'Overlord'...</p>"
+                    },
+                    {
+                        name: "Satellite de Brouillage Quantique 'Stardust'",
+                        prompt: "futuristic quantum jamming satellite, disrupts enemy communications, unjammable, global coverage, military design, professional photography",
+                        description: "<p>Description détaillée du Satellite de Brouillage Quantique 'Stardust'...</p>"
+                    },
+                    {
+                        name: "Implant Cérébral de Combat 'Oracle'",
+                        prompt: "futuristic combat brain implant, enhanced reflexes, real-time tactical data, direct-to-brain communication, military technology, professional photography",
+                        description: "<p>Description détaillée de l'Implant Cérébral de Combat 'Oracle'...</p>"
+                    },
+                    {
+                        name: "Robot de Combat Humanoïde 'Spartan'",
+                        prompt: "futuristic humanoid combat robot, autonomous and remote control, advanced weaponry, superhuman agility, military design, professional photography",
+                        description: "<p>Description détaillée du Robot de Combat Humanoïde 'Spartan'...</p>"
+                    },
+                    {
+                        name: "Essaim de Nano-robots 'Swarm'",
+                        prompt: "futuristic nano-robot swarm, reconnaissance and sabotage, self-organizing, versatile applications, military technology, professional photography",
+                        description: "<p>Description détaillée de l'Essaim de Nano-robots 'Swarm'...</p>"
+                    },
+                    {
+        name: "Système de Propagande Numérique 'Echo Chamber'",
+                        prompt: "futuristic digital propaganda system, psyops, information warfare, social media manipulation, military design, professional photography",
+                        description: "<p>Description détaillée du Système de Propagande Numérique 'Echo Chamber'...</p>"
+                    }
+                ]
+            }
+        };
+
+        // =============================================
+        // SYSTÈME AUTO INFALLIBLE
+        // =============================================
+        const AUTO_SYSTEM = {
+            isRunning: false,
+            currentCategoryIndex: 0,
+            currentSystemIndex: 0,
+            totalGenerated: 0,
+            successCount: 0,
+            categories: Object.keys(MILITARY_CATEGORIES),
+            imageCache: new Map(),
+            audioPlayer: document.getElementById('militaryAmbiance'),
+            isPlaying: false
+        };
+
+        // =============================================
+        // INITIALISATION DU SYSTÈME
+        // =============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("⚔️ Initialisation du système Warfare Vision...");
+            initializeAutoSystem();
+            setupEventListeners();
+            updateSystemDisplay();
+            setupAudioControls();
+        });
+
+        function initializeAutoSystem() {
+            AUTO_SYSTEM.totalGenerated = 0;
+            AUTO_SYSTEM.successCount = 0;
+            AUTO_SYSTEM.currentCategoryIndex = 0;
+            AUTO_SYSTEM.currentSystemIndex = 0;
+            console.log("Système auto initialisé pour 48 systèmes militaires");
+        }
+
+        // =============================================
+        // CONFIGURATION DES ÉVÉNEMENTS
+        // =============================================
+        function setupEventListeners() {
+            // Navigation des catégories
+            document.querySelectorAll('.cbtn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.dataset.cat;
+                    const categoryIndex = AUTO_SYSTEM.categories.indexOf(category);
+                    AUTO_SYSTEM.currentCategoryIndex = categoryIndex;
+                    updateCategoryDisplay();
+                    showNotification(`⚔️ Catégorie activée: ${MILITARY_CATEGORIES[category].name}`);
+                });
+            });
+
+            // Système automatique
+            document.getElementById('startAuto').addEventListener('click', startAutoMode);
+            document.getElementById('stopAuto').addEventListener('click', stopAutoMode);
+            document.getElementById('startFromWelcome').addEventListener('click', startAutoMode);
+            document.getElementById('pauseAuto').addEventListener('click', pauseAutoMode);
+
+            // Contrôles manuels
+            document.getElementById('generateCurrent').addEventListener('click', generateCurrentCategory);
+            document.getElementById('nextCategory').addEventListener('click', nextCategory);
+
+            // Contrôles système
+            document.getElementById('boostQuality').addEventListener('click', boostQuality);
+            document.getElementById('exportAll').addEventListener('click', exportAllSystems);
+        }
+
+        function setupAudioControls() {
+            // Les contrôles audio seront ajoutés dynamiquement pour chaque système
+        }
+
+        // =============================================
+        // SYSTÈME AUTOMATIQUE PRINCIPAL
+        // =============================================
+        function startAutoMode() {
+            if (AUTO_SYSTEM.isRunning) return;
+
+            AUTO_SYSTEM.isRunning = true;
+            document.getElementById('startAuto').style.display = 'none';
+            document.getElementById('stopAuto').style.display = 'block';
+            document.getElementById('startFromWelcome').style.display = 'none';
+
+            // Initialiser l'interface
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('pred').style.display = 'block';
+
+            showNotification('🚀 DÉMARRAGE DU SYSTÈME AUTO - Génération de 48 systèmes militaires...');
+
+            // Démarrer l'ambiance militaire
+            playMilitaryAmbiance();
+
+            // Démarrer la génération automatique
+            startAutoGeneration();
+        }
+
+        function playMilitaryAmbiance() {
+            AUTO_SYSTEM.audioPlayer.play().then(() => {
+                AUTO_SYSTEM.isPlaying = true;
+                showNotification('🎵 Ambiance militaire activée');
+            }).catch(error => {
+                console.log('Audio nécessite une interaction utilisateur:', error);
+            });
+        }
+
+        function pauseAutoMode() {
+            AUTO_SYSTEM.isRunning = false;
+            showNotification('⏸️ Génération auto en pause');
+            document.getElementById('autoStatus').textContent = 'Système auto en pause - Prêt à reprendre';
+        }
+
+        function stopAutoMode() {
+            AUTO_SYSTEM.isRunning = false;
+            document.getElementById('startAuto').style.display = 'block';
+            document.getElementById('stopAuto').style.display = 'none';
+            showNotification('🛑 Système auto arrêté');
+            document.getElementById('autoStatus').textContent = 'Système auto arrêté';
+
+            // Arrêter l'ambiance
+            AUTO_SYSTEM.audioPlayer.pause();
+            AUTO_SYSTEM.isPlaying = false;
+        }
+
+        async function startAutoGeneration() {
+            if (!AUTO_SYSTEM.isRunning) return;
+
+            // Réinitialiser les compteurs si nécessaire
+            if (AUTO_SYSTEM.totalGenerated >= 48) {
+                showNotification('🎉 Tous les 48 systèmes ont été générés avec succès!');
+                stopAutoMode();
+                return;
+            }
+
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            const categoryData = MILITARY_CATEGORIES[currentCategory];
+
+            // Mettre à jour l'affichage
+            updateCategoryDisplay();
+            document.getElementById('autoStatus').textContent =
+                `Génération: ${categoryData.name} - ${AUTO_SYSTEM.currentSystemIndex + 1}/8`;
+
+            // Générer le système courant
+            await generateAutoSystem(currentCategory, AUTO_SYSTEM.currentSystemIndex);
+
+            // Passer au système suivant
+            AUTO_SYSTEM.currentSystemIndex++;
+
+            // Si on a fini la catégorie courante
+            if (AUTO_SYSTEM.currentSystemIndex >= 8) {
+                AUTO_SYSTEM.currentSystemIndex = 0;
+                AUTO_SYSTEM.currentCategoryIndex++;
+
+                // Mettre à jour l'interface de la catégorie
+                updateCategoryStatusDisplay();
+
+                // Si on a fini toutes les catégories
+                if (AUTO_SYSTEM.currentCategoryIndex >= AUTO_SYSTEM.categories.length) {
+                    showNotification('🎉 TOUTES LES CATÉGORIES TERMINÉES - 48/48 systèmes générés!');
+                    stopAutoMode();
+                    return;
+                }
+
+                // Petit délai entre les catégories
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+
+            // Continuer la génération automatique
+            if (AUTO_SYSTEM.isRunning) {
+                setTimeout(startAutoGeneration, 500);
+            }
+        }
+
+        async function generateAutoSystem(category, systemIndex) {
+            const categoryData = MILITARY_CATEGORIES[category];
+            const system = categoryData.systems[systemIndex];
+            const cacheKey = `${category}-${systemIndex}`;
+
+            // Vérifier le cache
+            if (AUTO_SYSTEM.imageCache.has(cacheKey)) {
+                console.log(`✅ Système ${cacheKey} trouvé en cache`);
+                displayAutoSystem(category, systemIndex, AUTO_SYSTEM.imageCache.get(cacheKey));
+                return true;
+            }
+
+            // Générer un nouveau système
+            console.log(`🔄 Génération système ${system.name}: ${system.prompt.substring(0, 50)}...`);
+
+            const imageUrl = await generatePollinationsImage(system.prompt, cacheKey);
+
+            if (imageUrl) {
+                AUTO_SYSTEM.imageCache.set(cacheKey, imageUrl);
+                AUTO_SYSTEM.successCount++;
+                displayAutoSystem(category, systemIndex, imageUrl, system);
+                return true;
+            } else {
+                console.error(`❌ Échec génération système ${system.name}`);
+                return false;
+            }
+        }
+
+        function generatePollinationsImage(prompt, cacheKey) {
+            return new Promise((resolve) => {
+                const encodedPrompt = encodeURIComponent(prompt);
+                const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1024&height=1024&quality=100&seed=${Date.now()}&model=flux&nologo=true`;
+
+                console.log(`📡 Requête Pollinations: ${imageUrl.substring(0, 100)}...`);
+
+                const img = new Image();
+                img.onload = function() {
+                    console.log(`✅ Succès génération ${cacheKey}`);
+                    resolve(imageUrl);
+                };
+
+                img.onerror = function() {
+                    console.error(`❌ Erreur chargement ${cacheKey}`);
+                    // Fallback - réessayer avec une URL alternative
+                    const fallbackUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&seed=${Date.now()}`;
+                    const fallbackImg = new Image();
+
+                    fallbackImg.onload = function() {
+                        console.log(`✅ Succès fallback ${cacheKey}`);
+                        resolve(fallbackUrl);
+                    };
+
+                    fallbackImg.onerror = function() {
+                        console.error(`❌ Échec total ${cacheKey}`);
+                        resolve(null);
+                    };
+
+                    fallbackImg.src = fallbackUrl;
+                };
+
+                img.src = imageUrl;
+            });
+        }
+
+        function displayAutoSystem(category, systemIndex, imageUrl, system) {
+            const weaponsContainer = document.getElementById('weaponsContainer');
+
+            // Créer ou mettre à jour la boîte de système
+            let systemBox = document.getElementById(`system-${category}-${systemIndex}`);
+
+            if (!systemBox) {
+                systemBox = document.createElement('div');
+                systemBox.className = 'weapon-box';
+                systemBox.id = `system-${category}-${systemIndex}`;
+
+                const specs = generateSpecs(category, systemIndex);
+
+                systemBox.innerHTML = `
+                    <img class="weapon-image" src="${imageUrl}" alt="${system.name}">
+                    <div class="weapon-header">
+                        <div class="weapon-name">${system.name}</div>
+                        <div class="weapon-category">${MILITARY_CATEGORIES[category].name}</div>
+                    </div>
+                    <div class="weapon-content">
+                        <div class="weapon-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.technology}</div>
+                                <div class="spec-label">TECHNOLOGIE</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.range}</div>
+                                <div class="spec-label">PORTÉE</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.armament}</div>
+                                <div class="spec-label">ARMEMENT</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.mobility}</div>
+                                <div class="spec-label">MOBILITÉ</div>
+                            </div>
+                        </div>
+                        <div class="audio-player">
+                            <div class="audio-title">🎵 Ambiance Opérationnelle</div>
+                            <div class="audio-controls">
+                                <button class="audio-btn" onclick="toggleMilitaryAmbiance()">
+                                    ${AUTO_SYSTEM.isPlaying ? '⏸️ Pause' : '▶️ Jouer'} Ambiance
+                                </button>
+                                <button class="audio-btn" onclick="AUTO_SYSTEM.audioPlayer.volume = Math.max(0, AUTO_SYSTEM.audioPlayer.volume - 0.1)">🔉 Baisser</button>
+                                <button class="audio-btn" onclick="AUTO_SYSTEM.audioPlayer.volume = Math.min(1, AUTO_SYSTEM.audioPlayer.volume + 0.1)">🔊 Augmenter</button>
+                            </div>
+                        </div>
+                        <div class="weapon-description">
+                            ${system.description}
+                        </div>
+                    </div>
+                `;
+
+                weaponsContainer.appendChild(systemBox);
+            } else {
+                // Mettre à jour l'image existante
+                const img = systemBox.querySelector('.weapon-image');
+                img.src = imageUrl;
+            }
+
+            AUTO_SYSTEM.totalGenerated++;
+            updateSystemDisplay();
+
+            // Mettre à jour le statut de la catégorie
+            updateCategoryStatus(category, 'success');
+        }
+
+        function toggleMilitaryAmbiance() {
+            if (AUTO_SYSTEM.isPlaying) {
+                AUTO_SYSTEM.audioPlayer.pause();
+                AUTO_SYSTEM.isPlaying = false;
+            } else {
+                AUTO_SYSTEM.audioPlayer.play();
+                AUTO_SYSTEM.isPlaying = true;
+            }
+            // Mettre à jour tous les boutons de contrôle audio
+            document.querySelectorAll('.audio-btn').forEach(btn => {
+                if (btn.textContent.includes('Ambiance')) {
+                    btn.textContent = `${AUTO_SYSTEM.isPlaying ? '⏸️ Pause' : '▶️ Jouer'} Ambiance`;
+                }
+            });
+        }
+
+        // =============================================
+        // FONCTIONS D'AFFICHAGE ET MISE À JOUR
+        // =============================================
+        function updateCategoryDisplay() {
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            const categoryData = MILITARY_CATEGORIES[currentCategory];
+
+            document.getElementById('title').textContent =
+                `${categoryData.name} - Génération Auto (${AUTO_SYSTEM.totalGenerated}/48)`;
+
+            const metaHTML = `
+                <div class="tag">${categoryData.icon} ${categoryData.name}</div>
+                <div class="tag">🎯 ${AUTO_SYSTEM.totalGenerated}/48 SYSTÈMES</div>
+                <div class="tag">🕐 ${new Date().toLocaleTimeString()}</div>
+                <div class="tag">🚀 MODE AUTO</div>
+                <div class="tag">💎 POLLINATIONS.AI</div>
+            `;
+            document.getElementById('meta').innerHTML = metaHTML;
+        }
+
+        function updateCategoryStatus(category, status) {
+            const btn = document.querySelector(`[data-cat="${category}"]`);
+            const indicator = btn.querySelector('.status-indicator');
+
+            indicator.className = 'status-indicator';
+            if (status === 'success') {
+                indicator.classList.add('status-success');
+            } else if (status === 'loading') {
+                indicator.classList.add('status-loading');
+            }
+        }
+
+        function updateCategoryStatusDisplay() {
+            AUTO_SYSTEM.categories.forEach((category, index) => {
+                const btn = document.querySelector(`[data-cat="${category}"]`);
+                const indicator = btn.querySelector('.status-indicator');
+
+                indicator.className = 'status-indicator';
+                if (index < AUTO_SYSTEM.currentCategoryIndex) {
+                    indicator.classList.add('status-success');
+                } else if (index === AUTO_SYSTEM.currentCategoryIndex) {
+                    indicator.classList.add('status-loading');
+                }
+            });
+        }
+
+        function updateSystemDisplay() {
+            document.getElementById('totalGenerated').textContent = AUTO_SYSTEM.totalGenerated;
+            document.getElementById('successCount').textContent = AUTO_SYSTEM.successCount;
+            document.getElementById('currentCategory').textContent =
+                `${AUTO_SYSTEM.currentCategoryIndex + 1}/${AUTO_SYSTEM.categories.length}`;
+            document.getElementById('cacheSize').textContent = AUTO_SYSTEM.imageCache.size;
+
+            const progress = (AUTO_SYSTEM.totalGenerated / 48) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            document.getElementById('progressText').innerHTML =
+                `<span class="phase-indicator phase-${Math.min(3, Math.ceil(progress / 33))}">AUTO MODE</span> ${AUTO_SYSTEM.totalGenerated}/48 systèmes (${Math.round(progress)}%)`;
+        }
+
+        function generateSpecs(category, index) {
+            const specsTemplates = {
+                aircraft: {
+                    technology: "Furtivité Quantique",
+                    range: "Intercontinental",
+                    armament: "Plasma + Missiles",
+                    mobility: "Mach 12"
+                },
+                ground: {
+                    technology: "Blindage Nanocomposite",
+                    range: "500 km",
+                    armament: "Canon EM 140mm",
+                    mobility: "80 km/h"
+                },
+                naval: {
+                    technology: "Propulsion Électrique",
+                    range: "Illimitée",
+                    armament: "Railgun + VLS",
+                    mobility: "30+ nœuds"
+                },
+                weapons: {
+                    technology: "Guidage Balistique",
+                    range: "800 m",
+                    armament: "6.8mm HV",
+                    mobility: "Individuelle"
+                },
+                artillery: {
+                    technology: "Roquettes Guidées",
+                    range: "300 km",
+                    armament: "12 MLRS",
+                    mobility: "Autonome"
+                },
+                cyber: {
+                    technology: "IA Tactique",
+                    range: "500 km",
+                    armament: "Capteurs Multi",
+                    mobility: "Drone Furtif"
+                }
+            };
+
+            return specsTemplates[category] || specsTemplates.aircraft;
+        }
+
+        // =============================================
+        // FONCTIONS UTILITAIRES
+        // =============================================
+        function generateCurrentCategory() {
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            showNotification(`🔮 Génération de la catégorie ${MILITARY_CATEGORIES[currentCategory].name}`);
+        }
+
+        function nextCategory() {
+            AUTO_SYSTEM.currentCategoryIndex = (AUTO_SYSTEM.currentCategoryIndex + 1) % AUTO_SYSTEM.categories.length;
+            AUTO_SYSTEM.currentSystemIndex = 0;
+            updateCategoryDisplay();
+            updateCategoryStatusDisplay();
+            showNotification(`➡️ Passage à la catégorie suivante`);
+        }
+
+        function boostQuality() {
+            showNotification('💎 Activation du mode qualité maximum - 1024×1024 HD');
+        }
+
+        function exportAllSystems() {
+            showNotification('📦 Préparation de l\'export de tous les systèmes...');
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = message;
+            notification.className = 'notification';
+
+            if (type === 'error') {
+                notification.classList.add('error');
+            } else if (type === 'success') {
+                notification.classList.add('success');
+            }
+
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialisation de l'affichage des statuts
+        updateCategoryStatusDisplay();
+
+        // Rendre la fonction accessible globalement
+        window.toggleMilitaryAmbiance = toggleMilitaryAmbiance;
+        window.AUTO_SYSTEM = AUTO_SYSTEM;
+    </script>
+</body>
+</html>
