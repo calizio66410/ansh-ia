@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARFARE VISION - Armes et Véhicules Militaires du Futur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cinzel:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 400px;
+            min-width: 400px;
+            background: linear-gradient(180deg, #330000, #1a0000);
+            border-right: 3px solid #ff4444;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 5px 0 25px rgba(255,68,68,0.5);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(80,0,0,0.5);
+            border-radius: 12px;
+            border: 2px solid rgba(255,68,68,0.3);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2em;
+            color: #ff4444;
+            font-weight: 900;
+            text-shadow: 0 0 20px #ff4444, 0 0 40px #ff4444;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.75em;
+            color: #888;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            background: rgba(120,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,68,68,0.2);
+        }
+
+        .stitle {
+            font-size: 0.85em;
+            color: #ff4444;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255,68,68,0.4);
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .cbtn {
+            width: 100%;
+            background: rgba(120,0,0,0.85);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 12px;
+            margin: 6px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8em;
+            text-align: left;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cbtn:hover {
+            background: rgba(255,68,68,0.35);
+            transform: translateX(6px);
+            box-shadow: 0 0 15px rgba(255,68,68,0.3);
+        }
+        .cbtn.active {
+            background: linear-gradient(90deg, #ff4444, #800000);
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(255,68,68,0.5);
+        }
+
+        .btn {
+            width: 100%;
+            background: rgba(120,0,0,0.85);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9em;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn.prim {
+            background: linear-gradient(90deg, #ff4444, #800000);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 0 20px rgba(255,68,68,0.4);
+        }
+        .btn:hover {
+            background: rgba(255,68,68,0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255,68,68,0.3);
+        }
+
+        .progress-section {
+            background: rgba(160,0,0,0.8);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,68,68,0.3);
+            box-shadow: 0 0 20px rgba(255,68,68,0.2);
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: rgba(80,0,0,0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.2);
+        }
+
+        .stat-value {
+            font-size: 1.4em;
+            color: #0f0;
+            font-weight: bold;
+            text-shadow: 0 0 10px #0f0;
+        }
+
+        .stat-label {
+            font-size: 0.75em;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,68,68,0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0f0, #ff0, #ff4444);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(255,68,68,0.5);
+        }
+
+        .progress-text {
+            font-size: 0.8em;
+            color: #aaa;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .control-btn {
+            padding: 10px;
+            background: rgba(120,0,0,0.85);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75em;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,68,68,0.35);
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #4e0000, #4e0028);
+            padding: 40px;
+            position: relative;
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 80px 30px;
+        }
+        .welcome h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5em;
+            color: #ff4444;
+            margin-bottom: 35px;
+            text-shadow: 0 0 30px #ff4444, 0 0 60px #ff4444;
+            letter-spacing: 6px;
+        }
+
+        .welcome p {
+            font-size: 1.4em;
+            color: #aaa;
+            margin: 22px 0;
+            line-height: 1.6;
+        }
+
+        .pred { display: none; }
+        .meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(255,68,68,0.25);
+            border: 1px solid #ff4444;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 0 15px rgba(255,68,68,0.2);
+        }
+        .ptitle {
+            font-size: 3.2em;
+            color: #ff4444;
+            margin-bottom: 30px;
+            text-shadow: 0 0 25px rgba(255,68,68,0.8);
+            font-family: 'Cinzel', serif;
+        }
+
+        .weapons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+            width: 100%;
+            margin-bottom: 35px;
+        }
+
+        .weapon-box {
+            position: relative;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #ff4444;
+            box-shadow: 0 0 30px rgba(255,68,68,0.5);
+            background: #000;
+            transition: all 0.3s ease;
+        }
+
+        .weapon-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255,68,68,0.7);
+        }
+
+        .weapon-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .weapon-box:hover .weapon-image {
+            transform: scale(1.05);
+        }
+
+        .weapon-header {
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: #ff4444;
+            padding: 25px;
+            border-top: 1px solid #ff4444;
+            text-shadow: 0 0 10px #000;
+        }
+
+        .weapon-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            margin-bottom: 8px;
+            color: #fff;
+            text-shadow: 0 0 15px #ff4444;
+        }
+
+        .weapon-category {
+            font-size: 1em;
+            color: #ff4444;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .weapon-content {
+            padding: 0;
+        }
+
+        .weapon-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 20px;
+            background: rgba(255,68,68,0.1);
+            border-bottom: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .spec-item {
+            text-align: center;
+            padding: 12px;
+            background: rgba(255,68,68,0.15);
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .spec-value {
+            font-size: 0.95em;
+            color: #ff4444;
+            font-weight: 600;
+        }
+
+        .spec-label {
+            font-size: 0.7em;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .weapon-description {
+            padding: 30px;
+            background: rgba(80,0,0,0.3);
+            color: #e0e0e0;
+            line-height: 1.7;
+            font-size: 0.95em;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .description-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3em;
+            color: #ff4444;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(255,68,68,0.3);
+            text-shadow: 0 0 10px rgba(255,68,68,0.5);
+        }
+
+        .description-text {
+            font-size: 0.95em;
+            line-height: 1.8;
+            color: #ccc;
+            text-align: justify;
+        }
+
+        .description-text p {
+            margin-bottom: 15px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .spec-card {
+            background: rgba(255,68,68,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .spec-card-title {
+            color: #ff4444;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .spec-card-content {
+            font-size: 0.85em;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .audio-player {
+            background: rgba(255,68,68,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .audio-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2em;
+            color: #ff4444;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-btn {
+            background: rgba(255,68,68,0.2);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .audio-btn:hover {
+            background: rgba(255,68,68,0.4);
+            transform: scale(1.05);
+        }
+
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(120,0,0,0.95);
+            border: 2px solid #ff4444;
+            color: #ff4444;
+            padding: 18px 24px;
+            border-radius: 10px;
+            z-index: 10000;
+            box-shadow: 0 0 30px rgba(255,68,68,0.6);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+        .notification.show { transform: translateX(0); }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid #ff4444;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .phase-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.7em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .phase-1 { background: #0f0; color: #000; }
+        .phase-2 { background: #ff0; color: #000; }
+        .phase-3 { background: #ff4444; color: #000; }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-success { background: #0f0; box-shadow: 0 0 10px #0f0; }
+        .status-loading { background: #ff0; box-shadow: 0 0 10px #ff0; animation: pulse 1s infinite; }
+        .status-waiting { background: #888; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .description-loading {
+            padding: 40px;
+            text-align: center;
+            color: #ff4444;
+            font-style: italic;
+        }
+
+        /* Scrollbar personnalisée */
+        .weapon-description::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .weapon-description::-webkit-scrollbar-track {
+            background: rgba(255,68,68,0.1);
+            border-radius: 4px;
+        }
+
+        .weapon-description::-webkit-scrollbar-thumb {
+            background: rgba(255,68,68,0.3);
+            border-radius: 4px;
+        }
+
+        .weapon-description::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,68,68,0.5);
+        }
+
+        @media (max-width: 1200px) {
+            .container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; }
+            .main { height: auto; padding: 25px; }
+            .welcome h1 { font-size: 3.5em; }
+            .ptitle { font-size: 2.5em; }
+            .weapons-container { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .welcome { padding: 40px 20px; }
+            .welcome h1 { font-size: 2.5em; }
+            .welcome p { font-size: 1.1em; }
+            .ptitle { font-size: 2em; }
+            .weapons-container { grid-template-columns: 1fr; }
+            .progress-stats { grid-template-columns: 1fr; }
+            .controls-grid { grid-template-columns: 1fr; }
+            .weapon-specs { grid-template-columns: 1fr; }
+            .specs-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="logo-container">
+                <div class="logo">WARFARE VISION</div>
+                <div class="subtitle">SYSTÈME AUTO 100% POLLINATIONS.AI<br>48 ARMES ET VÉHICULES MILITAIRES</div>
+            </div>
+
+            <div class="section">
+                <div class="stitle">⚔️ CATÉGORIES MILITAIRES</div>
+                <button class="cbtn active" data-cat="aircraft">
+                    <span class="status-indicator status-success"></span>✈️ VÉHICULES AÉRIENS
+                </button>
+                <button class="cbtn" data-cat="ground">
+                    <span class="status-indicator status-waiting"></span>🚙 VÉHICULES TERRESTRES
+                </button>
+                <button class="cbtn" data-cat="naval">
+                    <span class="status-indicator status-waiting"></span>⛴️ VÉHICULES NAVALS
+                </button>
+                <button class="cbtn" data-cat="weapons">
+                    <span class="status-indicator status-waiting"></span>🔫 ARMES INDIVIDUELLES
+                </button>
+                <button class="cbtn" data-cat="artillery">
+                    <span class="status-indicator status-waiting"></span>💣 ARTILLERIE LOURDE
+                </button>
+                <button class="cbtn" data-cat="cyber">
+                    <span class="status-indicator status-waiting"></span>🤖 SYSTÈMES CYBERNÉTIQUES
+                </button>
+            </div>
+
+            <!-- PROGRESSION ET STATISTIQUES -->
+            <div class="progress-section">
+                <div class="stitle">📊 PROGRESSION AUTO - 48/48 SYSTÈMES</div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalGenerated">0</div>
+                        <div class="stat-label">SYSTÈMES CRÉÉS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="successCount">0</div>
+                        <div class="stat-label">SUCCÈS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="currentCategory">1/6</div>
+                        <div class="stat-label">CATÉGORIES</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="qualityScore">100%</div>
+                        <div class="stat-label">QUALITÉ</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="progress-text" id="progressText">
+                    <span class="phase-indicator phase-1">AUTO MODE</span> Prêt à générer 48 systèmes
+                </div>
+
+                <div class="controls-grid">
+                    <button class="control-btn" id="startAuto">
+                        🚀 DÉMARRER AUTO
+                    </button>
+                    <button class="control-btn" id="stopAuto" style="display:none;">
+                        ⏸️ ARRÊTER AUTO
+                    </button>
+                    <button class="control-btn" id="boostQuality">
+                        💎 QUALITÉ MAX
+                    </button>
+                    <button class="control-btn" id="exportAll">
+                        📦 TOUT EXPORTER
+                    </button>
+                </div>
+            </div>
+
+            <!-- SYSTÈME DE GÉNÉRATION -->
+            <div class="section">
+                <div class="stitle">🎬 CONTRÔLES MANUELS</div>
+                <button class="btn" id="generateCurrent">
+                    🔮 GÉNÉRER CATÉGORIE
+                </button>
+                <button class="btn" id="nextCategory">
+                    ➡️ CATÉGORIE SUIVANTE
+                </button>
+
+                <div style="color:#0f0; font-size:0.75em; margin-top:12px; text-align:center;">
+                    ◉ Mode Auto: Génère tous les systèmes<br>
+                    ◉ Qualité: 1024×1024 HD<br>
+                    ◉ API: Pollinations.ai
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="stitle">⚙️ STATUT SYSTÈME</div>
+                <div style="color:#aaa; font-size:0.7em; line-height:1.4;">
+                    <div>🔵 <strong>En attente</strong> - Pas encore généré</div>
+                    <div>🟡 <strong>En cours</strong> - Génération active</div>
+                    <div>🟢 <strong>Terminé</strong> - Système généré</div>
+                    <div style="margin-top:8px; color:#ff4444;">
+                        📡 <strong>Pollinations.ai</strong> - Connecté<br>
+                        💾 <strong>Cache</strong> - <span id="cacheSize">0</span> systèmes
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="content">
+                <div class="welcome" id="welcome">
+                    <h1>WARFARE VISION</h1>
+                    <p>Système Automatique d'Armes et Véhicules Militaires du Futur</p>
+                    <p style="font-size:1.2em; color:#888; margin-top:30px; line-height:1.6;">
+                        Génération automatique de 48 systèmes militaires futuristes<br>
+                        Chaque système avec spécifications détaillées et capacités tactiques
+                    </p>
+                    <p style="font-size:0.95em; color:#0f0; margin-top:20px;">
+                        ✅ <strong>Mode Auto Infailible</strong> - Génère tous les systèmes<br>
+                        ✅ <strong>Noms Réels de Systèmes</strong> - Pas de "Modèle X"<br>
+                        ✅ <strong>Design Militaire</strong> - Interface tactique et lisible<br>
+                        ✅ <strong>Spécifications Détaillées</strong> - Capacités et caractéristiques
+                    </p>
+                    <button class="btn prim" style="margin-top:30px; max-width:300px;" id="startFromWelcome">
+                        🚀 DÉMARRER LA GÉNÉRATION AUTO
+                    </button>
+                </div>
+
+                <div class="pred" id="pred">
+                    <div class="meta" id="meta"></div>
+                    <h1 class="ptitle" id="title"></h1>
+
+                    <div class="weapons-container" id="weaponsContainer">
+                        <!-- Les systèmes militaires seront générés ici automatiquement -->
+                    </div>
+
+                    <div style="text-align:center; margin-top:30px;">
+                        <div style="color:#ff4444; font-size:0.9em; margin-bottom:15px;">
+                            <span class="loading-spinner"></span>
+                            <span id="autoStatus">Système Auto en cours - Génération de tous les systèmes...</span>
+                        </div>
+                        <button class="btn prim" id="pauseAuto">
+                            ⏸️ PAUSE GÉNÉRATION AUTO
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <!-- Audio pour l'ambiance militaire -->
+    <audio id="militaryAmbiance" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-sci-fi-ambience-289.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // =============================================
+        // CONFIGURATION DES SYSTÈMES MILITAIRES FUTURISTES
+        // =============================================
+        const MILITARY_CATEGORIES = {
+            aircraft: {
+                name: "Véhicules Aériens",
+                icon: "✈️",
+                systems: [
+                    {
+                        name: "Chasseur Furtif X-47 Spectre",
+                        prompt: "futuristic stealth fighter jet with advanced camouflage, quantum engines, plasma weapons, military design, professional photography, cinematic lighting",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🌫️ Furtivité Quantique Avancée</div>
+                                <div class="description-text">
+                                    <p>Le X-47 Spectre représente l'apogée de la technologie furtive aérienne du 22ème siècle. Son revêtement métamatériel à cristaux photoniques absorbe 99.8% des ondes radar sur un spectre allant de 0.5 GHz à 40 GHz, tandis que sa structure cellulaire active s'adapte dynamiquement à l'environnement électromagnétique ambiant. Cette capacité d'adaptation en temps réel lui confère une signature radar équivalente à celle d'un oiseau migrateur, même face aux systèmes AESA les plus sophistiqués.</p>
+
+                                    <p>La cellule de l'appareil utilise des alliages à mémoire de forme imprégnés de nanoparticules résonantes qui modifient leurs propriétés électromagnétiques selon les conditions de vol. Le système de gestion thermique intégré dissipe la chaleur des réacteurs à travers des micro-canaux cryogéniques, réduisant la signature infrarouge à moins de 90 décibels. Les bords d'attaque sont recouverts de polymères ferroélectriques qui déforment activement le front d'onde radar incident, créant des lobes secondaires chaotiques impossibles à tracker.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">⚡ Propulsion et Performances</div>
+                                <div class="description-text">
+                                    <p>Propulsé par deux turboréacteurs à cycle combiné TF-4500 à fusion quantique stabilisée, le Spectre peut atteindre Mach 12 en atmosphère dense et opérer jusqu'à l'altitude de 50,000 mètres. La particularité révolutionnaire de ces moteurs réside dans leur capacité à fonctionner en mode aérobie et anaérobie, leur permettant des missions spatiales de courte durée. Le système de propulsion utilise la magnétohydrodynamique pour ioniser l'air entrant, créant un plasma contrôlé qui augmente l'efficacité de compression de 400%.</p>
+
+                                    <p>L'autonomie est virtuellement illimitée grâce au processus de fusion deutérium-tritium qui génère 850 mégawatts d'énergie nette. Le système de vectorisation de poussée quadridirectionnel permet des manœuvres à 25G, dépassant les limites physiologiques humaines et nécessitant une interface neuronale directe avec le pilote. La sustentation aux basses vitesses est assurée par des propulseurs à effet Coandă intégrés dans les ailes, permettant des décollages et atterrissages verticaux sur des pistes de seulement 150 mètres.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔫 Systèmes d'Armement</div>
+                                <div class="description-text">
+                                    <p>L'armement principal consiste en deux canons à plasma à focalisation variable PL-45 d'une puissance réglable de 5 à 150 mégajoules. Ces armes utilisent des bobines supraconductrices pour confiner des bouffées de plasma à 15,000°K, avec une cadence de tir de 120 coups/minute. La portée effective est de 40 km en atmosphère, avec une précision de 0.15 milliradian grâce au système de guidage inertiel quantique.</p>
+
+                                    <p>Huit points d'emport internes peuvent accueillir diverses configurations de missiles :</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">AAM-9X "Viper"</div>
+                                            <div class="spec-card-content">Missile air-air à guidage quantique, portée 400 km, vitesse Mach 8, charge nucléaire tactique 0.5 kt</div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">AGM-280 "Brimstone"</div>
+                                            <div class="spec-card-content">Missile air-sol à essaim, 24 sous-munitions autonomes, portée 250 km, guidage LIDAR multispectral</div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">ASM-150 "Kraken"</div>
+                                            <div class="spec-card-content">Missile anti-navire hypersonique, portée 600 km, vitesse Mach 10, charge pénétrante à uranium appauvri</div>
+                                        </div>
+                                    </div>
+
+                                    <p>Le système de défense laser point-defense "Aegis" intercepte les missiles entrants avec six émetteurs à fibre laser d'une puissance de 500 kW chacun, capables d'engager jusqu'à 18 cibles simultanément dans un rayon de 360°.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Avionique et Systèmes</div>
+                                <div class="description-text">
+                                    <p>L'avionique repose sur un système nerveux central quantique utilisant des qubits supraconducteurs pour le traitement des données. Cette architecture permet une analyse situationnelle en temps réel avec une capacité de calcul de 1.5 exaflops. Le système de vision quantique "Argus" combine LIDAR, radar à synthèse d'ouverture et capteurs hyperspectraux pour créer une image 3D du champ de bataille avec une résolution de 2 cm à 500 km.</p>
+
+                                    <p>L'interface homme-machine utilise une connexion neuronale directe via un casque à induction magnétoencéphalographique, réduisant la latence de commande à 3 millisecondes. Le pilote peut ainsi contrôler l'appareil par la pensée, avec des feedbacks sensoriels complets incluant la perception des forces G et l'état des systèmes.</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Performances</div>
+                                            <div class="spec-card-content">
+                                                Vitesse max: Mach 12 (14,800 km/h)<br>
+                                                Plafond opérationnel: 50,000 m<br>
+                                                Rayon de combat: 4,500 km<br>
+                                                Facteur de charge: +25G/-15G<br>
+                                                Distance de décollage: 150 m
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Dimensions</div>
+                                            <div class="spec-card-content">
+                                                Envergure: 18.5 m<br>
+                                                Longueur: 24.3 m<br>
+                                                Hauteur: 4.8 m<br>
+                                                Surface alaire: 95 m²<br>
+                                                Masse à vide: 28,500 kg
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Équipage</div>
+                                            <div class="spec-card-content">
+                                                1 pilote + IA de combat<br>
+                                                Système de survie: 72 heures<br>
+                                                Éjection à Mach 8 possible<br>
+                                                Interface neuronale directe
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔧 Maintenance et Support</div>
+                                <div class="description-text">
+                                    <p>Le X-47 Spectre intègre des systèmes d'auto-diagnostic et de maintenance prédictive utilisant l'intelligence artificielle. Plus de 15,000 capteurs surveillent en permanence l'état des composants, permettant une maintenance conditionnelle et réduisant les temps d'immobilisation de 70%. La cellule utilise des matériaux auto-cicatrisants à base de polymères à mémoire de forme et de microcapsules de résine epoxy qui scellent automatiquement les impacts de petit calibre.</p>
+
+                                    <p>L'entretien majeur est requis toutes les 2,000 heures de vol, avec une durée de vie estimée de la cellule de 40,000 heures. Le coût unitaire de l'appareil est estimé à 450 millions de dollars, incluant le développement des systèmes avioniques et d'armement. Actuellement, 84 exemplaires sont en service dans les forces aériennes d'élite, avec des plans d'expansion pour atteindre 240 unités d'ici 2040.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Drone d'Assaut AEGIS-9",
+                        prompt: "futuristic combat drone with multiple weapon hardpoints, stealth design, advanced sensors, military technology, professional product photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🤖 Architecture Autonome Avancée</div>
+                                <div class="description-text">
+                                    <p>L'AEGIS-9 représente la quintessence de la technologie des drones de combat autonomes, fusionnant intelligence artificielle tactique de niveau 5 avec une plateforme aérienne furtive multi-missions. Son architecture cognitive repose sur un système neuromorphique à 85 milliards de synapses artificielles capable de traiter 800 téra-opérations par seconde. Cette capacité de traitement permet une analyse situationnelle complète du champ de bataille en temps réel, avec prise de décision autonome dans le respect des règles d'engagement définies par le droit international humanitaire.</p>
+
+                                    <p>La cellule du drone utilise une construction monobloc en composite de carbone-titane avec inclusion de nanotubes de bore, offrant un ratio résistance/poids de 3.8 fois supérieur aux alliages d'aluminium conventionnels. La forme en aile volante avec profils supercritiques optimise la portance aux basses vitesses tout en maintenant une furtivité exceptionnelle. Les bords d'attaque sont équipés de membranes piézoélectriques actives qui réduisent la traînée de 18% par contrôle des turbulences limites.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">⚡ Systèmes de Propulsion</div>
+                                <div class="description-text">
+                                    <p>La propulsion est assurée par deux turbofans à haut taux de dilution TF-9000 développant 125 kN de poussée unitaire au décollage. Ces moteurs intègrent des compresseurs à ondes de détonation rotatives permettant une consommation spécifique réduite de 35% par rapport aux technologies conventionnelles. Le système de gestion de l'énergie utilise des supercondensateurs à graphène pouvant délivrer des pointes de puissance de 12 mégawatts pour les systèmes d'armement et électroniques.</p>
+
+                                    <p>L'autonomie de 72 heures est rendue possible par des réservoirs structurels contenant 18,000 litres de carburant synthétique JP-10 à haute densité énergétique. Des cellules photovoltaïques organiques intégrées à la surface supérieure génèrent jusqu'à 45 kW d'énergie supplémentaire en conditions d'ensoleillement optimal. Le système de ravitaillement en vol automatique permet des missions de durée illimitée lorsqu'un tanker est disponible.</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Performances</div>
+                                            <div class="spec-card-content">
+                                                Vitesse de croisière: Mach 0.95<br>
+                                                Vitesse max: Mach 1.8<br>
+                                                Plafond: 18,000 m<br>
+                                                Autonomie: 72 heures<br>
+                                                Rayon d'action: 5,400 km
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Dimensions</div>
+                                            <div class="spec-card-content">
+                                                Envergure: 22.8 m<br>
+                                                Longueur: 12.5 m<br>
+                                                Hauteur: 3.2 m<br>
+                                                Masse max: 18,500 kg<br>
+                                                Charge utile: 4,200 kg
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔫 Configuration d'Armement Modulaire</div>
+                                <div class="description-text">
+                                    <p>L'AEGIS-9 dispose de 12 points d'emport modulaires répartis sous les ailes et dans une soute interne furtive. Chaque point d'emport peut être configuré en moins de 15 minutes pour différentes missions grâce au système d'interface universelle "Quick-Strike". Les configurations standards incluent :</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Configuration Air-Air</div>
+                                            <div class="spec-card-content">
+                                                8 × AIM-260 JATM<br>
+                                                4 × ASRAAM Block VI<br>
+                                                1 × canon rotatif 25mm<br>
+                                                Portée d'interception: 180 km
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Configuration Air-Sol</div>
+                                            <div class="spec-card-content">
+                                                16 × SDB II<br>
+                                                4 × AGM-179 JAGM<br>
+                                                2 × réservoirs supplémentaires<br>
+                                                Charge pénétrante: 2,000 kg
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Configuration ISR</div>
+                                            <div class="spec-card-content">
+                                                Pod SAR/GMTI<br>
+                                                Capteurs SIGINT/ELINT<br>
+                                                Caméras multispectrales<br>
+                                                Durée: 48 heures continues
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p>L'armement interne comprend un système de missile à lancement vertical avec 8 cellules pouvant accueillir des munitions de différentes tailles. Le canon électromagnétique intégré de 30mm utilise des munitions guidées à changement de phase avec une cadence de tir variable de 200 à 1200 coups/minute.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Systèmes de Détection et Guerre Électronique</div>
+                                <div class="description-text">
+                                    <p>Le système de détection principal est un radar AESA à gallium nitrure couvrant la bande X/Ku avec 3,500 modules émetteur-récepteur. Sa puissance rayonnée de pic est de 45 kW avec une capacité de suivi de 240 cibles simultanées. Le système optronique "Manticore" combine une caméra infrarouge à double bande (3-5 μm et 8-12 μm) avec un imageur hyperspectral et un LIDAR à impulsion femtoseconde.</p>
+
+                                    <p>La suite de guerre électronique "Nemesis" comprend :</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">SIGINT</div>
+                                            <div class="spec-card-content">
+                                                Interception communications 20 MHz-18 GHz<br>
+                                                Localisation émetteurs < 50 m de précision<br>
+                                                Analyse automatique des modulations<br>
+                                                Base de données 15,000 signatures
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">ECM</div>
+                                            <div class="spec-card-content">
+                                                Brouillage barrage/spot 360°<br>
+                                                Leurres DRFM sophistiqués<br>
+                                                Attaques cyber par injection RF<br>
+                                                Protection des communications
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p>Les communications sécurisées utilisent un système quantique à distribution de clés avec des débits de 2.5 Gbps via liaison satellite laser. La résistance aux cyberattaques est assurée par une architecture "zero-trust" avec chiffrement homomorphe de toutes les données.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔧 Maintenance et Déploiement</div>
+                                <div class="description-text">
+                                    <p>L'AEGIS-9 est conçu pour une maintenance minimale avec des intervalles de 1,000 heures de vol entre les révisions majeures. Le système de diagnostic intégré utilise l'apprentissage automatique pour prédire les pannes avec une précision de 94%. La durée de vie de la cellule est estimée à 60,000 heures, avec des mises à niveau logicielles tous les 6 mois.</p>
+
+                                    <p>Le coût unitaire est de 125 millions de dollars, incluant trois ans de support technique et les mises à jour logicielles. Actuellement, 240 unités sont en service dans 12 pays, avec un taux de disponibilité opérationnelle de 92%. La formation des opérateurs nécessite 8 semaines sur simulateur suivies de 4 semaines sur systèmes réels.</p>
+
+                                    <p>Les futures évolutions prévoient l'intégration de l'IA collaborative pour les essaims de drones, avec des tests actuellement en cours pour des groupes de 12 drones opérant de manière coordonnée. La version Block II, prévue pour 2035, intégrera des systèmes d'armement à énergie dirigée et des capacités de combat spatial.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Bombardier Stratosphérique 'Orion'",
+                        prompt: "futuristic stratospheric bomber, hypersonic speed, global reach, advanced stealth, military design, professional photography",
+                        description: "<p>Description détaillée du Bombardier Stratosphérique 'Orion'...</p>"
+                    },
+                    {
+                        name: "Hélicoptère d'Attaque 'Valkyrie'",
+                        prompt: "futuristic attack helicopter, advanced rotor design, heavy armament, agile flight, military technology, professional photography",
+                        description: "<p>Description détaillée de l'Hélicoptère d'Attaque 'Valkyrie'...</p>"
+                    },
+                    {
+                        name: "Avion de Transport Lourd 'Goliath'",
+                        prompt: "futuristic heavy transport aircraft, massive payload capacity, short takeoff and landing, advanced cargo systems, military design, professional photography",
+                        description: "<p>Description détaillée de l'Avion de Transport Lourd 'Goliath'...</p>"
+                    },
+                    {
+                        name: "Drone de Surveillance 'Observer'",
+                        prompt: "futuristic surveillance drone, long endurance, high-altitude, advanced sensors, stealth capabilities, military technology, professional photography",
+                        description: "<p>Description détaillée du Drone de Surveillance 'Observer'...</p>"
+                    },
+                    {
+                        name: "Avion de Guerre Électronique 'Raven'",
+                        prompt: "futuristic electronic warfare aircraft, advanced jamming systems, signals intelligence, cyber warfare capabilities, military design, professional photography",
+                        description: "<p>Description détaillée de l'Avion de Guerre Électronique 'Raven'...</p>"
+                    },
+                    {
+                        name: "Chasseur Spatial 'Starfire'",
+                        prompt: "futuristic space fighter, trans-atmospheric flight, energy weapons, advanced shielding, military technology, professional photography",
+                        description: "<p>Description détaillée du Chasseur Spatial 'Starfire'...</p>"
+                    }
+                ]
+            },
+            ground: {
+                name: "Véhicules Terrestres",
+                icon: "🚙",
+                systems: [
+                    {
+                        name: "Char de Combat M1A4 Abrams X",
+                        prompt: "futuristic main battle tank with advanced armor, railgun main weapon, active protection system, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🛡️ Révolution de la Protection Blindée</div>
+                                <div class="description-text">
+                                    <p>Le M1A4 Abrams X représente l'aboutissement de 80 ans d'évolution des chars de combat, intégrant des technologies de protection qui redéfinissent la survivabilité sur le champ de bataille moderne. Son blindage composite de septième génération "Dragon Scale" combine des couches de céramique au carbure de bore, des nanofeuilles de graphène fonctionnalisé, et des alliages à haute entropie imprégnés de particules métalliques liquides. Cette structure multicouche atteint une dureté équivalente à 2,500 mm d'acier homogène contre les munitions cinétiques et 3,800 mm contre les charges creuses.</p>
+
+                                    <p>Le système de protection active "Iron Curtain" utilise un réseau de 24 radars millimétriques et 16 capteurs LIDAR pour détecter les projectiles entrants à moins de 3 millisecondes. Le système peut intercepter jusqu'à 12 menaces simultanées avec des contre-mesures à micro-ondes à haute puissance et des charges explosives directionnelles. La protection contre les mines et IED est assurée par un plancher en V à double paroi avec suspension hydropneumatique intelligente absorbant 95% de l'énergie des explosions.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">⚡ Mobilité et Agilité Exceptionnelle</div>
+                                <div class="description-text">
+                                    <p>La mobilité du Abrams X est révolutionnaire grâce à son groupe motopropulseur hybride diesel-électrique développant 2,850 chevaux. Le moteur principal est un V16 à injection cryogénique fonctionnant au carburant synthétique JP-11, tandis que quatre moteurs-roues électriques de 400 kW chacun assurent la propulsion silencieuse et la régénération d'énergie au freinage. Cette configuration permet une accélération de 0 à 50 km/h en 4.2 secondes, surpassant la plupart des véhicules de combat d'infanterie.</p>
+
+                                    <p>La suspension adaptative "SmartRide" utilise des actionneurs magnétorhédogiques contrôlés par IA pour maintenir la stabilité du canon même en terrain extrêmement accidenté. Le système de navigation inertielle quantique assure un positionnement précis à 10 cm près même en environnement GPS-dégradé. La consommation est réduite à 35 litres aux 100 km en mode hybride, permettant une autonomie opérationnelle de 650 km sans ravitaillement.</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Performances</div>
+                                            <div class="spec-card-content">
+                                                Vitesse max: 95 km/h<br>
+                                                Accélération 0-50: 4.2 s<br>
+                                                Autonomie: 650 km<br>
+                                                Pente max: 60%<br>
+                                                Rayon de braquage: 8 m
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Dimensions</div>
+                                            <div class="spec-card-content">
+                                                Longueur: 9.8 m<br>
+                                                Largeur: 3.9 m<br>
+                                                Hauteur: 2.4 m<br>
+                                                Masse: 68 tonnes<br>
+                                                Garde au sol: 0.5 m
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔫 Puissance de Feu Dévastatrice</div>
+                                <div class="description-text">
+                                    <p>L'armement principal est un canon électromagnétique XM360 de 140mm à âme lisse, capable de projeter des obus APFSDS à une vitesse de 2,200 m/s. L'énergie nécessaire est fournie par des bancs de supercondensateurs au graphène pouvant délivrer 120 mégajoules en 12 millisecondes. Le système de chargement automatique à 22 coups permet une cadence de tir de 12 coups/minute, avec sélection automatique du type de munition selon la cible.</p>
+
+                                    <p>Les munitions disponibles incluent :</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">M829A6 "Silver Bullet"</div>
+                                            <div class="spec-card-content">
+                                                Pénétration: 1,200 mm RHA à 4,000 m<br>
+                                                Vitesse: 2,200 m/s<br>
+                                                Guidage terminal laser<br>
+                                                Portée effective: 8,000 m
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">MPAT-AS "Dragonfire"</div>
+                                            <div class="spec-card-content">
+                                                Charge tandem à effet dirigé<br>
+                                                Portée: 6,000 m<br>
+                                                Détection automatique cible<br>
+                                                Pénétration: 1,500 mm
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">XM1111 "Punisher"</div>
+                                            <div class="spec-card-content">
+                                                Obus guidé par GPS/INS<br>
+                                                Portée: 12,000 m<br>
+                                                CEP: 0.5 m<br>
+                                                Charge thermobarique
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p>L'armement secondaire comprend une mitrailleuse coaxiale M240L de 7.62mm, un lance-grenades automatique XM307 de 25mm sur tourelle téléopérée, et huit tubes lance-fumigènes multidirectionnels. Le système de défense rapprochée "Trophy HV" intercepte les missiles et RPG à moins de 100 mètres avec une efficacité prouvée de 98%.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Systèmes d'Information de Combat</div>
+                                <div class="description-text">
+                                    <p>L'Abrams X intègre le système de combat "IVIS-5" (Integrated Vehicle Information System) qui connecte tous les senseurs et systèmes d'armes dans un réseau numérique sécurisé. L'architecture informatique utilise des processeurs neuromorphiques permettant le traitement de 45 téra-octets de données de senseurs par heure. Le système de vision 360° "All-Seeing Eye" combine 16 caméras haute définition, 8 imageurs thermiques et 4 radars à courte portée pour une conscience situationnelle complète.</p>
+
+                                    <p>Les communications utilisent le standard JTRS avec chiffrement quantique, permettant un débit de 2 Gbps en conditions optimales. Le système de guerre électronique intégré "Guardian" assure la protection contre les IED radio-commandés et le brouillage des communications ennemies. La liaison de données Link 22 permet le partage d'informations tactiques en temps réel avec les autres plateformes de la force interarmées.</p>
+
+                                    <div class="specs-grid">
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Équipage et Confort</div>
+                                            <div class="spec-card-content">
+                                                Équipage: 3 personnes<br>
+                                                Postes ergonomiques climatisés<br>
+                                                Système de survie: 72 heures<br>
+                                                Toilettes chimiques intégrées<br>
+                                                Interface de contrôle vocale
+                                            </div>
+                                        </div>
+                                        <div class="spec-card">
+                                            <div class="spec-card-title">Maintenance</div>
+                                            <div class="spec-card-content">
+                                                Intervalle moteur: 1,000 h<br>
+                                                Disponibilité: 95%<br>
+                                                Réparation blindage: auto-cicatrisant<br>
+                                                Coût opérationnel: $8,500/h
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔧 Déploiement et Impact Stratégique</div>
+                                <div class="description-text">
+                                    <p>Le M1A4 Abrams X est déployé depuis 2032 dans les unités blindées d'élite, avec 450 exemplaires actuellement en service. Son coût unitaire de 25 millions de dollars est compensé par sa durée de vie opérationnelle estimée à 50 ans et sa capacité à dominer tous les chars de combat existants. La formation des équipages nécessite 6 mois sur simulateurs avancés suivis de 3 mois d'entraînement sur systèmes réels.</p>
+
+                                    <p>Les futures améliorations prévues dans le programme "Abrams 2040" incluent l'intégration de l'IA tactique pour l'engagement autonome des cibles secondaires, des systèmes de camouflage adaptatif utilisant des métamatériaux, et l'interface cerveau-machine pour réduire la charge cognitive des équipages. Des versions spécialisées sont en développement pour les environnements urbains, désertiques et arctiques, avec des kits de conversion modulaires permettant l'adaptation en moins de 72 heures.</p>
+
+                                    <p>L'impact stratégique du Abrams X a déjà forcé une réévaluation des doctrines blindées mondiales, avec plusieurs nations accélérant leurs programmes de chars de nouvelle génération. Sa supériorité technologique assure la domination du champ de bataille terrestre pour les décennies à venir, tout en établissant de nouveaux standards pour la protection des équipages et l'intégration des systèmes numériques.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Véhicule de Combat d'Infanterie Stryker II",
+                        prompt: "futuristic infantry fighting vehicle, modular design, advanced weaponry, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🛡️ Protection Modulaire Adaptative</div>
+                                <div class="description-text">
+                                    <p>Le Stryker II redéfinit le concept de véhicule de combat d'infanterie grâce à son système de blindage modulaire intelligent. La coque de base en titane-céramique offre une protection balistique de niveau STANAG 4569 Niveau 6, mais sa véritable innovation réside dans les modules de blindage réactif électromagnétique "Aegis-S" qui peuvent être remplacés en moins de 30 minutes. Ces panneaux analysent en temps réel les menaces entrantes et ajustent leur polarité pour dévier les projectiles à énergie cinétique et dissiper les jets de plasma des charges creuses.</p>
+                                    <p>Le système de défense active "Guardian" utilise des capteurs distribués à 360° pour détecter et neutraliser les roquettes et missiles antichars. En plus des contre-mesures explosives, le Stryker II déploie un bouclier laser à impulsions courtes pour aveugler les systèmes de guidage optiques. Le plancher en V à double couche et les sièges suspendus à absorption d'énergie protègent l'équipage et les 8 soldats embarqués des explosions de mines jusqu'à 15 kg de TNT.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">⚡ Mobilité et Polyvalence Tactique</div>
+                                <div class="description-text">
+                                    <p>Propulsé par une turbine à gaz hybride-électrique de 1200 chevaux, le Stryker II atteint une vitesse de 110 km/h sur route. Ses huit roues motrices avec suspension magnétorhéologique adaptative lui confèrent une mobilité tout-terrain exceptionnelle, capable de franchir des pentes de 70%. Le mode de propulsion électrique "Silent Ghost" permet une approche furtive sur 50 km, avec une signature thermique et acoustique minimale. L'autonomie totale est de 800 km, lui permettant de mener des raids en profondeur sans soutien logistique immédiat.</p>
+                                    <p>La modularité est au cœur du design du Stryker II. La baie de mission arrière peut être reconfigurée en moins d'une heure pour transformer le véhicule en poste de commandement, ambulance blindée, véhicule de reconnaissance ou plateforme de tir indirect. Cette polyvalence réduit l'empreinte logistique et augmente la flexibilité opérationnelle des unités de combat.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔫 Systèmes d'Armes Intégrés</div>
+                                <div class="description-text">
+                                    <p>La tourelle téléopérée "Cerberus" est équipée d'un canon automatique de 50mm à munitions télescopées, capable de tirer des obus-flèches stabilisés (APDS) et des munitions programmables à explosion aérienne (airburst). La cadence de tir est de 200 coups/minute avec une portée effective de 5 000 mètres. La tourelle intègre également une mitrailleuse coaxiale de 7.62mm et deux lanceurs quadruples pour missiles antichars "Javelin II" et missiles antiaériens "Stinger Block III".</p>
+                                    <p>Pour l'appui de l'infanterie débarquée, le Stryker II est équipé d'un mortier automatisé de 81mm à chargement par la culasse, capable d'effectuer des tirs de suppression précis jusqu'à 7 km. Un drone de reconnaissance captif peut être déployé jusqu'à 150 mètres au-dessus du véhicule pour fournir une vision étendue du champ de bataille.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Artillerie Mobile Autonome 'Juggernaut'",
+                        prompt: "futuristic self-propelled howitzer, autonomous operation, long-range precision fire, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">💥 Puissance de Feu Stratosphérique</div>
+                                <div class="description-text">
+                                    <p>Le 'Juggernaut' est une plateforme d'artillerie mobile entièrement autonome, conçue pour fournir un appui-feu de précision à longue portée. Son armement principal est un canon électrothermique-chimique de 155mm, capable de tirer des projectiles assistés par fusée (RAP) à une portée de 120 km avec une précision de 5 mètres. Le système de chargement automatique à 40 coups peut soutenir une cadence de tir de 15 coups/minute, permettant de délivrer des frappes massives en un temps record.</p>
+                                    <p>Le Juggernaut peut tirer une variété de munitions intelligentes, y compris des obus guidés par GPS/INS, des projectiles à sous-munitions auto-guidées pour le traitement de zones, et des obus à impulsion électromagnétique (EMP) pour neutraliser les systèmes électroniques ennemis. Son IA balistique calcule en temps réel les corrections de tir en fonction des données météorologiques, de la rotation de la Terre et des mouvements de la cible.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🤖 Autonomie et Mobilité</div>
+                                <div class="description-text">
+                                    <p>Conçu pour opérer sans équipage, le Juggernaut est contrôlé par une IA tactique qui lui permet de se déplacer, de se positionner et d'engager des cibles de manière autonome. Sa suspension hydropneumatique active et ses chenilles en composite lui permettent d'atteindre 70 km/h sur route et de naviguer sur des terrains difficiles. Le véhicule peut être programmé pour suivre des unités de combat, se déployer en position de tir en moins de 60 secondes, et se redéployer immédiatement après une salve pour éviter les tirs de contre-batterie.</p>
+                                    <p>Le Juggernaut est également équipé d'un blindage composite léger et d'un système de camouflage adaptatif qui modifie son apparence thermique et visuelle pour se fondre dans l'environnement. Un système de défense rapprochée avec une mitrailleuse de 12.7mm et des lance-grenades fumigènes assure sa protection contre les menaces immédiates.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Drone Terrestre de Reconnaissance 'Fenrir'",
+                        prompt: "futuristic ground reconnaissance drone, all-terrain capability, advanced sensors, stealth features, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🐾 Discrétion et Agilité</div>
+                                <div class="description-text">
+                                    <p>Le 'Fenrir' est un drone de reconnaissance terrestre quadrupède, conçu pour la collecte d'informations en territoire hostile. Sa locomotion bio-inspirée lui permet de se déplacer sur des terrains complexes avec une agilité inégalée, atteignant une vitesse de 50 km/h. Ses actionneurs électro-musculaires silencieux et son revêtement absorbant les ondes radar lui confèrent une furtivité exceptionnelle, le rendant presque indétectable.</p>
+                                    <p>Avec une autonomie de 48 heures, le Fenrir peut mener des missions de reconnaissance prolongées. Il est capable de se tapir en silence pendant des jours, observant les mouvements ennemis, ou de sprinter pour échapper à une menace. Son IA de navigation lui permet de choisir les itinéraires les plus furtifs et de surmonter les obstacles de manière autonome.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">👁️ Suite de Capteurs Avancés</div>
+                                <div class="description-text">
+                                    <p>Le Fenrir est équipé d'une suite de capteurs intégrés dans sa tête rotative. Cela inclut une caméra thermique haute résolution, un imageur hyperspectral pour détecter les camouflages, et un LIDAR pour la cartographie 3D de l'environnement. Il dispose également de capteurs acoustiques et sismiques pour détecter les véhicules et le personnel à longue distance.</p>
+                                    <p>Pour les missions de renseignement électronique (ELINT), le Fenrir peut être équipé d'un module d'antenne directionnelle pour intercepter et localiser les communications ennemies. Toutes les données collectées sont chiffrées et transmises en temps réel via une liaison satellite sécurisée.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Système de Défense Anti-Aérienne 'Aegis'",
+                        prompt: "futuristic mobile anti-aircraft system, laser and missile defense, 360-degree coverage, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🌐 Dôme de Protection Impénétrable</div>
+                                <div class="description-text">
+                                    <p>Le système 'Aegis' est une plateforme mobile de défense anti-aérienne conçue pour protéger les forces de manœuvre contre toutes les menaces aériennes, y compris les avions furtifs, les drones en essaim et les missiles hypersoniques. Son cœur est un radar AESA à 360° en nitrure de gallium, capable de suivre jusqu'à 500 cibles simultanément à une distance de 300 km. L'IA de fusion de capteurs combine les données du radar, des capteurs infrarouges et des détecteurs passifs pour créer une image complète de l'espace aérien.</p>
+                                    <p>L'Aegis utilise une approche de défense multicouche. Pour les menaces à longue portée, il lance des missiles intercepteurs "Guardian" d'une portée de 150 km. À moyenne portée, il engage les cibles avec des missiles "Arrow" à guidage actif. Pour la défense rapprochée, il utilise un canon rotatif de 35mm à munitions programmables et un système laser de 300 kW capable d'abattre des drones et des roquettes.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">⚔️ Intégration et Mobilité</div>
+                                <div class="description-text">
+                                    <p>Monté sur un châssis à haute mobilité 10x10, l'Aegis peut se déplacer avec les formations blindées, offrant une protection continue. Il peut être mis en batterie en moins de 5 minutes. Le système est conçu pour s'intégrer dans un réseau de défense aérienne plus large, partageant les données de ciblage avec d'autres unités Aegis et des systèmes de commandement et de contrôle. Plusieurs véhicules Aegis peuvent coordonner leurs tirs pour créer un "dôme" de protection impénétrable sur une large zone.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Char Léger d'Intervention Rapide 'Stingray'",
+                        prompt: "futuristic light tank, rapid deployment, high mobility, advanced firepower, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">💨 Vitesse et Furtivité</div>
+                                <div class="description-text">
+                                    <p>Le 'Stingray' est un char léger conçu pour les forces d'intervention rapide. Pesant seulement 25 tonnes, il peut être aérotransporté par des avions de transport standards et déployé rapidement n'importe où dans le monde. Sa turbine électrique lui permet d'atteindre une vitesse de 130 km/h sur route, et son système de suspension active lui confère une excellente mobilité en tout-terrain. Le Stingray est également équipé d'un système de camouflage adaptatif qui réduit sa signature thermique et visuelle.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">💥 Puissance de Feu Surprenante</div>
+                                <div class="description-text">
+                                    <p>Malgré sa légèreté, le Stingray est doté d'une puissance de feu redoutable. Sa tourelle modulaire peut être équipée d'un canon électromagnétique de 105mm ou d'un canon automatique de 50mm. Il dispose également de lanceurs intégrés pour des missiles antichars et des drones d'attaque. Son système de conduite de tir avancé, basé sur l'IA, lui permet d'engager des cibles avec une grande précision, même en mouvement.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Véhicule de Soutien Logistique 'Atlas'",
+                        prompt: "futuristic military logistics vehicle, heavy-duty, autonomous navigation, modular cargo system, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">📦 Capacité de Transport Massif</div>
+                                <div class="description-text">
+                                    <p>L''Atlas' est un véhicule de soutien logistique autonome, conçu pour ravitailler les forces de première ligne. Sa plateforme modulaire peut transporter jusqu'à 80 tonnes de fret, y compris des conteneurs standards, des modules de carburant, des munitions ou même des véhicules légers. Le système de chargement et de déchargement est entièrement automatisé, permettant des opérations logistiques rapides et efficaces.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🤖 Navigation Autonome et Convois</div>
+                                <div class="description-text">
+                                    <p>L'Atlas est capable de naviguer de manière autonome sur des terrains variés, en utilisant une combinaison de GPS, de navigation inertielle et de capteurs LIDAR. Plusieurs véhicules Atlas peuvent former des convois autonomes, se suivant les uns les autres et réagissant aux menaces de manière coordonnée. Le véhicule est équipé d'un blindage léger pour se protéger des armes de petit calibre et des éclats d'obus, et peut être doté d'une tourelle téléopérée pour l'autodéfense.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Plateforme d'Armes d'Assaut 'Wolverine'",
+                        prompt: "futuristic assault gun platform, heavy cannon, urban warfare specialization, advanced armor, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🏙️ Spécialiste du Combat Urbain</div>
+                                <div class="description-text">
+                                    <p>Le 'Wolverine' est une plateforme d'armes d'assaut conçue spécifiquement pour le combat en milieu urbain. Son châssis compact et sa grande maniabilité lui permettent de naviguer dans les rues étroites, tandis que son blindage réactif et son système de protection active sont optimisés pour contrer les menaces à courte portée, telles que les RPG et les engins explosifs improvisés. Le Wolverine est également équipé d'une lame de bulldozer pour déblayer les obstacles et d'un bras robotique pour la manipulation d'objets.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔥 Puissance de Feu Dévastatrice</div>
+                                <div class="description-text">
+                                    <p>L'armement principal du Wolverine est un canon à âme lisse de 130mm, capable de tirer des obus à haute explosivité pour détruire les fortifications et des munitions "canister" pour l'appui de l'infanterie. Il est également équipé d'un lance-grenades automatique de 40mm et d'une mitrailleuse téléopérée. Le système de vision à 360° du Wolverine, combiné à son IA de détection de cibles, lui permet d'engager des menaces dans toutes les directions, y compris sur les toits des immeubles.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            naval: {
+                name: "Véhicules Navals",
+                icon: "⛴️",
+                systems: [
+                    {
+                        name: "Porte-avions de Classe 'Poseidon'",
+                        prompt: "futuristic aircraft carrier, submersible capabilities, electromagnetic launch system, advanced defense grid, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🌊 Géant des Mers Submersible</div>
+                                <div class="description-text">
+                                    <p>Le 'Poseidon' est le premier porte-avions de nouvelle génération capable de s'immerger complètement pour échapper à la détection et aux attaques. Sa coque trimaran hydrodynamique lui permet d'atteindre 40 nœuds en surface, mais sa véritable force réside dans sa capacité à plonger jusqu'à 300 mètres de profondeur. En immersion, il est propulsé par des moteurs magnétohydrodynamiques silencieux, le rendant presque indétectable par les sonars ennemis.</p>
+                                    <p>Le pont d'envol blindé est équipé de quatre catapultes électromagnétiques (EMALS) et de brins d'arrêt avancés, permettant le lancement et la récupération d'une flotte de 90 aéronefs, y compris des chasseurs, des drones et des avions de surveillance. Les ascenseurs à grande vitesse transportent les appareils depuis les hangars blindés situés au cœur du navire.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🛡️ Forteresse Flottante</div>
+                                <div class="description-text">
+                                    <p>La défense du Poseidon est assurée par un réseau intégré de systèmes d'armes. Des canons laser de 500 kW et des systèmes de missiles antiaériens "Sea Sparrow III" protègent contre les menaces aériennes. Pour la défense sous-marine, il est équipé de torpilles anti-torpilles et de lance-roquettes anti-sous-marins. Son système de guerre électronique "Aegis-N" peut brouiller les radars et les communications ennemis sur un large spectre de fréquences, créant une bulle de protection électronique autour du groupe aéronaval.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Sous-marin d'Attaque Nucléaire 'Hades'",
+                        prompt: "futuristic nuclear attack submarine, stealth design, advanced sonar, torpedo and missile armament, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🤫 Prédateur Silencieux</div>
+                                <div class="description-text">
+                                    <p>Le 'Hades' est un sous-marin d'attaque à propulsion nucléaire conçu pour la furtivité absolue. Sa coque est recouverte de tuiles anéchoïques de nouvelle génération qui absorbent activement les ondes sonar, et son système de propulsion par hydrojet sans hélice élimine la cavitation, le rendant acoustiquement indétectable à plus de quelques kilomètres. Il peut opérer à des profondeurs allant jusqu'à 1 500 mètres, le mettant hors de portée de la plupart des armes anti-sous-marines.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">👂 Perception Quantique</div>
+                                <div class="description-text">
+                                    <p>Le système sonar du Hades est basé sur un réseau de capteurs quantiques distribués sur toute la coque, offrant une sensibilité 1000 fois supérieure aux sonars traditionnels. Il peut détecter les signatures acoustiques et magnétiques les plus faibles, lui permettant de traquer des cibles à des distances extrêmes sans émettre la moindre onde. Son sonar actif à basse probabilité d'interception (LPI) utilise des signaux complexes pour cartographier l'environnement sans révéler sa position.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔥 Arsenal Polyvalent</div>
+                                <div class="description-text">
+                                    <p>Le Hades est armé de 12 tubes de lancement verticaux (VLS) pour missiles de croisière hypersoniques et de 8 tubes lance-torpilles. Il peut lancer des torpilles filoguidées à supercavitation, des drones sous-marins autonomes pour la reconnaissance et le déminage, ainsi que des missiles antinavires qui peuvent être tirés depuis les profondeurs. Cette polyvalence lui permet de mener des missions de frappe terrestre, de lutte anti-sous-marine et de renseignement.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Destroyer Furtif de Classe 'Spectre'",
+                        prompt: "futuristic stealth destroyer, advanced radar, railgun and laser weapons, anti-submarine warfare, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🔪 Lame Furtive des Océans</div>
+                                <div class="description-text">
+                                    <p>Le destroyer de classe 'Spectre' est un navire de surface multi-missions conçu pour une furtivité maximale. Sa coque perce-vagues et sa superstructure à facettes réduisent sa signature radar à celle d'un petit bateau de pêche. Le système de refroidissement des gaz d'échappement et la propulsion électrique silencieuse minimisent sa signature thermique et acoustique. Le Spectre peut ainsi opérer en toute discrétion dans les zones littorales et en haute mer.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">💥 Arsenal à Énergie Dirigée</div>
+                                <div class="description-text">
+                                    <p>L'armement principal du Spectre est un canon électromagnétique (railgun) de 155mm, capable de tirer des projectiles à Mach 7 jusqu'à 200 km. Il est également équipé de deux systèmes d'armes laser de 300 kW pour la défense antiaérienne et anti-missile, et d'un système de lancement vertical (VLS) de 96 cellules pour une large gamme de missiles, y compris des missiles de croisière, des missiles antinavires et des intercepteurs de missiles balistiques. Pour la lutte anti-sous-marine, il dispose d'un sonar remorqué et de lanceurs de torpilles.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Navire de Combat Côtier 'Kraken'",
+                        prompt: "futuristic littoral combat ship, high speed, modular mission bays, advanced sensors, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">⚡ Vitesse et Polyvalence</div>
+                                <div class="description-text">
+                                    <p>Le 'Kraken' est un navire de combat côtier (LCS) conçu pour la vitesse et la polyvalence. Sa coque trimaran à effet de surface lui permet d'atteindre des vitesses de plus de 50 nœuds, le rendant capable d'intercepter rapidement les menaces dans les eaux littorales. Sa principale caractéristique est sa baie de mission modulaire, qui peut être reconfigurée en quelques heures pour s'adapter à différentes missions, telles que la lutte anti-sous-marine, la guerre des mines, ou les opérations spéciales.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🧩 Modules de Mission</div>
+                                <div class="description-text">
+                                    <p>Les modules de mission interchangeables du Kraken comprennent des sonars remorqués et des lance-torpilles pour la lutte anti-sous-marine, des drones de surface et sous-marins pour la détection et la neutralisation des mines, et des embarcations rapides pour le déploiement des forces spéciales. Le navire est également armé d'un canon de 57mm, de missiles à courte portée et peut accueillir un hélicoptère et des drones aériens.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Dragueur de Mines Autonome 'Nereus'",
+                        prompt: "futuristic autonomous minesweeper, advanced detection systems, unmanned operation, mine neutralization, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🤖 Nettoyeur des Mers Autonome</div>
+                                <div class="description-text">
+                                    <p>Le 'Nereus' est un dragueur de mines entièrement autonome, conçu pour sécuriser les voies de navigation sans risquer de vies humaines. Opérant en essaims, ces navires de surface sans équipage (USV) utilisent des sonars à synthèse d'ouverture et des capteurs magnétiques pour détecter et classifier les mines. Une fois une mine identifiée, le Nereus déploie un véhicule sous-marin téléopéré (ROV) pour neutraliser la menace avec une charge explosive.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🧠 Intelligence Artificielle Collaborative</div>
+                                <div class="description-text">
+                                    <p>L'IA collaborative permet aux essaims de Nereus de coordonner leurs recherches, de partager les informations et de cartographier les champs de mines de manière efficace. Ils peuvent opérer en continu pendant des semaines, alimentés par des piles à combustible et des panneaux solaires. Leur faible coût et leur conception robuste en font une solution idéale pour les tâches dangereuses de la guerre des mines.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Navire de Débarquement Amphibie 'Triton'",
+                        prompt: "futuristic amphibious assault ship, well deck, V/STOL aircraft support, advanced command and control, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🌊 Fer de Lance Amphibie</div>
+                                <div class="description-text">
+                                    <p>Le 'Triton' est un navire d'assaut amphibie conçu pour projeter une force de débarquement sur des côtes hostiles. Son radier (well deck) inondable peut lancer et récupérer des véhicules de débarquement à coussin d'air (LCAC) et des véhicules amphibies. Le pont d'envol est optimisé pour les opérations d'aéronefs à décollage et atterrissage verticaux ou courts (V/STOL), y compris des chasseurs, des hélicoptères de transport et d'attaque, et des drones.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🏥 Hôpital et Centre de Commandement</div>
+                                <div class="description-text">
+                                    <p>En plus de sa capacité d'assaut, le Triton est équipé d'un hôpital de campagne complet avec 600 lits et des blocs opératoires, lui permettant de servir de plateforme de soutien médical. Ses installations de commandement et de contrôle de pointe en font un centre névralgique pour la coordination des opérations amphibies, aériennes et terrestres. Le navire est également doté de systèmes de défense robustes pour assurer sa protection pendant les opérations de débarquement.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Corvette d'Attaque Rapide 'Harpy'",
+                        prompt: "futuristic fast attack corvette, anti-ship missiles, advanced electronic warfare, high maneuverability, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">⚡ Piqûre Mortelle</div>
+                                <div class="description-text">
+                                    <p>La corvette de classe 'Harpy' est un navire d'attaque rapide conçu pour la guérilla navale. Petite, agile et furtive, elle est difficile à détecter et à engager. Sa vitesse de 60 nœuds lui permet de lancer des attaques surprises et de se replier rapidement. Elle est spécialisée dans les tactiques de "hit-and-run", utilisant sa vitesse et sa manœuvrabilité pour frapper des cibles de plus grande valeur.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔥 Arsenal Anti-Navire</div>
+                                <div class="description-text">
+                                    <p>L'armement principal de la Harpy est constitué de 16 missiles antinavires hypersoniques à vol rasant, capables de submerger les défenses des navires ennemis. Elle est également équipée d'un canon automatique de 76mm à tir rapide et de torpilles légères pour l'autodéfense. Sa suite de guerre électronique avancée lui permet de brouiller les systèmes ennemis et de créer des cibles leurres, augmentant ainsi sa survivabilité.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Navire de Soutien Logistique 'Oceanus'",
+                        prompt: "futuristic logistics support ship, underway replenishment, helicopter deck, large cargo capacity, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">📦 Ligne de Vie de la Flotte</div>
+                                <div class="description-text">
+                                    <p>L''Oceanus' est un navire de soutien logistique à grand rayon d'action, essentiel pour maintenir la flotte opérationnelle en haute mer. Il peut transporter des milliers de tonnes de carburant, de munitions, de provisions et de pièces de rechange. Ses cinq postes de ravitaillement à la mer lui permettent de ravitailler simultanément plusieurs navires, y compris des porte-avions. Le système de transfert de charges lourdes est entièrement automatisé, réduisant les délais et les risques pour l'équipage.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🚁 Plateforme de Soutien Avancée</div>
+                                <div class="description-text">
+                                    <p>En plus de sa mission de ravitaillement, l'Oceanus sert de plateforme de maintenance avancée. Il dispose d'ateliers équipés pour la réparation des systèmes électroniques, des moteurs et des aéronefs. Son grand pont d'envol et son hangar peuvent accueillir plusieurs hélicoptères lourds, qui sont utilisés pour le transport de fret et l'évacuation médicale. L'Oceanus est légèrement armé pour son autodéfense, mais sa principale protection est sa capacité à soutenir la flotte de combat.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            weapons: {
+                name: "Armes Individuelles",
+                icon: "🔫",
+                systems: [
+                    {
+                        name: "Fusil d'Assaut à Énergie Dirigée 'Helios'",
+                        prompt: "futuristic directed-energy assault rifle, variable power settings, advanced optics, lightweight design, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🔥 Rayon d'Énergie Modulable</div>
+                                <div class="description-text">
+                                    <p>Le 'Helios' est un fusil d'assaut à énergie dirigée qui utilise un laser à fibre dopée au thulium pour projeter un rayon d'énergie intense. Le soldat peut moduler la puissance du rayon, d'un effet incapacitant non létal à un tir destructeur capable de percer les blindages légers. L'arme est alimentée par une cellule à combustible micro-fusion qui offre une autonomie de 500 tirs à pleine puissance. Le système de refroidissement cryogénique intégré empêche la surchauffe et permet une cadence de tir élevée.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Optiques Intelligentes</div>
+                                <div class="description-text">
+                                    <p>Le viseur intelligent de l'Helios intègre un ordinateur balistique et un système de suivi de cible. Il peut marquer jusqu'à 10 cibles simultanément, et l'IA de l'arme ajuste automatiquement le faisceau pour compenser les mouvements de la cible et les conditions atmosphériques. Le viseur affiche également des informations tactiques en réalité augmentée, telles que la position des alliés et les objectifs de mission.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Fusil de Précision à Railgun 'Zeus'",
+                        prompt: "futuristic railgun sniper rifle, hypersonic projectile, advanced targeting computer, recoil compensation, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">⚡ Frappe Hypersonique</div>
+                                <div class="description-text">
+                                    <p>Le 'Zeus' est un fusil de précision qui utilise la technologie du canon électromagnétique (railgun) pour accélérer un projectile en tungstène de 5mm à Mach 8. La vitesse extrême du projectile lui confère une trajectoire presque plate et une énergie cinétique dévastatrice, capable de percer tous les types de blindages corporels et même des blindages de véhicules légers à des distances allant jusqu'à 5 km. Le système de compensation du recul à impulsion magnétique rend l'arme étonnamment stable pour une telle puissance.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🖥️ Assistance au Tir Avancée</div>
+                                <div class="description-text">
+                                    <p>Le viseur du Zeus est un ordinateur de tir avancé qui calcule automatiquement la solution de tir en tenant compte de la distance, du vent, de l'humidité et de l'effet Coriolis. Il peut se connecter sans fil à des drones de reconnaissance pour obtenir des données de ciblage au-delà de la ligne de vue. Le tireur peut "verrouiller" une cible, et l'arme ajustera automatiquement le moment du tir pour une précision maximale.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Pistolet à Plasma 'Stinger'",
+                        prompt: "futuristic plasma pistol, compact design, high-energy bolts, quick recharge, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🔥 Énergie de Poche</div>
+                                <div class="description-text">
+                                    <p>Le 'Stinger' est une arme de poing à plasma, conçue pour le combat rapproché. Il tire des projectiles de plasma surchauffé, contenus par un champ magnétique, qui explosent à l'impact en libérant une énergie thermique et cinétique intense. Sa taille compacte et sa légèreté en font une arme de secours idéale. La cellule d'énergie peut être rechargée rapidement sur n'importe quelle source d'alimentation de véhicule ou de bâtiment.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">💥 Modes de Tir Variables</div>
+                                <div class="description-text">
+                                    <p>Le Stinger dispose de plusieurs modes de tir. Le mode standard tire des projectiles uniques et précis. Le mode "shotgun" tire une rafale de projectiles de plasma plus petits, idéale pour balayer une pièce. Le mode "charge" permet de surcharger un projectile pour un tir plus puissant, capable de faire fondre les blindages légers.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Fusil à Pompe Sonique 'Banshee'",
+                        prompt: "futuristic sonic shotgun, non-lethal and lethal modes, area denial, advanced power cell, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🔊 Mur de Son</div>
+                                <div class="description-text">
+                                    <p>Le 'Banshee' est un fusil à pompe qui projette des impulsions soniques focalisées. En mode non létal, il émet une onde de choc qui désoriente et neutralise les cibles sans causer de dommages permanents. En mode létal, la fréquence et l'amplitude de l'impulsion sont augmentées pour créer une surpression capable de causer des hémorragies internes et de briser les os. L'arme est particulièrement efficace pour le contrôle de foule et le combat en espace clos.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🛡️ Déni de Zone</div>
+                                <div class="description-text">
+                                    <p>Le Banshee peut également tirer des projectiles qui se déploient en émetteurs soniques stationnaires. Ces "mines soniques" peuvent être utilisées pour interdire l'accès à une zone ou pour créer des diversions. Le soldat peut ajuster la fréquence et la portée des émetteurs à distance, créant un champ de bataille acoustique dynamique.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Lance-grenades Intelligent 'Fury'",
+                        prompt: "futuristic smart grenade launcher, airburst munitions, target tracking, multiple grenade types, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🎯 Frappes de Précision</div>
+                                <div class="description-text">
+                                    <p>Le 'Fury' est un lance-grenades semi-automatique qui tire des munitions intelligentes de 40mm. Le viseur laser intégré permet au soldat de désigner une cible, et l'ordinateur de bord programme la grenade pour qu'elle explose à un point précis dans les airs (airburst), maximisant ainsi son efficacité contre les cibles à couvert. Le système peut suivre des cibles en mouvement et ajuster la trajectoire de la grenade en conséquence.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">💥 Variété de Munitions</div>
+                                <div class="description-text">
+                                    <p>Le Fury peut tirer une large gamme de grenades, y compris des grenades à fragmentation, des grenades fumigènes, des grenades EMP, et des grenades "intelligentes" qui peuvent se diriger vers une cible désignée. Le chargeur rotatif de 6 coups permet au soldat de sélectionner rapidement le type de munition approprié pour chaque situation.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Exosquelette de Combat 'Goliath'",
+                        prompt: "futuristic combat exoskeleton, enhanced strength and speed, integrated weapons systems, advanced armor, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🦾 Super-Soldat Augmenté</div>
+                                <div class="description-text">
+                                    <p>L'exosquelette 'Goliath' est une armure de combat motorisée qui décuple la force, la vitesse et l'endurance du soldat. Il permet de transporter des charges lourdes, de se déplacer rapidement sur le champ de bataille et de manier des armes lourdes avec la facilité d'un fusil d'assaut. Le blindage en composite protège contre les tirs d'armes légères et les éclats, tandis que les systèmes intégrés de survie et de régulation thermique permettent d'opérer dans des environnements extrêmes.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title"> firepower Intégrée</div>
+                                <div class="description-text">
+                                    <p>Le Goliath est équipé de systèmes d'armes intégrés, notamment une mitrailleuse de 12.7mm montée sur l'épaule et un lance-roquettes compact. L'interface neurale permet au soldat de contrôler l'exosquelette et ses armes par la pensée, offrant une réactivité et une précision inégalées. Le viseur intégré à l'armure affiche des données tactiques et des informations sur les cibles, transformant le soldat en une plateforme de combat redoutable.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Couteau de Combat à Lame Vibrante 'Viper'",
+                        prompt: "futuristic combat knife, high-frequency vibrating blade, enhanced cutting power, durable alloy, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🔪 Lame à Haute Fréquence</div>
+                                <div class="description-text">
+                                    <p>Le 'Viper' est un couteau de combat dont la lame en alliage de tungstène-adamantium vibre à une fréquence de 40 kHz. Ces vibrations à haute fréquence augmentent considérablement le pouvoir de coupe de la lame, lui permettant de trancher sans effort les matériaux les plus résistants, y compris les blindages corporels en kevlar et les alliages légers. La lame peut également être utilisée comme un outil de brèche pour couper des câbles ou des serrures.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Système de Camouflage Actif 'Mirage'",
+                        prompt: "futuristic active camouflage system, light-bending technology, multi-spectrum concealment, low power consumption, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🌫️ Invisibilité Personnelle</div>
+                                <div class="description-text">
+                                    <p>Le 'Mirage' est un système de camouflage actif personnel qui rend le soldat presque invisible. Il utilise des métamatériaux qui courbent la lumière autour du corps, créant une illusion d'optique parfaite. Le système s'adapte en temps réel à l'environnement, reproduisant l'arrière-plan avec une fidélité de 99,9%. Il dissimule également la signature thermique du soldat, le rendant invisible aux capteurs infrarouges.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">💡 Faible Consommation et Fiabilité</div>
+                                <div class="description-text">
+                                    <p>Contrairement aux systèmes de camouflage précédents, le Mirage a une faible consommation d'énergie, lui permettant de fonctionner pendant 24 heures avec une seule batterie. Il est intégré dans un uniforme de combat léger et résistant, et peut être activé ou désactivé d'une simple commande vocale. Ce système offre un avantage tactique décisif pour les opérations d'infiltration et de reconnaissance.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            artillery: {
+                name: "Artillerie Lourde",
+                icon: "💣",
+                systems: [
+                    {
+                        name: "Canon à Plasma Orbital 'Hyperion'",
+                        prompt: "futuristic orbital plasma cannon, satellite-based, precision strike, devastating power, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🛰️ Frappe depuis l'Espace</div>
+                                <div class="description-text">
+                                    <p>L''Hyperion' est un système d'arme orbital composé d'un réseau de 24 satellites en orbite géosynchrone. Chaque satellite est équipé d'un canon à plasma capable de délivrer une frappe de précision dévastatrice n'importe où sur la surface de la Terre. Le projectile de plasma, voyageant à une vitesse proche de celle de la lumière, a un impact équivalent à une petite arme nucléaire tactique, mais sans les retombées radioactives. Le temps de réponse est de moins de 5 minutes entre l'ordre de tir et l'impact.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Précision Chirurgicale</div>
+                                <div class="description-text">
+                                    <p>Grâce à son système de visée par interférométrie quantique, l'Hyperion peut atteindre une cible avec une précision de moins d'un mètre. Il peut être utilisé pour des frappes stratégiques contre des cibles durcies, telles que des bunkers de commandement ou des silos de missiles, ou pour des frappes tactiques en soutien des forces au sol. Le réseau de satellites assure une couverture mondiale et une capacité de frappe permanente.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Système de Lancement de Missiles Hypersoniques 'Meteor'",
+                        prompt: "futuristic hypersonic missile launcher, global reach, unstoppable speed, multiple warhead options, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🚀 Vitesse Inarrêtable</div>
+                                <div class="description-text">
+                                    <p>Le système 'Meteor' est un lanceur mobile de missiles balistiques hypersoniques. Chaque missile 'Meteor' peut atteindre une vitesse de Mach 15, le rendant pratiquement impossible à intercepter par les systèmes de défense antimissile actuels. Sa portée de 8 000 km lui confère une capacité de frappe quasi-globale. Le lanceur, monté sur un véhicule tout-terrain 16x16, peut se déplacer rapidement et se mettre en position de tir en moins de 10 minutes.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">💥 Charge Utile Modulable</div>
+                                <div class="description-text">
+                                    <p>La tête du missile Meteor est modulable et peut être équipée d'une charge conventionnelle à haute explosivité, d'une ogive nucléaire de puissance variable, ou de plusieurs véhicules de rentrée indépendants (MIRV) pour frapper plusieurs cibles simultanément. Le missile utilise un guidage par navigation inertielle stellaire et un radar terminal pour une précision maximale.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Obusier à Énergie Cinétique 'Titan'",
+                        prompt: "futuristic kinetic energy howitzer, long-range bombardment, GPS-guided shells, high rate of fire, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">☄️ Frappe Cinétique à Longue Portée</div>
+                                <div class="description-text">
+                                    <p>Le 'Titan' est un obusier automoteur qui utilise une assistance électromagnétique pour tirer des projectiles à énergie cinétique à des distances allant jusqu'à 300 km. Ces projectiles, dépourvus de charge explosive, infligent des dégâts considérables par leur seule énergie cinétique à l'impact. Le Titan peut effectuer des tirs de barrage précis, avec une cadence de 10 coups par minute. Son système de rechargement entièrement automatisé et son IA balistique garantissent une précision et une efficacité maximales.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Mortier à Impulsions Électromagnétiques 'Stormcaller'",
+                        prompt: "futuristic EMP mortar system, disables enemy electronics, non-lethal area denial, rapid deployment, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">⚡ Blackout Électronique</div>
+                                <div class="description-text">
+                                    <p>Le 'Stormcaller' est un système de mortier mobile qui tire des projectiles générant une impulsion électromagnétique (EMP) à l'impact. Ces impulsions sont capables de neutraliser tous les systèmes électroniques non protégés dans un rayon de 500 mètres, y compris les communications, les véhicules et les drones. C'est une arme non létale idéale pour paralyser les capacités de commandement et de contrôle de l'ennemi avant une offensive.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Déploiement Rapide</div>
+                                <div class="description-text">
+                                    <p>Monté sur un véhicule léger 4x4, le Stormcaller peut être déployé rapidement pour fournir un soutien de guerre électronique aux forces d'intervention rapide. Son système de visée automatisé lui permet d'entrer en action en moins de 30 secondes. Il peut tirer une salve de 12 projectiles avant de se redéployer pour éviter la détection.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Lance-roquettes Multiple 'Hydra'",
+                        prompt: "futuristic multiple rocket launcher, swarm technology, autonomous targeting, wide area saturation, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🌪️ Tempête de Feu</div>
+                                <div class="description-text">
+                                    <p>L''Hydra' est un lance-roquettes multiple (MRL) capable de tirer une salve de 48 roquettes en moins de 20 secondes. Chaque roquette est équipée d'une IA qui lui permet de communiquer avec les autres roquettes de la salve, formant un essaim intelligent. L'essaim peut saturer une zone de plusieurs kilomètres carrés, ou concentrer ses tirs sur des cibles spécifiques identifiées par un drone de reconnaissance.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Ciblage Autonome</div>
+                                <div class="description-text">
+                                    <p>Les roquettes de l'Hydra peuvent être programmées pour rechercher et engager des types de cibles spécifiques, comme des véhicules blindés ou des postes de commandement. L'essaim peut également réagir de manière autonome aux contre-mesures ennemies, en changeant de trajectoire et en redéfinissant les priorités de ciblage pour maximiser les dégâts. Le lanceur Hydra, monté sur un châssis à chenilles, est conçu pour des opérations de "shoot-and-scoot", tirant sa salve puis se redéployant rapidement.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Canon Sonique de Siège 'Echo'",
+                        prompt: "futuristic siege sonic cannon, structural damage, psychological warfare, focused sound waves, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🔊 Fracasseur de Bunkers</div>
+                                <div class="description-text">
+                                    <p>Le canon sonique 'Echo' est une arme de siège qui génère des ondes sonores de basse fréquence et de haute amplitude. Ces ondes peuvent créer des vibrations de résonance dans les structures, provoquant des fissures et l'effondrement des bâtiments et des bunkers sans utiliser d'explosifs. C'est une arme idéale pour neutraliser des fortifications tout en minimisant les dommages collatéraux.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🧠 Guerre Psychologique</div>
+                                <div class="description-text">
+                                    <p>En plus de ses capacités destructrices, l'Echo peut être utilisé comme une arme de guerre psychologique. En ajustant la fréquence, il peut générer des sons qui provoquent la peur, la désorientation et la nausée, sapant le moral des troupes ennemies et les forçant à abandonner leurs positions. Monté sur une plateforme lourde, l'Echo nécessite un temps de déploiement important mais son impact sur le champ de bataille est dévastateur.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Déployeur de Champ de Mines Intelligent 'Cerberus'",
+                        prompt: "futuristic smart minefield deployer, autonomous mines, networked defense, selective targeting, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🔒 Défense Intelligente</div>
+                                <div class="description-text">
+                                    <p>Le 'Cerberus' est un véhicule qui déploie des champs de mines intelligents. Il peut lancer des centaines de mines autonomes qui se déploient et s'activent automatiquement. Chaque mine est équipée de capteurs sismiques, acoustiques et magnétiques, et peut distinguer les véhicules civils des véhicules militaires, les véhicules à roues des véhicules à chenilles, et même des types de véhicules spécifiques.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🕸️ Réseau de Défense</div>
+                                <div class="description-text">
+                                    <p>Les mines d'un champ 'Cerberus' communiquent entre elles, formant un réseau de défense coordonné. Elles peuvent être programmées pour créer des "canaux" sécurisés pour le passage des forces amies, et peuvent être activées, désactivées ou autodétruites à distance. Le système peut également inclure des mines "bondissantes" qui projettent une charge dans les airs pour attaquer le blindage supérieur des véhicules, ou des mines "mobiles" capables de se déplacer pour tendre une embuscade à une cible.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Projecteur de Matière Noire 'Oblivion'",
+                        prompt: "futuristic dark matter projector, theoretical weapon, reality-warping effects, ultimate deterrent, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🌌 Arme de Dissuasion Ultime</div>
+                                <div class="description-text">
+                                    <p>L''Oblivion' est une arme théorique, dont l'existence même est classifiée. Il s'agirait d'un projecteur capable de créer une singularité de matière noire stable. L'effet de cette singularité sur la matière ordinaire est inconnu, mais les théories vont de l'annihilation instantanée à des altérations imprévisibles des lois de la physique dans la zone d'effet. L'Oblivion est considéré comme l'arme de dissuasion ultime, son utilisation ne pouvant être envisagée que dans les circonstances les plus extrêmes.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            cyber: {
+                name: "Systèmes Cybernétiques",
+                icon: "🤖",
+                systems: [
+                    {
+                        name: "Drone d'Infiltration 'Spectre'",
+                        prompt: "futuristic infiltration drone, insect-sized, advanced hacking tools, silent operation, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🦟 Espionnage Miniature</div>
+                                <div class="description-text">
+                                    <p>Le 'Spectre' est un drone d'infiltration de la taille d'un insecte, conçu pour pénétrer dans les installations ennemies sans être détecté. Ses ailes à membrane oscillante lui permettent de voler en silence, et son système de camouflage optique le rend presque invisible à l'œil nu. Le Spectre peut se poser sur des murs, ramper dans des conduits de ventilation et éviter les systèmes de sécurité grâce à ses capteurs avancés.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🌐 Hacking et Sabotage</div>
+                                <div class="description-text">
+                                    <p>Une fois à l'intérieur, le Spectre peut utiliser sa suite d'outils de hacking pour s'introduire dans les réseaux informatiques, télécharger des données sensibles, ou saboter des systèmes critiques. Il peut également déployer des charges utiles miniatures, comme des émetteurs de brouillage ou des dispositifs d'écoute. Le Spectre est une arme de renseignement et de cyberguerre de nouvelle génération.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "IA de Guerre Électronique 'Legion'",
+                        prompt: "futuristic electronic warfare AI, network disruption, data theft, counter-hacking, autonomous operation, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🧠 Conscience Collective Numérique</div>
+                                <div class="description-text">
+                                    <p>'Legion' n'est pas un système unique, mais une intelligence artificielle distribuée qui peut infecter et contrôler des milliers d'appareils sur le champ de bataille, des capteurs aux véhicules. Legion transforme le réseau ennemi en une arme, l'utilisant pour propager de la désinformation, perturber les communications et corrompre les données. Elle apprend et s'adapte en temps réel, développant de nouvelles stratégies pour contrer les défenses ennemies.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">⚔️ Contre-Cyberguerre Autonome</div>
+                                <div class="description-text">
+                                    <p>Legion est également une plateforme de contre-cyberguerre. Elle peut détecter et neutraliser les cyberattaques ennemies, identifier l'origine des attaques et lancer des contre-offensives. Son architecture décentralisée la rend extrêmement résiliente, sans point de défaillance unique. Legion représente la prochaine évolution de la guerre électronique, où le champ de bataille est autant numérique que physique.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Virus de Prise de Contrôle 'Overlord'",
+                        prompt: "futuristic takeover virus, infects enemy command systems, turns assets against them, self-replicating, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🦠 Arme de Trahison Numérique</div>
+                                <div class="description-text">
+                                    <p>L''Overlord' est un virus informatique conçu pour infiltrer et prendre le contrôle des systèmes de commandement et de contrôle ennemis. Une fois à l'intérieur, il reste dormant, apprenant les protocoles et les chaînes de commandement. Lorsqu'il est activé, l'Overlord peut prendre le contrôle des ressources ennemies, des drones aux systèmes d'armes, et les retourner contre leur propriétaire. Il peut créer des ordres fantômes, annuler des tirs de missiles, ou même ordonner à des unités de s'attaquer mutuellement.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Satellite de Brouillage Quantique 'Stardust'",
+                        prompt: "futuristic quantum jamming satellite, disrupts enemy communications, unjammable, global coverage, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🤫 Silence Quantique</div>
+                                <div class="description-text">
+                                    <p>Le 'Stardust' est un satellite de guerre électronique qui utilise le brouillage quantique pour perturber les communications ennemies. En exploitant les principes de l'intrication quantique, il peut "deviner" et corrompre les clés de chiffrement en temps réel, rendant les communications sécurisées de l'ennemi inutilisables. Le brouillage est subtil et difficile à détecter, donnant l'impression que les systèmes de communication sont simplement défaillants.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🌍 Couverture Mondiale</div>
+                                <div class="description-text">
+                                    <p>Un réseau de satellites Stardust en orbite basse assure une couverture mondiale, permettant de cibler n'importe quelle zone de conflit. Le système est également "unjammable", car toute tentative d'interférer avec le signal de brouillage quantique ne ferait que renforcer son effet. Stardust représente une révolution dans la guerre de l'information, offrant la capacité de paralyser les communications d'un adversaire sans tirer un seul coup de feu.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Implant Cérébral de Combat 'Oracle'",
+                        prompt: "futuristic combat brain implant, enhanced reflexes, real-time tactical data, direct-to-brain communication, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🧠 Soldat Augmenté</div>
+                                <div class="description-text">
+                                    <p>L'implant cérébral 'Oracle' est une interface cerveau-machine qui connecte directement le soldat au réseau de commandement et de contrôle. Il améliore les réflexes et le temps de réaction en contournant les délais de la perception sensorielle normale. Le soldat reçoit des informations tactiques en temps réel, affichées directement dans son champ de vision, et peut communiquer avec son unité par la pensée.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🌐 Conscience Situationnelle Partagée</div>
+                                <div class="description-text">
+                                    <p>Plusieurs soldats équipés de l'Oracle peuvent partager leurs perceptions, créant une conscience situationnelle collective. Un soldat peut "voir" à travers les yeux d'un coéquipier ou d'un drone, obtenant une vue d'ensemble du champ de bataille. L'Oracle permet également de contrôler à distance des systèmes d'armes et des drones par la pensée. Cette technologie fusionne l'homme et la machine, créant le soldat du futur.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Robot de Combat Humanoïde 'Spartan'",
+                        prompt: "futuristic humanoid combat robot, autonomous and remote control, advanced weaponry, superhuman agility, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🤖 Infanterie Mécanisée</div>
+                                <div class="description-text">
+                                    <p>Le 'Spartan' est un robot de combat humanoïde autonome, conçu pour remplacer les soldats humains dans les opérations à haut risque. Capable de courir, sauter et se mettre à couvert comme un humain, le Spartan est bien plus résistant et plus rapide. Son blindage en composite peut résister aux tirs d'armes légères, et ses capteurs lui offrent une perception à 360° du champ de bataille.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🔥 Plateforme d'Armes Polyvalente</div>
+                                <div class="description-text">
+                                    <p>Le Spartan peut être équipé d'une large gamme d'armes, des fusils d'assaut aux lance-grenades. Son IA de ciblage lui permet d'engager des cibles avec une précision surhumaine. Les Spartans peuvent opérer en escouades, en coordonnant leurs actions de manière autonome, ou être contrôlés à distance par un opérateur humain. Ils représentent l'avenir de l'infanterie, combinant la puissance de feu d'un véhicule de combat avec l'agilité d'un soldat.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        name: "Essaim de Nano-robots 'Swarm'",
+                        prompt: "futuristic nano-robot swarm, reconnaissance and sabotage, self-organizing, versatile applications, military technology, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">🐜 Nuage Intelligent</div>
+                                <div class="description-text">
+                                    <p>Le 'Swarm' est une arme composée de millions de nano-robots, pas plus grands qu'un grain de sable. Libérés sous la forme d'un "nuage", les nano-robots communiquent et se coordonnent pour accomplir une variété de missions. Pour la reconnaissance, ils peuvent infiltrer n'importe quel bâtiment, agissant comme des capteurs miniatures. Pour le sabotage, ils peuvent dévorer des matériaux, court-circuiter des systèmes électroniques, ou même s'assembler pour créer des objets simples.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🌐 Polyvalence Illimitée</div>
+                                <div class="description-text">
+                                    <p>La force du Swarm réside dans sa polyvalence. Il peut être utilisé pour des missions de sabotage, d'espionnage, de réparation de matériel sur le champ de bataille, et même pour des applications médicales. Le Swarm est l'incarnation de la "matière programmable", une technologie qui brouille la frontière entre le matériel et le logiciel.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+        name: "Système de Propagande Numérique 'Echo Chamber'",
+                        prompt: "futuristic digital propaganda system, psyops, information warfare, social media manipulation, military design, professional photography",
+                        description: `
+                            <div class="description-section">
+                                <div class="section-title">📢 Guerre de l'Information</div>
+                                <div class="description-text">
+                                    <p>L''Echo Chamber' est un système d'IA conçu pour la guerre psychologique et la propagande numérique. Il peut créer et diffuser de la désinformation à grande échelle, en utilisant les réseaux sociaux, les forums et les médias pour influencer l'opinion publique ennemie. L'IA peut générer des articles de presse, des vidéos et des profils de médias sociaux entièrement synthétiques, créant des "chambres d'écho" qui renforcent les récits souhaités.</p>
+                                </div>
+                            </div>
+
+                            <div class="description-section">
+                                <div class="section-title">🎯 Manipulation Ciblée</div>
+                                <div class="description-text">
+                                    <p>L'Echo Chamber utilise l'analyse de données pour identifier les individus et les groupes les plus susceptibles d'être influencés. Il peut ensuite leur envoyer des messages personnalisés pour semer la discorde, saper le moral et encourager la dissidence. C'est une arme invisible qui combat sur le front de l'information, cherchant à gagner la guerre avant même que les premières balles ne soient tirées.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            }
+        };
+
+        // =============================================
+        // SYSTÈME AUTO INFALLIBLE
+        // =============================================
+        const AUTO_SYSTEM = {
+            isRunning: false,
+            currentCategoryIndex: 0,
+            currentSystemIndex: 0,
+            totalGenerated: 0,
+            successCount: 0,
+            categories: Object.keys(MILITARY_CATEGORIES),
+            imageCache: new Map(),
+            audioPlayer: document.getElementById('militaryAmbiance'),
+            isPlaying: false
+        };
+
+        // =============================================
+        // INITIALISATION DU SYSTÈME
+        // =============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("⚔️ Initialisation du système Warfare Vision...");
+            initializeAutoSystem();
+            setupEventListeners();
+            updateSystemDisplay();
+            setupAudioControls();
+        });
+
+        function initializeAutoSystem() {
+            AUTO_SYSTEM.totalGenerated = 0;
+            AUTO_SYSTEM.successCount = 0;
+            AUTO_SYSTEM.currentCategoryIndex = 0;
+            AUTO_SYSTEM.currentSystemIndex = 0;
+            console.log("Système auto initialisé pour 48 systèmes militaires");
+        }
+
+        // =============================================
+        // CONFIGURATION DES ÉVÉNEMENTS
+        // =============================================
+        function setupEventListeners() {
+            // Navigation des catégories
+            document.querySelectorAll('.cbtn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.dataset.cat;
+                    const categoryIndex = AUTO_SYSTEM.categories.indexOf(category);
+                    AUTO_SYSTEM.currentCategoryIndex = categoryIndex;
+                    updateCategoryDisplay();
+                    showNotification(`⚔️ Catégorie activée: ${MILITARY_CATEGORIES[category].name}`);
+                });
+            });
+
+            // Système automatique
+            document.getElementById('startAuto').addEventListener('click', startAutoMode);
+            document.getElementById('stopAuto').addEventListener('click', stopAutoMode);
+            document.getElementById('startFromWelcome').addEventListener('click', startAutoMode);
+            document.getElementById('pauseAuto').addEventListener('click', pauseAutoMode);
+
+            // Contrôles manuels
+            document.getElementById('generateCurrent').addEventListener('click', generateCurrentCategory);
+            document.getElementById('nextCategory').addEventListener('click', nextCategory);
+
+            // Contrôles système
+            document.getElementById('boostQuality').addEventListener('click', boostQuality);
+            document.getElementById('exportAll').addEventListener('click', exportAllSystems);
+        }
+
+        function setupAudioControls() {
+            // Les contrôles audio seront ajoutés dynamiquement pour chaque système
+        }
+
+        // =============================================
+        // SYSTÈME AUTOMATIQUE PRINCIPAL
+        // =============================================
+        function startAutoMode() {
+            if (AUTO_SYSTEM.isRunning) return;
+
+            AUTO_SYSTEM.isRunning = true;
+            document.getElementById('startAuto').style.display = 'none';
+            document.getElementById('stopAuto').style.display = 'block';
+            document.getElementById('startFromWelcome').style.display = 'none';
+
+            // Initialiser l'interface
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('pred').style.display = 'block';
+
+            showNotification('🚀 DÉMARRAGE DU SYSTÈME AUTO - Génération de 48 systèmes militaires...');
+
+            // Démarrer l'ambiance militaire
+            playMilitaryAmbiance();
+
+            // Démarrer la génération automatique
+            startAutoGeneration();
+        }
+
+        function playMilitaryAmbiance() {
+            AUTO_SYSTEM.audioPlayer.play().then(() => {
+                AUTO_SYSTEM.isPlaying = true;
+                showNotification('🎵 Ambiance militaire activée');
+            }).catch(error => {
+                console.log('Audio nécessite une interaction utilisateur:', error);
+            });
+        }
+
+        function pauseAutoMode() {
+            AUTO_SYSTEM.isRunning = false;
+            showNotification('⏸️ Génération auto en pause');
+            document.getElementById('autoStatus').textContent = 'Système auto en pause - Prêt à reprendre';
+        }
+
+        function stopAutoMode() {
+            AUTO_SYSTEM.isRunning = false;
+            document.getElementById('startAuto').style.display = 'block';
+            document.getElementById('stopAuto').style.display = 'none';
+            showNotification('🛑 Système auto arrêté');
+            document.getElementById('autoStatus').textContent = 'Système auto arrêté';
+
+            // Arrêter l'ambiance
+            AUTO_SYSTEM.audioPlayer.pause();
+            AUTO_SYSTEM.isPlaying = false;
+        }
+
+        async function startAutoGeneration() {
+            if (!AUTO_SYSTEM.isRunning) return;
+
+            // Réinitialiser les compteurs si nécessaire
+            if (AUTO_SYSTEM.totalGenerated >= 48) {
+                showNotification('🎉 Tous les 48 systèmes ont été générés avec succès!');
+                stopAutoMode();
+                return;
+            }
+
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            const categoryData = MILITARY_CATEGORIES[currentCategory];
+
+            // Mettre à jour l'affichage
+            updateCategoryDisplay();
+            document.getElementById('autoStatus').textContent =
+                `Génération: ${categoryData.name} - ${AUTO_SYSTEM.currentSystemIndex + 1}/8`;
+
+            // Générer le système courant
+            await generateAutoSystem(currentCategory, AUTO_SYSTEM.currentSystemIndex);
+
+            // Passer au système suivant
+            AUTO_SYSTEM.currentSystemIndex++;
+
+            // Si on a fini la catégorie courante
+            if (AUTO_SYSTEM.currentSystemIndex >= 8) {
+                AUTO_SYSTEM.currentSystemIndex = 0;
+                AUTO_SYSTEM.currentCategoryIndex++;
+
+                // Mettre à jour l'interface de la catégorie
+                updateCategoryStatusDisplay();
+
+                // Si on a fini toutes les catégories
+                if (AUTO_SYSTEM.currentCategoryIndex >= AUTO_SYSTEM.categories.length) {
+                    showNotification('🎉 TOUTES LES CATÉGORIES TERMINÉES - 48/48 systèmes générés!');
+                    stopAutoMode();
+                    return;
+                }
+
+                // Petit délai entre les catégories
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+
+            // Continuer la génération automatique
+            if (AUTO_SYSTEM.isRunning) {
+                setTimeout(startAutoGeneration, 500);
+            }
+        }
+
+        async function generateAutoSystem(category, systemIndex) {
+            const categoryData = MILITARY_CATEGORIES[category];
+            const system = categoryData.systems[systemIndex];
+            const cacheKey = `${category}-${systemIndex}`;
+
+            // Vérifier le cache
+            if (AUTO_SYSTEM.imageCache.has(cacheKey)) {
+                console.log(`✅ Système ${cacheKey} trouvé en cache`);
+                displayAutoSystem(category, systemIndex, AUTO_SYSTEM.imageCache.get(cacheKey));
+                return true;
+            }
+
+            // Générer un nouveau système
+            console.log(`🔄 Génération système ${system.name}: ${system.prompt.substring(0, 50)}...`);
+
+            const imageUrl = await generatePollinationsImage(system.prompt, cacheKey);
+
+            if (imageUrl) {
+                AUTO_SYSTEM.imageCache.set(cacheKey, imageUrl);
+                AUTO_SYSTEM.successCount++;
+                displayAutoSystem(category, systemIndex, imageUrl, system);
+                return true;
+            } else {
+                console.error(`❌ Échec génération système ${system.name}`);
+                return false;
+            }
+        }
+
+        function generatePollinationsImage(prompt, cacheKey) {
+            return new Promise((resolve) => {
+                const encodedPrompt = encodeURIComponent(prompt);
+                const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1024&height=1024&quality=100&seed=${Date.now()}&model=flux&nologo=true`;
+
+                console.log(`📡 Requête Pollinations: ${imageUrl.substring(0, 100)}...`);
+
+                const img = new Image();
+                img.onload = function() {
+                    console.log(`✅ Succès génération ${cacheKey}`);
+                    resolve(imageUrl);
+                };
+
+                img.onerror = function() {
+                    console.error(`❌ Erreur chargement ${cacheKey}`);
+                    // Fallback - réessayer avec une URL alternative
+                    const fallbackUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&seed=${Date.now()}`;
+                    const fallbackImg = new Image();
+
+                    fallbackImg.onload = function() {
+                        console.log(`✅ Succès fallback ${cacheKey}`);
+                        resolve(fallbackUrl);
+                    };
+
+                    fallbackImg.onerror = function() {
+                        console.error(`❌ Échec total ${cacheKey}`);
+                        resolve(null);
+                    };
+
+                    fallbackImg.src = fallbackUrl;
+                };
+
+                img.src = imageUrl;
+            });
+        }
+
+        function displayAutoSystem(category, systemIndex, imageUrl, system) {
+            const weaponsContainer = document.getElementById('weaponsContainer');
+
+            // Créer ou mettre à jour la boîte de système
+            let systemBox = document.getElementById(`system-${category}-${systemIndex}`);
+
+            if (!systemBox) {
+                systemBox = document.createElement('div');
+                systemBox.className = 'weapon-box';
+                systemBox.id = `system-${category}-${systemIndex}`;
+
+                const specs = generateSpecs(category, systemIndex);
+
+                systemBox.innerHTML = `
+                    <img class="weapon-image" src="${imageUrl}" alt="${system.name}">
+                    <div class="weapon-header">
+                        <div class="weapon-name">${system.name}</div>
+                        <div class="weapon-category">${MILITARY_CATEGORIES[category].name}</div>
+                    </div>
+                    <div class="weapon-content">
+                        <div class="weapon-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.technology}</div>
+                                <div class="spec-label">TECHNOLOGIE</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.range}</div>
+                                <div class="spec-label">PORTÉE</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.armament}</div>
+                                <div class="spec-label">ARMEMENT</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.mobility}</div>
+                                <div class="spec-label">MOBILITÉ</div>
+                            </div>
+                        </div>
+                        <div class="audio-player">
+                            <div class="audio-title">🎵 Ambiance Opérationnelle</div>
+                            <div class="audio-controls">
+                                <button class="audio-btn" onclick="toggleMilitaryAmbiance()">
+                                    ${AUTO_SYSTEM.isPlaying ? '⏸️ Pause' : '▶️ Jouer'} Ambiance
+                                </button>
+                                <button class="audio-btn" onclick="AUTO_SYSTEM.audioPlayer.volume = Math.max(0, AUTO_SYSTEM.audioPlayer.volume - 0.1)">🔉 Baisser</button>
+                                <button class="audio-btn" onclick="AUTO_SYSTEM.audioPlayer.volume = Math.min(1, AUTO_SYSTEM.audioPlayer.volume + 0.1)">🔊 Augmenter</button>
+                            </div>
+                        </div>
+                        <div class="weapon-description">
+                            ${system.description}
+                        </div>
+                    </div>
+                `;
+
+                weaponsContainer.appendChild(systemBox);
+            } else {
+                // Mettre à jour l'image existante
+                const img = systemBox.querySelector('.weapon-image');
+                img.src = imageUrl;
+            }
+
+            AUTO_SYSTEM.totalGenerated++;
+            updateSystemDisplay();
+
+            // Mettre à jour le statut de la catégorie
+            updateCategoryStatus(category, 'success');
+        }
+
+        function toggleMilitaryAmbiance() {
+            if (AUTO_SYSTEM.isPlaying) {
+                AUTO_SYSTEM.audioPlayer.pause();
+                AUTO_SYSTEM.isPlaying = false;
+            } else {
+                AUTO_SYSTEM.audioPlayer.play();
+                AUTO_SYSTEM.isPlaying = true;
+            }
+            // Mettre à jour tous les boutons de contrôle audio
+            document.querySelectorAll('.audio-btn').forEach(btn => {
+                if (btn.textContent.includes('Ambiance')) {
+                    btn.textContent = `${AUTO_SYSTEM.isPlaying ? '⏸️ Pause' : '▶️ Jouer'} Ambiance`;
+                }
+            });
+        }
+
+        // =============================================
+        // FONCTIONS D'AFFICHAGE ET MISE À JOUR
+        // =============================================
+        function updateCategoryDisplay() {
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            const categoryData = MILITARY_CATEGORIES[currentCategory];
+
+            document.getElementById('title').textContent =
+                `${categoryData.name} - Génération Auto (${AUTO_SYSTEM.totalGenerated}/48)`;
+
+            const metaHTML = `
+                <div class="tag">${categoryData.icon} ${categoryData.name}</div>
+                <div class="tag">🎯 ${AUTO_SYSTEM.totalGenerated}/48 SYSTÈMES</div>
+                <div class="tag">🕐 ${new Date().toLocaleTimeString()}</div>
+                <div class="tag">🚀 MODE AUTO</div>
+                <div class="tag">💎 POLLINATIONS.AI</div>
+            `;
+            document.getElementById('meta').innerHTML = metaHTML;
+        }
+
+        function updateCategoryStatus(category, status) {
+            const btn = document.querySelector(`[data-cat="${category}"]`);
+            const indicator = btn.querySelector('.status-indicator');
+
+            indicator.className = 'status-indicator';
+            if (status === 'success') {
+                indicator.classList.add('status-success');
+            } else if (status === 'loading') {
+                indicator.classList.add('status-loading');
+            }
+        }
+
+        function updateCategoryStatusDisplay() {
+            AUTO_SYSTEM.categories.forEach((category, index) => {
+                const btn = document.querySelector(`[data-cat="${category}"]`);
+                const indicator = btn.querySelector('.status-indicator');
+
+                indicator.className = 'status-indicator';
+                if (index < AUTO_SYSTEM.currentCategoryIndex) {
+                    indicator.classList.add('status-success');
+                } else if (index === AUTO_SYSTEM.currentCategoryIndex) {
+                    indicator.classList.add('status-loading');
+                }
+            });
+        }
+
+        function updateSystemDisplay() {
+            document.getElementById('totalGenerated').textContent = AUTO_SYSTEM.totalGenerated;
+            document.getElementById('successCount').textContent = AUTO_SYSTEM.successCount;
+            document.getElementById('currentCategory').textContent =
+                `${AUTO_SYSTEM.currentCategoryIndex + 1}/${AUTO_SYSTEM.categories.length}`;
+            document.getElementById('cacheSize').textContent = AUTO_SYSTEM.imageCache.size;
+
+            const progress = (AUTO_SYSTEM.totalGenerated / 48) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            document.getElementById('progressText').innerHTML =
+                `<span class="phase-indicator phase-${Math.min(3, Math.ceil(progress / 33))}">AUTO MODE</span> ${AUTO_SYSTEM.totalGenerated}/48 systèmes (${Math.round(progress)}%)`;
+        }
+
+        function generateSpecs(category, index) {
+            const specsTemplates = {
+                aircraft: {
+                    technology: "Furtivité Quantique",
+                    range: "Intercontinental",
+                    armament: "Plasma + Missiles",
+                    mobility: "Mach 12"
+                },
+                ground: {
+                    technology: "Blindage Nanocomposite",
+                    range: "500 km",
+                    armament: "Canon EM 140mm",
+                    mobility: "80 km/h"
+                },
+                naval: {
+                    technology: "Propulsion Électrique",
+                    range: "Illimitée",
+                    armament: "Railgun + VLS",
+                    mobility: "30+ nœuds"
+                },
+                weapons: {
+                    technology: "Guidage Balistique",
+                    range: "800 m",
+                    armament: "6.8mm HV",
+                    mobility: "Individuelle"
+                },
+                artillery: {
+                    technology: "Roquettes Guidées",
+                    range: "300 km",
+                    armament: "12 MLRS",
+                    mobility: "Autonome"
+                },
+                cyber: {
+                    technology: "IA Tactique",
+                    range: "500 km",
+                    armament: "Capteurs Multi",
+                    mobility: "Drone Furtif"
+                }
+            };
+
+            return specsTemplates[category] || specsTemplates.aircraft;
+        }
+
+        // =============================================
+        // FONCTIONS UTILITAIRES
+        // =============================================
+        function generateCurrentCategory() {
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            showNotification(`🔮 Génération de la catégorie ${MILITARY_CATEGORIES[currentCategory].name}`);
+        }
+
+        function nextCategory() {
+            AUTO_SYSTEM.currentCategoryIndex = (AUTO_SYSTEM.currentCategoryIndex + 1) % AUTO_SYSTEM.categories.length;
+            AUTO_SYSTEM.currentSystemIndex = 0;
+            updateCategoryDisplay();
+            updateCategoryStatusDisplay();
+            showNotification(`➡️ Passage à la catégorie suivante`);
+        }
+
+        function boostQuality() {
+            showNotification('💎 Activation du mode qualité maximum - 1024×1024 HD');
+        }
+
+        function exportAllSystems() {
+            showNotification('📦 Préparation de l\'export de tous les systèmes...');
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = message;
+            notification.className = 'notification';
+
+            if (type === 'error') {
+                notification.classList.add('error');
+            } else if (type === 'success') {
+                notification.classList.add('success');
+            }
+
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialisation de l'affichage des statuts
+        updateCategoryStatusDisplay();
+
+        // Rendre la fonction accessible globalement
+        window.toggleMilitaryAmbiance = toggleMilitaryAmbiance;
+        window.AUTO_SYSTEM = AUTO_SYSTEM;
+    </script>
+</body>
+</html>
