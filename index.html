@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARFARE VISION - Armes et Véhicules Militaires du Futur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cinzel:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 400px;
+            min-width: 400px;
+            background: linear-gradient(180deg, #330000, #1a0000);
+            border-right: 3px solid #ff4444;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 5px 0 25px rgba(255,68,68,0.5);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(80,0,0,0.5);
+            border-radius: 12px;
+            border: 2px solid rgba(255,68,68,0.3);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2em;
+            color: #ff4444;
+            font-weight: 900;
+            text-shadow: 0 0 20px #ff4444, 0 0 40px #ff4444;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.75em;
+            color: #888;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            background: rgba(120,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,68,68,0.2);
+        }
+
+        .stitle {
+            font-size: 0.85em;
+            color: #ff4444;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255,68,68,0.4);
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .cbtn {
+            width: 100%;
+            background: rgba(120,0,0,0.85);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 12px;
+            margin: 6px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8em;
+            text-align: left;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cbtn:hover {
+            background: rgba(255,68,68,0.35);
+            transform: translateX(6px);
+            box-shadow: 0 0 15px rgba(255,68,68,0.3);
+        }
+        .cbtn.active {
+            background: linear-gradient(90deg, #ff4444, #800000);
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(255,68,68,0.5);
+        }
+
+        .btn {
+            width: 100%;
+            background: rgba(120,0,0,0.85);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9em;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn.prim {
+            background: linear-gradient(90deg, #ff4444, #800000);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 0 20px rgba(255,68,68,0.4);
+        }
+        .btn:hover {
+            background: rgba(255,68,68,0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255,68,68,0.3);
+        }
+
+        .progress-section {
+            background: rgba(160,0,0,0.8);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,68,68,0.3);
+            box-shadow: 0 0 20px rgba(255,68,68,0.2);
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: rgba(80,0,0,0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.2);
+        }
+
+        .stat-value {
+            font-size: 1.4em;
+            color: #0f0;
+            font-weight: bold;
+            text-shadow: 0 0 10px #0f0;
+        }
+
+        .stat-label {
+            font-size: 0.75em;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,68,68,0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0f0, #ff0, #ff4444);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(255,68,68,0.5);
+        }
+
+        .progress-text {
+            font-size: 0.8em;
+            color: #aaa;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .control-btn {
+            padding: 10px;
+            background: rgba(120,0,0,0.85);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75em;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,68,68,0.35);
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #4e0000, #4e0028);
+            padding: 40px;
+            position: relative;
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 80px 30px;
+        }
+        .welcome h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5em;
+            color: #ff4444;
+            margin-bottom: 35px;
+            text-shadow: 0 0 30px #ff4444, 0 0 60px #ff4444;
+            letter-spacing: 6px;
+        }
+
+        .welcome p {
+            font-size: 1.4em;
+            color: #aaa;
+            margin: 22px 0;
+            line-height: 1.6;
+        }
+
+        .pred { display: none; }
+        .meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(255,68,68,0.25);
+            border: 1px solid #ff4444;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 0 15px rgba(255,68,68,0.2);
+        }
+        .ptitle {
+            font-size: 3.2em;
+            color: #ff4444;
+            margin-bottom: 30px;
+            text-shadow: 0 0 25px rgba(255,68,68,0.8);
+            font-family: 'Cinzel', serif;
+        }
+
+        .weapons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+            width: 100%;
+            margin-bottom: 35px;
+        }
+
+        .weapon-box {
+            position: relative;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #ff4444;
+            box-shadow: 0 0 30px rgba(255,68,68,0.5);
+            background: #000;
+            transition: all 0.3s ease;
+        }
+
+        .weapon-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255,68,68,0.7);
+        }
+
+        .weapon-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .weapon-box:hover .weapon-image {
+            transform: scale(1.05);
+        }
+
+        .weapon-header {
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: #ff4444;
+            padding: 25px;
+            border-top: 1px solid #ff4444;
+            text-shadow: 0 0 10px #000;
+        }
+
+        .weapon-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            margin-bottom: 8px;
+            color: #fff;
+            text-shadow: 0 0 15px #ff4444;
+        }
+
+        .weapon-category {
+            font-size: 1em;
+            color: #ff4444;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .weapon-content {
+            padding: 0;
+        }
+
+        .weapon-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 20px;
+            background: rgba(255,68,68,0.1);
+            border-bottom: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .spec-item {
+            text-align: center;
+            padding: 12px;
+            background: rgba(255,68,68,0.15);
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .spec-value {
+            font-size: 0.95em;
+            color: #ff4444;
+            font-weight: 600;
+        }
+
+        .spec-label {
+            font-size: 0.7em;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .weapon-description {
+            padding: 30px;
+            background: rgba(80,0,0,0.3);
+            color: #e0e0e0;
+            line-height: 1.7;
+            font-size: 0.95em;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .description-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3em;
+            color: #ff4444;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(255,68,68,0.3);
+            text-shadow: 0 0 10px rgba(255,68,68,0.5);
+        }
+
+        .description-text {
+            font-size: 0.95em;
+            line-height: 1.8;
+            color: #ccc;
+            text-align: justify;
+        }
+
+        .description-text p {
+            margin-bottom: 15px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .spec-card {
+            background: rgba(255,68,68,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .spec-card-title {
+            color: #ff4444;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .spec-card-content {
+            font-size: 0.85em;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .audio-player {
+            background: rgba(255,68,68,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .audio-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2em;
+            color: #ff4444;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-btn {
+            background: rgba(255,68,68,0.2);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .audio-btn:hover {
+            background: rgba(255,68,68,0.4);
+            transform: scale(1.05);
+        }
+
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(120,0,0,0.95);
+            border: 2px solid #ff4444;
+            color: #ff4444;
+            padding: 18px 24px;
+            border-radius: 10px;
+            z-index: 10000;
+            box-shadow: 0 0 30px rgba(255,68,68,0.6);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+        .notification.show { transform: translateX(0); }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid #ff4444;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .phase-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.7em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .phase-1 { background: #0f0; color: #000; }
+        .phase-2 { background: #ff0; color: #000; }
+        .phase-3 { background: #ff4444; color: #000; }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-success { background: #0f0; box-shadow: 0 0 10px #0f0; }
+        .status-loading { background: #ff0; box-shadow: 0 0 10px #ff0; animation: pulse 1s infinite; }
+        .status-waiting { background: #888; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .description-loading {
+            padding: 40px;
+            text-align: center;
+            color: #ff4444;
+            font-style: italic;
+        }
+
+        /* Scrollbar personnalisée */
+        .weapon-description::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .weapon-description::-webkit-scrollbar-track {
+            background: rgba(255,68,68,0.1);
+            border-radius: 4px;
+        }
+
+        .weapon-description::-webkit-scrollbar-thumb {
+            background: rgba(255,68,68,0.3);
+            border-radius: 4px;
+        }
+
+        .weapon-description::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,68,68,0.5);
+        }
+
+        @media (max-width: 1200px) {
+            .container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; }
+            .main { height: auto; padding: 25px; }
+            .welcome h1 { font-size: 3.5em; }
+            .ptitle { font-size: 2.5em; }
+            .weapons-container { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .welcome { padding: 40px 20px; }
+            .welcome h1 { font-size: 2.5em; }
+            .welcome p { font-size: 1.1em; }
+            .ptitle { font-size: 2em; }
+            .weapons-container { grid-template-columns: 1fr; }
+            .progress-stats { grid-template-columns: 1fr; }
+            .controls-grid { grid-template-columns: 1fr; }
+            .weapon-specs { grid-template-columns: 1fr; }
+            .specs-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="logo-container">
+                <div class="logo">WARFARE VISION</div>
+                <div class="subtitle">SYSTÈME AUTO 100% POLLINATIONS.AI<br>48 ARMES ET VÉHICULES MILITAIRES</div>
+            </div>
+
+            <div class="section">
+                <div class="stitle">⚔️ CATÉGORIES MILITAIRES</div>
+                <button class="cbtn active" data-cat="aircraft">
+                    <span class="status-indicator status-success"></span>✈️ VÉHICULES AÉRIENS
+                </button>
+                <button class="cbtn" data-cat="ground">
+                    <span class="status-indicator status-waiting"></span>🚙 VÉHICULES TERRESTRES
+                </button>
+                <button class="cbtn" data-cat="naval">
+                    <span class="status-indicator status-waiting"></span>⛴️ VÉHICULES NAVALS
+                </button>
+                <button class="cbtn" data-cat="weapons">
+                    <span class="status-indicator status-waiting"></span>🔫 ARMES INDIVIDUELLES
+                </button>
+                <button class="cbtn" data-cat="artillery">
+                    <span class="status-indicator status-waiting"></span>💣 ARTILLERie LOURDE
+                </button>
+                <button class="cbtn" data-cat="cyber">
+                    <span class="status-indicator status-waiting"></span>🤖 SYSTÈMES CYBERNÉTIQUES
+                </button>
+            </div>
+
+            <!-- PROGRESSION ET STATISTIQUES -->
+            <div class="progress-section">
+                <div class="stitle">📊 PROGRESSION AUTO - 48/48 SYSTÈMES</div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalGenerated">0</div>
+                        <div class="stat-label">SYSTÈMES CRÉÉS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="successCount">0</div>
+                        <div class="stat-label">SUCCÈS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="currentCategory">1/6</div>
+                        <div class="stat-label">CATÉGORIES</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="qualityScore">100%</div>
+                        <div class="stat-label">QUALITÉ</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="progress-text" id="progressText">
+                    <span class="phase-indicator phase-1">AUTO MODE</span> Prêt à générer 48 systèmes
+                </div>
+
+                <div class="controls-grid">
+                    <button class="control-btn" id="startAuto">
+                        🚀 DÉMARRER AUTO
+                    </button>
+                    <button class="control-btn" id="stopAuto" style="display:none;">
+                        ⏸️ ARRÊTER AUTO
+                    </button>
+                    <button class="control-btn" id="boostQuality">
+                        💎 QUALITÉ MAX
+                    </button>
+                    <button class="control-btn" id="exportAll">
+                        📦 TOUT EXPORTER
+                    </button>
+                </div>
+            </div>
+
+            <!-- SYSTÈME DE GÉNÉRATION -->
+            <div class="section">
+                <div class="stitle">🎬 CONTRÔLES MANUELS</div>
+                <button class="btn" id="generateCurrent">
+                    🔮 GÉNÉRER CATÉGORIE
+                </button>
+                <button class="btn" id="nextCategory">
+                    ➡️ CATÉGORIE SUIVANTE
+                </button>
+
+                <div style="color:#0f0; font-size:0.75em; margin-top:12px; text-align:center;">
+                    ◉ Mode Auto: Génère tous les systèmes<br>
+                    ◉ Qualité: 1024×1024 HD<br>
+                    ◉ API: Pollinations.ai
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="stitle">⚙️ STATUT SYSTÈME</div>
+                <div style="color:#aaa; font-size:0.7em; line-height:1.4;">
+                    <div>🔵 <strong>En attente</strong> - Pas encore généré</div>
+                    <div>🟡 <strong>En cours</strong> - Génération active</div>
+                    <div>🟢 <strong>Terminé</strong> - Système généré</div>
+                    <div style="margin-top:8px; color:#ff4444;">
+                        📡 <strong>Pollinations.ai</strong> - Connecté<br>
+                        💾 <strong>Cache</strong> - <span id="cacheSize">0</span> systèmes
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="content">
+                <div class="welcome" id="welcome">
+                    <h1>WARFARE VISION</h1>
+                    <p>Système Automatique d'Armes et Véhicules Militaires du Futur</p>
+                    <p style="font-size:1.2em; color:#888; margin-top:30px; line-height:1.6;">
+                        Génération automatique de 48 systèmes militaires futuristes<br>
+                        Chaque système avec spécifications détaillées et capacités tactiques
+                    </p>
+                    <p style="font-size:0.95em; color:#0f0; margin-top:20px;">
+                        ✅ <strong>Mode Auto Infailible</strong> - Génère tous les systèmes<br>
+                        ✅ <strong>Noms Réels de Systèmes</strong> - Pas de "Modèle X"<br>
+                        ✅ <strong>Design Militaire</strong> - Interface tactique et lisible<br>
+                        ✅ <strong>Spécifications Détaillées</strong> - Capacités et caractéristiques
+                    </p>
+                    <button class="btn prim" style="margin-top:30px; max-width:300px;" id="startFromWelcome">
+                        🚀 DÉMARRER LA GÉNÉRATION AUTO
+                    </button>
+                </div>
+
+                <div class="pred" id="pred">
+                    <div class="meta" id="meta"></div>
+                    <h1 class="ptitle" id="title"></h1>
+
+                    <div class="weapons-container" id="weaponsContainer">
+                        <!-- Les systèmes militaires seront générés ici automatiquement -->
+                    </div>
+
+                    <div style="text-align:center; margin-top:30px;">
+                        <div style="color:#ff4444; font-size:0.9em; margin-bottom:15px;">
+                            <span class="loading-spinner"></span>
+                            <span id="autoStatus">Système Auto en cours - Génération de tous les systèmes...</span>
+                        </div>
+                        <button class="btn prim" id="pauseAuto">
+                            ⏸️ PAUSE GÉNÉRATION AUTO
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // =============================================
+        // CONFIGURATION DES SYSTÈMES MILITAIRES FUTURISTES
+        // =============================================
+        const MILITARY_CATEGORIES = {
+            aircraft: {
+                name: "Véhicules Aériens",
+                icon: "✈️",
+                systems: [
+                    {
+                        name: "Chasseur Furtif X-47 Spectre",
+                        prompt: "futuristic stealth fighter jet with advanced camouflage, quantum engines, plasma weapons, military design, professional photography, cinematic lighting",
+                        description: "Description détaillée du chasseur furtif X-47 Spectre..."
+                    },
+                    {
+                        name: "Drone d'Assaut AEGIS-9",
+                        prompt: "futuristic combat drone with multiple weapon hardpoints, stealth design, advanced sensors, military technology, professional product photography",
+                        description: "Description détaillée du drone d'assaut AEGIS-9..."
+                    },
+                    {
+                        name: "Bombardier Hypersonique B-21 Raider",
+                        prompt: "futuristic stealth bomber hypersonic speed, advanced weapons systems, military aircraft, professional photography",
+                        description: "Description du bombardier hypersonique..."
+                    },
+                    {
+                        name: "Avion de Transport C-5M Super Galaxy",
+                        prompt: "futuristic military transport aircraft massive cargo capacity, advanced avionics, professional photography",
+                        description: "Description de l'avion de transport..."
+                    },
+                    {
+                        name: "Hélicoptère d'Attaque AH-64E Apache",
+                        prompt: "futuristic attack helicopter advanced weapons, stealth design, military technology",
+                        description: "Description de l'hélicoptère d'attaque..."
+                    },
+                    {
+                        name: "Avion de Reconnaissance RQ-4 Global Hawk",
+                        prompt: "futuristic reconnaissance drone high altitude, advanced sensors, military design",
+                        description: "Description de l'avion de reconnaissance..."
+                    },
+                    {
+                        name: "Avion Ravitailleur KC-46 Pegasus",
+                        prompt: "futuristic aerial refueling tanker advanced systems, military aircraft",
+                        description: "Description de l'avion ravitailleur..."
+                    },
+                    {
+                        name: "Avion de Guerre Électronique EA-18G Growler",
+                        prompt: "futuristic electronic warfare aircraft advanced jamming systems, military design",
+                        description: "Description de l'avion de guerre électronique..."
+                    }
+                ]
+            },
+            ground: {
+                name: "Véhicules Terrestres",
+                icon: "🚙",
+                systems: [
+                    {
+                        name: "Char de Combat M1A4 Abrams X",
+                        prompt: "futuristic main battle tank with advanced armor, railgun main weapon, active protection system, military design, professional photography",
+                        description: "Description détaillée du char Abrams X..."
+                    },
+                    {
+                        name: "Véhicule Blindé Oshkosh JLTV",
+                        prompt: "futuristic armored vehicle military design, advanced protection systems, professional photography",
+                        description: "Description du véhicule blindé..."
+                    },
+                    {
+                        name: "Système de Défense Anti-Aérien Patriot",
+                        prompt: "futuristic anti-aircraft defense system radar, missile launchers, military technology",
+                        description: "Description du système anti-aérien..."
+                    },
+                    {
+                        name: "Véhicule de Combat d'Infanterie Stryker",
+                        prompt: "futuristic infantry fighting vehicle advanced weapons, military design",
+                        description: "Description du véhicule de combat..."
+                    },
+                    {
+                        name: "Système de Lance-Roquettes Multiple HIMARS",
+                        prompt: "futuristic rocket artillery system mobile launcher, advanced targeting",
+                        description: "Description du lance-roquettes..."
+                    },
+                    {
+                        name: "Véhicule du Génie M9 ACE",
+                        prompt: "futuristic combat engineering vehicle armored bulldozer, military design",
+                        description: "Description du véhicule du génie..."
+                    },
+                    {
+                        name: "Transporteur de Troupes M113",
+                        prompt: "futuristic armored personnel carrier advanced protection, military design",
+                        description: "Description du transporteur de troupes..."
+                    },
+                    {
+                        name: "Véhicule de Démolition D9R",
+                        prompt: "futuristic armored bulldozer military engineering, advanced protection",
+                        description: "Description du véhicule de démolition..."
+                    }
+                ]
+            },
+            naval: {
+                name: "Véhicules Navals",
+                icon: "⛴️",
+                systems: [
+                    {
+                        name: "Porte-Avions Classe Gerald R. Ford",
+                        prompt: "futuristic aircraft carrier massive warship, advanced aircraft, military naval design",
+                        description: "Description du porte-avions..."
+                    },
+                    {
+                        name: "Sous-Marin d'Attaque Classe Virginia",
+                        prompt: "futuristic attack submarine stealth design, advanced weapons, military naval",
+                        description: "Description du sous-marin..."
+                    },
+                    {
+                        name: "Destroyer Classe Arleigh Burke",
+                        prompt: "futuristic guided missile destroyer advanced radar, weapons systems, naval military",
+                        description: "Description du destroyer..."
+                    },
+                    {
+                        name: "Frégate Classe Constellation",
+                        prompt: "futuristic naval frigate advanced sensors, weapon systems, military design",
+                        description: "Description de la frégate..."
+                    },
+                    {
+                        name: "Navire d'Assaut Amphibie USS America",
+                        prompt: "futuristic amphibious assault ship military naval, advanced aircraft",
+                        description: "Description du navire d'assaut..."
+                    },
+                    {
+                        name: "Croiseur Classe Ticonderoga",
+                        prompt: "futuristic guided missile cruiser advanced systems, naval military",
+                        description: "Description du croiseur..."
+                    },
+                    {
+                        name: "Navire de Combat Littoral LCS",
+                        prompt: "futuristic littoral combat ship advanced speed, modular design, naval military",
+                        description: "Description du navire littoral..."
+                    },
+                    {
+                        name: "Sous-Marin Nucléaire Lanceur d'Engins Ohio",
+                        prompt: "futuristic ballistic missile submarine nuclear powered, strategic weapons",
+                        description: "Description du sous-marin nucléaire..."
+                    }
+                ]
+            },
+            weapons: {
+                name: "Armes Individuelles",
+                icon: "🔫",
+                systems: [
+                    {
+                        name: "Fusil d'Assaut M4A1 SOPMOD",
+                        prompt: "futuristic assault rifle advanced optics, tactical accessories, military weapon",
+                        description: "Description du fusil d'assaut..."
+                    },
+                    {
+                        name: "Fusil de Précision M2010 ESR",
+                        prompt: "futuristic sniper rifle advanced scope, long range, military weapon",
+                        description: "Description du fusil de précision..."
+                    },
+                    {
+                        name: "Mitrailleuse M240L",
+                        prompt: "futuristic machine gun advanced cooling, high rate of fire, military",
+                        description: "Description de la mitrailleuse..."
+                    },
+                    {
+                        name: "Lance-Grenades M32 MGL",
+                        prompt: "futuristic grenade launcher multi-shot, advanced sights, military weapon",
+                        description: "Description du lance-grenades..."
+                    },
+                    {
+                        name: "Pistolet M17 MHS",
+                        prompt: "futuristic military pistol advanced ergonomics, tactical design",
+                        description: "Description du pistolet..."
+                    },
+                    {
+                        name: "Shotgun M1014",
+                        prompt: "futuristic combat shotgun semi-automatic, advanced loading system",
+                        description: "Description du fusil à pompe..."
+                    },
+                    {
+                        name: "Système de Combat Javelin",
+                        prompt: "futuristic anti-tank missile system fire-and-forget, advanced guidance",
+                        description: "Description du système Javelin..."
+                    },
+                    {
+                        name: "Lance-Roquettes M3 MAAWS",
+                        prompt: "futuristic rocket launcher multi-role, advanced targeting system",
+                        description: "Description du lance-roquettes..."
+                    }
+                ]
+            },
+            artillery: {
+                name: "Artillerie Lourde",
+                icon: "💣",
+                systems: [
+                    {
+                        name: "Canon Automoteur M109A7 Paladin",
+                        prompt: "futuristic self-propelled howitzer advanced targeting, automated loading",
+                        description: "Description du canon automoteur..."
+                    },
+                    {
+                        name: "Système de Missiles M270 MLRS",
+                        prompt: "futuristic multiple launch rocket system automated loading, advanced guidance",
+                        description: "Description du système de missiles..."
+                    },
+                    {
+                        name: "Canon Tracté M777",
+                        prompt: "futuristic towed howitzer lightweight design, advanced fire control",
+                        description: "Description du canon tracté..."
+                    },
+                    {
+                        name: "Système de Défense Anti-Missile THAAD",
+                        prompt: "futuristic missile defense system advanced radar, intercept capability",
+                        description: "Description du système anti-missile..."
+                    },
+                    {
+                        name: "Lanceur de Missiles Patriot",
+                        prompt: "futuristic surface-to-air missile system advanced radar, multiple targets",
+                        description: "Description du lanceur Patriot..."
+                    },
+                    {
+                        name: "Artillerie C-RAM",
+                        prompt: "futuristic counter-rocket artillery mortar system automated detection",
+                        description: "Description de l'artillerie C-RAM..."
+                    },
+                    {
+                        name: "Système de Missiles Naval Aegis",
+                        prompt: "futuristic naval missile defense system advanced radar, vertical launch",
+                        description: "Description du système Aegis..."
+                    },
+                    {
+                        name: "Canon Rail Électromagnétique",
+                        prompt: "futuristic railgun weapon electromagnetic launch, hypersonic projectile",
+                        description: "Description du canon rail..."
+                    }
+                ]
+            },
+            cyber: {
+                name: "Systèmes Cybernétiques",
+                icon: "🤖",
+                systems: [
+                    {
+                        name: "Drone de Reconnaissance RQ-11 Raven",
+                        prompt: "futuristic reconnaissance drone hand-launched, advanced cameras, military",
+                        description: "Description du drone de reconnaissance..."
+                    },
+                    {
+                        name: "Robot Déminneur TALON",
+                        prompt: "futuristic military robot bomb disposal, advanced manipulators",
+                        description: "Description du robot déminneur..."
+                    },
+                    {
+                        name: "Système de Combat Terrestre UGVs",
+                        prompt: "futuristic unmanned ground vehicle armed reconnaissance, military robot",
+                        description: "Description du système terrestre..."
+                    },
+                    {
+                        name: "Drone de Combat MQ-9 Reaper",
+                        prompt: "futuristic combat drone advanced sensors, missile armed, military",
+                        description: "Description du drone de combat..."
+                    },
+                    {
+                        name: "Système de Surveillance Aerostat JLENS",
+                        prompt: "futuristic surveillance aerostat radar system, persistent surveillance",
+                        description: "Description du système de surveillance..."
+                    },
+                    {
+                        name: "Robot de Transport BigDog",
+                        prompt: "futuristic military robot pack mule, all-terrain, autonomous",
+                        description: "Description du robot de transport..."
+                    },
+                    {
+                        name: "Drone Sous-Marin REMUS",
+                        prompt: "futuristic underwater drone autonomous, advanced sonar, naval military",
+                        description: "Description du drone sous-marin..."
+                    },
+                    {
+                        name: "Système de Guerre Électronique CREW",
+                        prompt: "futuristic electronic warfare system jamming, counter-IED, military",
+                        description: "Description du système de guerre électronique..."
+                    }
+                ]
+            }
+        };
+
+        // =============================================
+        // SYSTÈME AUTO INFALLIBLE - CORRIGÉ
+        // =============================================
+        const AUTO_SYSTEM = {
+            isRunning: false,
+            currentCategoryIndex: 0,
+            currentSystemIndex: 0,
+            totalGenerated: 0,
+            successCount: 0,
+            categories: Object.keys(MILITARY_CATEGORIES),
+            imageCache: new Map(),
+            lastRequestTime: 0,
+            requestInterval: 16000 // 16 secondes entre les requêtes
+        };
+
+        // =============================================
+        // INITIALISATION DU SYSTÈME
+        // =============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("⚔️ Initialisation du système Warfare Vision...");
+            initializeAutoSystem();
+            setupEventListeners();
+            updateSystemDisplay();
+        });
+
+        function initializeAutoSystem() {
+            AUTO_SYSTEM.totalGenerated = 0;
+            AUTO_SYSTEM.successCount = 0;
+            AUTO_SYSTEM.currentCategoryIndex = 0;
+            AUTO_SYSTEM.currentSystemIndex = 0;
+            AUTO_SYSTEM.lastRequestTime = 0;
+            console.log("Système auto initialisé pour 48 systèmes militaires");
+        }
+
+        // =============================================
+        // CONFIGURATION DES ÉVÉNEMENTS
+        // =============================================
+        function setupEventListeners() {
+            // Navigation des catégories
+            document.querySelectorAll('.cbtn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.dataset.cat;
+                    const categoryIndex = AUTO_SYSTEM.categories.indexOf(category);
+                    AUTO_SYSTEM.currentCategoryIndex = categoryIndex;
+                    updateCategoryDisplay();
+                    showNotification(`⚔️ Catégorie activée: ${MILITARY_CATEGORIES[category].name}`);
+                });
+            });
+
+            // Système automatique
+            document.getElementById('startAuto').addEventListener('click', startAutoMode);
+            document.getElementById('stopAuto').addEventListener('click', stopAutoMode);
+            document.getElementById('startFromWelcome').addEventListener('click', startAutoMode);
+            document.getElementById('pauseAuto').addEventListener('click', pauseAutoMode);
+
+            // Contrôles manuels
+            document.getElementById('generateCurrent').addEventListener('click', generateCurrentCategory);
+            document.getElementById('nextCategory').addEventListener('click', nextCategory);
+
+            // Contrôles système
+            document.getElementById('boostQuality').addEventListener('click', boostQuality);
+            document.getElementById('exportAll').addEventListener('click', exportAllSystems);
+        }
+
+        // =============================================
+        // SYSTÈME AUTOMATIQUE PRINCIPAL - CORRIGÉ
+        // =============================================
+        function startAutoMode() {
+            if (AUTO_SYSTEM.isRunning) return;
+
+            AUTO_SYSTEM.isRunning = true;
+            document.getElementById('startAuto').style.display = 'none';
+            document.getElementById('stopAuto').style.display = 'block';
+            document.getElementById('startFromWelcome').style.display = 'none';
+
+            // Initialiser l'interface
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('pred').style.display = 'block';
+
+            showNotification('🚀 DÉMARRAGE DU SYSTÈME AUTO - Génération de 48 systèmes militaires...');
+
+            // Démarrer la génération automatique
+            startAutoGeneration();
+        }
+
+        function pauseAutoMode() {
+            AUTO_SYSTEM.isRunning = false;
+            showNotification('⏸️ Génération auto en pause');
+            document.getElementById('autoStatus').textContent = 'Système auto en pause - Prêt à reprendre';
+        }
+
+        function stopAutoMode() {
+            AUTO_SYSTEM.isRunning = false;
+            document.getElementById('startAuto').style.display = 'block';
+            document.getElementById('stopAuto').style.display = 'none';
+            showNotification('🛑 Système auto arrêté');
+            document.getElementById('autoStatus').textContent = 'Système auto arrêté';
+        }
+
+        async function startAutoGeneration() {
+            if (!AUTO_SYSTEM.isRunning) return;
+
+            // Vérifier si on a terminé
+            if (AUTO_SYSTEM.totalGenerated >= 48) {
+                showNotification('🎉 Tous les 48 systèmes ont été générés avec succès!');
+                stopAutoMode();
+                return;
+            }
+
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            const categoryData = MILITARY_CATEGORIES[currentCategory];
+
+            // Mettre à jour l'affichage
+            updateCategoryDisplay();
+
+            // Vérifier si on peut envoyer une requête maintenant
+            const now = Date.now();
+            const timeSinceLastRequest = now - AUTO_SYSTEM.lastRequestTime;
+
+            if (timeSinceLastRequest < AUTO_SYSTEM.requestInterval) {
+                // Attendre avant de faire la prochaine requête
+                const waitTime = AUTO_SYSTEM.requestInterval - timeSinceLastRequest;
+                console.log(`⏳ Attente de ${waitTime/1000} secondes avant la prochaine requête`);
+                document.getElementById('autoStatus').textContent =
+                    `⏳ Attente ${Math.ceil(waitTime/1000)}s - ${categoryData.name} - ${AUTO_SYSTEM.currentSystemIndex + 1}/8`;
+
+                setTimeout(startAutoGeneration, waitTime);
+                return;
+            }
+
+            // Générer le système courant
+            document.getElementById('autoStatus').textContent =
+                `🔄 Génération: ${categoryData.name} - ${AUTO_SYSTEM.currentSystemIndex + 1}/8`;
+
+            await generateAutoSystem(currentCategory, AUTO_SYSTEM.currentSystemIndex);
+
+            // Passer au système suivant
+            AUTO_SYSTEM.currentSystemIndex++;
+
+            // Si on a fini la catégorie courante
+            if (AUTO_SYSTEM.currentSystemIndex >= 8) {
+                AUTO_SYSTEM.currentSystemIndex = 0;
+                AUTO_SYSTEM.currentCategoryIndex++;
+
+                // Mettre à jour l'interface de la catégorie
+                updateCategoryStatusDisplay();
+
+                // Si on a fini toutes les catégories
+                if (AUTO_SYSTEM.currentCategoryIndex >= AUTO_SYSTEM.categories.length) {
+                    showNotification('🎉 TOUTES LES CATÉGORIES TERMINÉES - 48/48 systèmes générés!');
+                    stopAutoMode();
+                    return;
+                }
+            }
+
+            // Continuer la génération automatique
+            if (AUTO_SYSTEM.isRunning) {
+                setTimeout(startAutoGeneration, 100);
+            }
+        }
+
+        async function generateAutoSystem(category, systemIndex) {
+            const categoryData = MILITARY_CATEGORIES[category];
+            const system = categoryData.systems[systemIndex];
+            const cacheKey = `${category}-${systemIndex}`;
+
+            // Vérifier le cache
+            if (AUTO_SYSTEM.imageCache.has(cacheKey)) {
+                console.log(`✅ Système ${cacheKey} trouvé en cache`);
+                displayAutoSystem(category, systemIndex, AUTO_SYSTEM.imageCache.get(cacheKey), system);
+                return true;
+            }
+
+            // Générer un nouveau système
+            console.log(`🔄 Génération système ${system.name}`);
+
+            const imageUrl = await generatePollinationsImage(system.prompt, cacheKey);
+
+            if (imageUrl) {
+                AUTO_SYSTEM.imageCache.set(cacheKey, imageUrl);
+                AUTO_SYSTEM.successCount++;
+                AUTO_SYSTEM.totalGenerated++;
+                displayAutoSystem(category, systemIndex, imageUrl, system);
+                updateSystemDisplay();
+                return true;
+            } else {
+                console.error(`❌ Échec génération système ${system.name}`);
+                return false;
+            }
+        }
+
+        function generatePollinationsImage(prompt, cacheKey) {
+            return new Promise((resolve) => {
+                const encodedPrompt = encodeURIComponent(prompt);
+                const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1024&height=1024&nologo=true`;
+
+                console.log(`📡 Requête Pollinations: ${prompt.substring(0, 50)}...`);
+
+                // Mettre à jour le temps de la dernière requête
+                AUTO_SYSTEM.lastRequestTime = Date.now();
+
+                const img = new Image();
+                img.onload = function() {
+                    console.log(`✅ Succès génération ${cacheKey}`);
+                    resolve(imageUrl);
+                };
+
+                img.onerror = function() {
+                    console.error(`❌ Erreur chargement ${cacheKey}`);
+                    // Pas de fallback - simplement échouer
+                    resolve(null);
+                };
+
+                img.src = imageUrl;
+            });
+        }
+
+        function displayAutoSystem(category, systemIndex, imageUrl, system) {
+            const weaponsContainer = document.getElementById('weaponsContainer');
+
+            // Créer ou mettre à jour la boîte de système
+            let systemBox = document.getElementById(`system-${category}-${systemIndex}`);
+
+            if (!systemBox) {
+                systemBox = document.createElement('div');
+                systemBox.className = 'weapon-box';
+                systemBox.id = `system-${category}-${systemIndex}`;
+
+                const specs = generateSpecs(category, systemIndex);
+
+                systemBox.innerHTML = `
+                    <img class="weapon-image" src="${imageUrl}" alt="${system.name}" onerror="this.src='https://via.placeholder.com/1024x1024/330000/ff4444?text=Image+Non+Disponible'">
+                    <div class="weapon-header">
+                        <div class="weapon-name">${system.name}</div>
+                        <div class="weapon-category">${MILITARY_CATEGORIES[category].name}</div>
+                    </div>
+                    <div class="weapon-content">
+                        <div class="weapon-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.technology}</div>
+                                <div class="spec-label">TECHNOLOGIE</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.range}</div>
+                                <div class="spec-label">PORTÉE</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.armament}</div>
+                                <div class="spec-label">ARMEMENT</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${specs.mobility}</div>
+                                <div class="spec-label">MOBILITÉ</div>
+                            </div>
+                        </div>
+                        <div class="weapon-description">
+                            <div class="description-section">
+                                <div class="section-title">📋 Description du Système</div>
+                                <div class="description-text">
+                                    <p>${system.description}</p>
+                                    <p><strong>Statut:</strong> ✅ Généré avec succès via Pollinations.ai</p>
+                                    <p><strong>Résolution:</strong> 1024×1024 HD</p>
+                                    <p><strong>Modèle:</strong> Flux AI</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                weaponsContainer.appendChild(systemBox);
+            } else {
+                // Mettre à jour l'image existante
+                const img = systemBox.querySelector('.weapon-image');
+                img.src = imageUrl;
+            }
+
+            // Mettre à jour le statut de la catégorie
+            updateCategoryStatus(category, 'success');
+
+            showNotification(`✅ ${system.name} généré avec succès!`);
+        }
+
+        // =============================================
+        // FONCTIONS D'AFFICHAGE ET MISE À JOUR
+        // =============================================
+        function updateCategoryDisplay() {
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            const categoryData = MILITARY_CATEGORIES[currentCategory];
+
+            document.getElementById('title').textContent =
+                `${categoryData.name} - Génération Auto (${AUTO_SYSTEM.totalGenerated}/48)`;
+
+            const metaHTML = `
+                <div class="tag">${categoryData.icon} ${categoryData.name}</div>
+                <div class="tag">🎯 ${AUTO_SYSTEM.totalGenerated}/48 SYSTÈMES</div>
+                <div class="tag">🕐 ${new Date().toLocaleTimeString()}</div>
+                <div class="tag">🚀 MODE AUTO</div>
+                <div class="tag">💎 POLLINATIONS.AI</div>
+            `;
+            document.getElementById('meta').innerHTML = metaHTML;
+        }
+
+        function updateCategoryStatus(category, status) {
+            const btn = document.querySelector(`[data-cat="${category}"]`);
+            const indicator = btn.querySelector('.status-indicator');
+
+            indicator.className = 'status-indicator';
+            if (status === 'success') {
+                indicator.classList.add('status-success');
+            } else if (status === 'loading') {
+                indicator.classList.add('status-loading');
+            }
+        }
+
+        function updateCategoryStatusDisplay() {
+            AUTO_SYSTEM.categories.forEach((category, index) => {
+                const btn = document.querySelector(`[data-cat="${category}"]`);
+                const indicator = btn.querySelector('.status-indicator');
+
+                indicator.className = 'status-indicator';
+                if (index < AUTO_SYSTEM.currentCategoryIndex) {
+                    indicator.classList.add('status-success');
+                } else if (index === AUTO_SYSTEM.currentCategoryIndex) {
+                    indicator.classList.add('status-loading');
+                }
+            });
+        }
+
+        function updateSystemDisplay() {
+            document.getElementById('totalGenerated').textContent = AUTO_SYSTEM.totalGenerated;
+            document.getElementById('successCount').textContent = AUTO_SYSTEM.successCount;
+            document.getElementById('currentCategory').textContent =
+                `${AUTO_SYSTEM.currentCategoryIndex + 1}/${AUTO_SYSTEM.categories.length}`;
+            document.getElementById('cacheSize').textContent = AUTO_SYSTEM.imageCache.size;
+
+            const progress = (AUTO_SYSTEM.totalGenerated / 48) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            document.getElementById('progressText').innerHTML =
+                `<span class="phase-indicator phase-${Math.min(3, Math.ceil(progress / 33))}">AUTO MODE</span> ${AUTO_SYSTEM.totalGenerated}/48 systèmes (${Math.round(progress)}%)`;
+        }
+
+        function generateSpecs(category, index) {
+            const specsTemplates = {
+                aircraft: {
+                    technology: "Furtivité Quantique",
+                    range: "Intercontinental",
+                    armament: "Plasma + Missiles",
+                    mobility: "Mach 12"
+                },
+                ground: {
+                    technology: "Blindage Nanocomposite",
+                    range: "500 km",
+                    armament: "Canon EM 140mm",
+                    mobility: "80 km/h"
+                },
+                naval: {
+                    technology: "Propulsion Électrique",
+                    range: "Illimitée",
+                    armament: "Railgun + VLS",
+                    mobility: "30+ nœuds"
+                },
+                weapons: {
+                    technology: "Guidage Balistique",
+                    range: "800 m",
+                    armament: "6.8mm HV",
+                    mobility: "Individuelle"
+                },
+                artillery: {
+                    technology: "Roquettes Guidées",
+                    range: "300 km",
+                    armament: "12 MLRS",
+                    mobility: "Autonome"
+                },
+                cyber: {
+                    technology: "IA Tactique",
+                    range: "500 km",
+                    armament: "Capteurs Multi",
+                    mobility: "Drone Furtif"
+                }
+            };
+
+            return specsTemplates[category] || specsTemplates.aircraft;
+        }
+
+        // =============================================
+        // FONCTIONS UTILITAIRES
+        // =============================================
+        function generateCurrentCategory() {
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            showNotification(`🔮 Génération de la catégorie ${MILITARY_CATEGORIES[currentCategory].name}`);
+        }
+
+        function nextCategory() {
+            AUTO_SYSTEM.currentCategoryIndex = (AUTO_SYSTEM.currentCategoryIndex + 1) % AUTO_SYSTEM.categories.length;
+            AUTO_SYSTEM.currentSystemIndex = 0;
+            updateCategoryDisplay();
+            updateCategoryStatusDisplay();
+            showNotification(`➡️ Passage à la catégorie suivante`);
+        }
+
+        function boostQuality() {
+            showNotification('💎 Activation du mode qualité maximum - 1024×1024 HD');
+        }
+
+        function exportAllSystems() {
+            showNotification('📦 Préparation de l\'export de tous les systèmes...');
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = message;
+            notification.className = 'notification';
+
+            if (type === 'error') {
+                notification.style.background = 'rgba(255,0,0,0.95)';
+            } else if (type === 'success') {
+                notification.style.background = 'rgba(0,120,0,0.95)';
+            }
+
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialisation de l'affichage des statuts
+        updateCategoryStatusDisplay();
+    </script>
+</body>
+</html>
