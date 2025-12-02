@@ -326,7 +326,7 @@
     <div class="container">
         <header>
             <h1><i class="fas fa-horse-head"></i> Générateur Intelligent de Sponsors Équestres</h1>
-            <div class="subtitle">Découvrez 100+ sponsors pertinents et transversaux pour vos événements</div>
+            <div class="subtitle">Découvrez des sponsors pertinents et transversaux pour vos événements</div>
 
             <div class="strategy-selector">
                 <button class="strategy-btn active" data-strategy="pertinent">
@@ -386,7 +386,7 @@
             </div>
 
             <button class="generate-btn">
-                <i class="fas fa-magic"></i> Générer 100 Sponsors Intelligents
+                <i class="fas fa-magic"></i> Générer des Sponsors Intelligents
             </button>
         </div>
 
@@ -680,15 +680,8 @@
                 selectedSponsors = [...pertinents, ...transversaux];
             }
 
-            // Générer des sponsors supplémentaires si nécessaire
-            if (selectedSponsors.length < 100) {
-                const additionalCount = 100 - selectedSponsors.length;
-                const additionalSponsors = generateAdditionalSponsors(additionalCount, currentStrategy, region, sector);
-                selectedSponsors = [...selectedSponsors, ...additionalSponsors];
-            }
-
             // Mélanger et limiter à 100
-            selectedSponsors = shuffleArray(selectedSponsors).slice(0, 100);
+            selectedSponsors = shuffleArray(selectedSponsors);
             generatedSponsors = selectedSponsors;
 
             // Afficher les résultats
@@ -715,64 +708,6 @@
             return shuffleArray(filtered).slice(0, count);
         }
 
-        function generateAdditionalSponsors(count, strategy, region, sector) {
-            const additionalSponsors = [];
-            const types = strategy === 'mixte' ? ['pertinent', 'transversal'] : [strategy];
-
-            // Listes de noms et secteurs pour génération
-            const nomsPertinents = [
-                "Equi'Pro Nutrition", "Hippolia Services", "Cavalier Pro", "Écuries Premium",
-                "Paddock Solutions", "Horse Care Tech", "Équipement Pro", "Aliments Perform",
-                "Soins Équins Plus", "Sellerie d'Excellence", "Transport Équin", "Fourrage Qualité",
-                "Vétérinaire Spécialisé", "Litière Propre", "Matériel CSO", "Écurie Connectée"
-            ];
-
-            const nomsTransversaux = [
-                "BNP Paribas Wealth Management", "Audi Centre Occitanie", "Cartier Événementiel",
-                "LVMH Sponsoring", "Air France KLM Corporate", "Accor Hotels Premium",
-                "Engie Solutions", "Bouygues Telecom Pro", "Sanofi Wellness", "Lacoste Sport",
-                "Chanel Événements", "Dior Prestige", "Peugeot Pro Solutions", "Michelin Partnership",
-                "Total Énergies Événementiel", "SFR Business Club"
-            ];
-
-            const secteursPertinents = ['alimentation', 'assurance', 'sellerie', 'veterinaire', 'agriculture'];
-            const secteursTransversaux = ['automobile', 'luxe', 'banque', 'energie', 'technologie', 'tourisme'];
-
-            for (let i = 0; i < count; i++) {
-                const type = types[Math.floor(Math.random() * types.length)];
-                const isPertinent = type === 'pertinent';
-
-                const name = isPertinent
-                    ? nomsPertinents[Math.floor(Math.random() * nomsPertinents.length)]
-                    : nomsTransversaux[Math.floor(Math.random() * nomsTransversaux.length)];
-
-                const sponsor = {
-                    id: (isPertinent ? 1000 : 2000) + i,
-                    name: name,
-                    type: isPertinent ? 'pertinent' : 'transversal',
-                    score: Math.floor(Math.random() * 3) + 7, // Score entre 7 et 10
-                    secteur: sector !== 'all' ? sector : (isPertinent
-                        ? secteursPertinents[Math.floor(Math.random() * secteursPertinents.length)]
-                        : secteursTransversaux[Math.floor(Math.random() * secteursTransversaux.length)]),
-                    region: region,
-                    budget: ['€', '€€', '€€€', '€€€€', '€€€€€'][Math.floor(Math.random() * 5)],
-                    description: isPertinent
-                        ? "Entreprise spécialisée dans le secteur équin, recherche visibilité sur événements sportifs régionaux."
-                        : "Grand groupe international, sponsorise des événements sportifs pour toucher une clientèle premium.",
-                    contact: `contact@${name.toLowerCase().replace(/\s+/g, '')}.com | 0${Math.floor(Math.random() * 5) + 1} ${Math.floor(Math.random() * 90) + 10} ${Math.floor(Math.random() * 90) + 10} ${Math.floor(Math.random() * 90) + 10}`,
-                    historique: isPertinent
-                        ? "Déjà présent sur quelques événements régionaux"
-                        : "Sponsor régulier d'événements sportifs variés",
-                    note: isPertinent
-                        ? "Ouvert aux nouveaux partenariats"
-                        : "Budget disponible pour événements ciblés"
-                };
-
-                additionalSponsors.push(sponsor);
-            }
-
-            return additionalSponsors;
-        }
 
         function displayResults(sponsors) {
             const container = document.getElementById('resultsContainer');
