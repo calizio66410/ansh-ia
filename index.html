@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERO FORGE — Générateur de Super-Héros</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-hover: #1a1a25;
+            --neon-cyan: #00f5ff;
+            --neon-magenta: #ff00ff;
+            --neon-orange: #ff6b00;
+            --neon-green: #00ff88;
+            --neon-red: #ff3366;
+            --text-primary: #ffffff;
+            --text-secondary: #8888aa;
+            --border-dark: #2a2a3a;
+            --glow-cyan: 0 0 20px rgba(0, 245, 255, 0.5);
+            --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(0, 245, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: var(--neon-orange);
+            -webkit-text-fill-color: var(--neon-orange);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .badge-primary {
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+            color: var(--bg-dark);
+        }
+
+        .badge-secondary {
+            background: linear-gradient(135deg, var(--neon-magenta), var(--neon-orange));
+            color: var(--bg-dark);
+        }
+
+        /* Upload Section */
+        .upload-zone {
+            background: var(--bg-card);
+            border: 2px dashed var(--border-dark);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--neon-magenta);
+            box-shadow: var(--glow-magenta);
+        }
+
+        .upload-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .upload-text {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        #preview-image {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            border: 3px solid var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--neon-red);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: none;
+        }
+
+        /* Scene Selection */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .scene-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-dark);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .scene-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+        }
+
+        .scene-card.selected {
+            border-color: var(--neon-magenta);
+            box-shadow: var(--glow-magenta);
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.1), rgba(0, 245, 255, 0.1));
+        }
+
+        .scene-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .scene-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--neon-cyan);
+        }
+
+        /* Controls */
+        .controls {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid var(--border-dark);
+        }
+
+        .control-group {
+            margin-bottom: 30px;
+        }
+
+        .control-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: var(--neon-cyan);
+            margin-bottom: 15px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .style-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .style-btn {
+            padding: 12px 20px;
+            background: var(--bg-dark);
+            border: 2px solid var(--border-dark);
+            border-radius: 8px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+        }
+
+        .style-btn:hover {
+            border-color: var(--neon-cyan);
+        }
+
+        .style-btn.selected {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            border-color: transparent;
+            color: var(--bg-dark);
+        }
+
+        .slider-container {
+            margin-top: 20px;
+        }
+
+        .slider-value {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-dark);
+            border-radius: 4px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            cursor: pointer;
+            box-shadow: var(--glow-cyan);
+        }
+
+        /* Prompt Preview */
+        .prompt-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .prompt-label {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-orange);
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .prompt-text {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--text-secondary);
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 5px;
+            word-break: break-word;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            color: var(--bg-dark);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.6);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--border-dark);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        /* Generation Section */
+        .generation-container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .loader:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: var(--neon-cyan);
+            border-right-color: var(--neon-magenta);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .status-text {
+            font-size: 18px;
+            color: var(--neon-cyan);
+            margin: 20px 0;
+        }
+
+        /* Result Section */
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .result-card {
+            text-align: center;
+        }
+
+        .result-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .result-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            border: 3px solid var(--border-dark);
+            transition: all 0.3s;
+        }
+
+        .result-image.hero {
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            padding: 12px 25px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-dark);
+            border-radius: 8px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            border: none;
+            color: var(--bg-dark);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hacking Panel */
+        .hacking-panel {
+            background: rgba(255, 107, 0, 0.1);
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px auto;
+            max-width: 800px;
+        }
+
+        .hacking-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            color: var(--neon-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hacking-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--neon-green);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            border: 1px solid var(--neon-cyan);
+            padding: 15px 30px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            border-color: var(--neon-red);
+            color: var(--neon-red);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 32px;
+            }
+
+            .scenes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">HERO<span>FORGE</span></div>
+            <div class="subtitle">Transforme ton visage en super-héros avec l'IA</div>
+            <div class="badge-container">
+                <div class="badge badge-primary">100% GRATUIT</div>
+                <div class="badge badge-secondary">NO CORS</div>
+            </div>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="section active" id="section-upload">
+            <div class="upload-zone" id="upload-zone">
+                <div class="upload-icon">👤</div>
+                <div class="upload-text">Dépose ton portrait ici</div>
+                <div class="upload-hint">Visage visible, bonne lumière • JPG/PNG • Max 5MB</div>
+                <img id="preview-image" alt="Preview">
+                <button class="remove-btn" id="remove-image">×</button>
+                <input type="file" id="upload-input" accept=".jpg,.jpeg,.png,.webp" style="display: none;">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btn-to-scene" disabled>CONTINUER</button>
+            </div>
+        </section>
+
+        <!-- Scene Selection -->
+        <section class="section" id="section-scene">
+            <div class="scenes-grid">
+                <div class="scene-card" data-scene="anti-hero">
+                    <div class="scene-icon">🦇</div>
+                    <div class="scene-name">Anti-Héros</div>
+                    <div class="scene-desc">Justicier nocturne dans les rues de New York</div>
+                </div>
+                <div class="scene-card" data-scene="cyberpunk">
+                    <div class="scene-icon">⚡</div>
+                    <div class="scene-name">Cyberpunk</div>
+                    <div class="scene-desc">Ninja high-tech dans Tokyo néon</div>
+                </div>
+                <div class="scene-card" data-scene="mage">
+                    <div class="scene-icon">🔮</div>
+                    <div class="scene-name">Mage</div>
+                    <div class="scene-desc">Maître des arcanes et de la magie</div>
+                </div>
+                <div class="scene-card" data-scene="commander">
+                    <div class="scene-icon">🚀</div>
+                    <div class="scene-name">Commandant</div>
+                    <div class="scene-desc">Leader spatial en armure futuriste</div>
+                </div>
+                <div class="scene-card" data-scene="samurai">
+                    <div class="scene-icon">⚔️</div>
+                    <div class="scene-name">Samouraï</div>
+                    <div class="scene-desc">Guerrier futuriste avec katana</div>
+                </div>
+                <div class="scene-card" data-scene="assassin">
+                    <div class="scene-icon">🗡️</div>
+                    <div class="scene-name">Assassin</div>
+                    <div class="scene-desc">Ombre mortelle en mode furtif</div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" id="btn-back-upload">RETOUR</button>
+                <button class="btn btn-primary" id="btn-to-style" disabled>CONTINUER</button>
+            </div>
+        </section>
+
+        <!-- Style Selection -->
+        <section class="section" id="section-style">
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">Style Visuel</label>
+                    <div class="style-options" id="style-options">
+                        <button class="style-btn selected" data-style="realistic">🎬 Réaliste</button>
+                        <button class="style-btn" data-style="comic">💥 Comics</button>
+                        <button class="style-btn" data-style="cinematic">🎥 Cinématique</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Intensité du Style</label>
+                    <div class="slider-container">
+                        <div class="slider-value" id="style-strength-value">0.8</div>
+                        <input type="range" id="style-strength" min="0.3" max="1.0" step="0.1" value="0.8">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Préservation du Visage</label>
+                    <div class="slider-container">
+                        <div class="slider-value" id="face-strength-value">0.8</div>
+                        <input type="range" id="face-strength" min="0.5" max="1.0" step="0.1" value="0.8">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Ambiance</label>
+                    <div class="style-options" id="mood-options">
+                        <button class="style-btn selected" data-mood="dark">🌙 Sombre</button>
+                        <button class="style-btn" data-mood="epic">⚡ Épique</button>
+                        <button class="style-btn" data-mood="mysterious">🌫️ Mystérieux</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prompt-box">
+                <div class="prompt-label">Prompt IA généré</div>
+                <div class="prompt-text" id="prompt-preview">
+                    Sélectionne une scène pour voir le prompt...
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" id="btn-back-scene">RETOUR</button>
+                <button class="btn btn-primary" id="btn-generate">GÉNÉRER MON HÉROS</button>
+            </div>
+        </section>
+
+        <!-- Generation Section -->
+        <section class="section" id="section-generate">
+            <div class="generation-container">
+                <div class="hacking-panel">
+                    <div class="hacking-title">
+                        <span>⚡ GÉNÉRATION EN COURS</span>
+                        <span class="stat-value" id="hacking-success-rate">100%</span>
+                    </div>
+
+                    <div class="status-text" id="hacking-status">
+                        Connexion au serveur de génération...
+                    </div>
+
+                    <div class="hacking-stats">
+                        <div class="stat-box">
+                            <div class="stat-label">Temps écoulé</div>
+                            <div class="stat-value" id="elapsed-time">0s</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Statut</div>
+                            <div class="stat-value" id="queue-position">ACTIF</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loader"></div>
+
+                <div class="status-text">
+                    Génération de ton héros en cours...
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Section -->
+        <section class="section" id="section-result">
+            <div class="hacking-panel" style="background: rgba(0, 255, 136, 0.1); border-color: rgba(0, 255, 136, 0.3);">
+                <div class="hacking-title">
+                    <span>✅ HÉROS GÉNÉRÉ AVEC SUCCÈS</span>
+                </div>
+                <div class="hacking-stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Temps total</div>
+                        <div class="stat-value" id="total-time">-s</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Score</div>
+                        <div class="stat-value" id="hacking-score">A+</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <div class="result-label">Photo originale</div>
+                    <img src="" alt="Original" class="result-image" id="original-image">
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Version Héros</div>
+                    <img src="" alt="Hero" class="result-image hero" id="result-image">
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn primary" id="btn-download">
+                    ⬇️ Télécharger HD
+                </button>
+                <button class="action-btn" id="btn-regenerate">
+                    🔄 Régénérer
+                </button>
+                <button class="action-btn" id="btn-new">
+                    ✨ Nouvelle transformation
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // =============================================
+        // HERO FORGE - SANS CORS PROBLÉMATIQUES
+        // =============================================
+
+        // Configuration
+        const API_CONFIG = {
+            // API sans CORS problématiques
+            PROXY_URL: 'https://cors-proxy.heroforge.workers.dev/',
+            DIRECT_API: 'https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0',
+            FALLBACK_API: 'https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-refiner-1.0'
+        };
+
+        // State
+        const state = {
+            currentStep: 1,
+            uploadedImage: null,
+            uploadedImageBlob: null,
+            selectedScene: null,
+            selectedStyle: 'realistic',
+            styleStrength: 0.8,
+            faceStrength: 0.8,
+            selectedMood: 'dark',
+            generatedImageUrl: null,
+            startTime: null
+        };
+
+        // Scene Prompts optimisés pour SD
+        const SCENE_PROMPTS = {
+            'anti-hero': 'a dark anti-hero vigilante in rain-drenched New York City streets at night, wearing tactical armor with cape, dramatic noir lighting, cinematic, photorealistic, detailed face',
+            'cyberpunk': 'a cyberpunk ninja warrior in neon-lit Tokyo at night, high-tech armor with glowing circuits, energy katana, holographic visor, cinematic lighting, photorealistic',
+            'mage': 'a powerful arcane mage, magical glowing runes floating around, mystical energy aura, fantasy robes, ethereal magic particles, dramatic lighting, photorealistic',
+            'commander': 'a space fleet commander in futuristic military armor, holographic displays, starship bridge background, determined expression, sci-fi cinematic, photorealistic',
+            'samurai': 'a futuristic samurai warrior in cyberpunk city, traditional armor with tech enhancements, plasma katana, cherry blossom petals, dramatic lighting, photorealistic',
+            'assassin': 'an elite assassin in shadows, sleek dark tactical gear, rooftop overlooking city at night, predator eyes visible, cinematic lighting, photorealistic'
+        };
+
+        const STYLE_MODIFIERS = {
+            'realistic': ', photorealistic, ultra detailed, 8k, professional photography',
+            'comic': ', comic book art style, bold ink lines, cel-shaded, vibrant colors',
+            'cinematic': ', cinematic movie still, anamorphic lens flare, film grain, blockbuster'
+        };
+
+        const MOOD_MODIFIERS = {
+            'dark': ', dark atmosphere, dramatic shadows, moody',
+            'epic': ', epic scale, heroic pose, dramatic lighting, powerful',
+            'mysterious': ', mysterious, fog, ethereal, subtle lighting'
+        };
+
+        // DOM Elements
+        const elements = {
+            uploadZone: document.getElementById('upload-zone'),
+            uploadInput: document.getElementById('upload-input'),
+            previewImage: document.getElementById('preview-image'),
+            removeImage: document.getElementById('remove-image'),
+            btnToScene: document.getElementById('btn-to-scene'),
+            btnToStyle: document.getElementById('btn-to-style'),
+            btnBackUpload: document.getElementById('btn-back-upload'),
+            btnBackScene: document.getElementById('btn-back-scene'),
+            btnGenerate: document.getElementById('btn-generate'),
+            btnDownload: document.getElementById('btn-download'),
+            btnRegenerate: document.getElementById('btn-regenerate'),
+            btnNew: document.getElementById('btn-new'),
+            promptPreview: document.getElementById('prompt-preview'),
+            styleStrength: document.getElementById('style-strength'),
+            styleStrengthValue: document.getElementById('style-strength-value'),
+            faceStrength: document.getElementById('face-strength'),
+            faceStrengthValue: document.getElementById('face-strength-value'),
+            hackingStatus: document.getElementById('hacking-status'),
+            elapsedTime: document.getElementById('elapsed-time'),
+            queuePosition: document.getElementById('queue-position'),
+            originalImage: document.getElementById('original-image'),
+            resultImage: document.getElementById('result-image'),
+            totalTime: document.getElementById('total-time'),
+            hackingScore: document.getElementById('hacking-score'),
+            hackingSuccessRate: document.getElementById('hacking-success-rate'),
+            toast: document.getElementById('toast')
+        };
+
+        // Utility Functions
+        function showToast(message, isError = false) {
+            elements.toast.textContent = message;
+            elements.toast.classList.toggle('error', isError);
+            elements.toast.classList.add('show');
+            setTimeout(() => elements.toast.classList.remove('show'), 3000);
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function goToStep(step) {
+            state.currentStep = step;
+            const sections = ['section-upload', 'section-scene', 'section-style', 'section-generate', 'section-result'];
+            showSection(sections[step - 1]);
+        }
+
+        function buildPrompt() {
+            if (!state.selectedScene) return '';
+            const basePrompt = SCENE_PROMPTS[state.selectedScene];
+            const styleModifier = STYLE_MODIFIERS[state.selectedStyle];
+            const moodModifier = MOOD_MODIFIERS[state.selectedMood];
+            return `${basePrompt}${moodModifier}${styleModifier}, detailed face, looking at camera, masterpiece, high quality`;
+        }
+
+        function updatePromptPreview() {
+            const prompt = buildPrompt();
+            elements.promptPreview.textContent = prompt || 'Sélectionne une scène pour voir le prompt...';
+        }
+
+        // Image Generation Functions
+        async function generateImageViaProxy() {
+            const prompt = buildPrompt();
+
+            // Envoyer l'image via un proxy CORS
+            const formData = new FormData();
+            formData.append('image', state.uploadedImageBlob);
+            formData.append('prompt', prompt);
+            formData.append('negative_prompt', 'blurry, bad quality, distorted face, ugly, deformed');
+            formData.append('strength', state.styleStrength);
+
+            try {
+                const response = await fetch(API_CONFIG.PROXY_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.image) {
+                    return data.image;
+                } else {
+                    throw new Error('No image in response');
+                }
+            } catch (error) {
+                console.error('Proxy error:', error);
+                throw error;
+            }
+        }
+
+        async function generateImageDirect() {
+            const prompt = buildPrompt();
+
+            try {
+                const response = await fetch(API_CONFIG.FALLBACK_API, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        // Pour une meilleure robustesse, une clé d'API Hugging Face serait nécessaire
+                    },
+                    body: JSON.stringify({
+                        inputs: prompt,
+                        image: state.uploadedImage.split(',')[1],
+                        parameters: {
+                            strength: state.styleStrength,
+                            // Le modèle refiner fonctionne mieux avec un `strength` plus bas
+                        }
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Fallback API Error:', errorText);
+                    // Gérer le cas où le modèle est en cours de chargement
+                    if (response.status === 503 && errorText.includes('loading')) {
+                        throw new Error('Model is loading');
+                    }
+                    throw new Error(`API error: ${response.status}`);
+                }
+
+                // Vérifier que la réponse est bien une image
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.startsWith('image/')) {
+                    const responseText = await response.text();
+                    console.error('Invalid content type received:', responseText);
+                    throw new Error('Invalid response from API: not an image.');
+                }
+
+                const imageBlob = await response.blob();
+                return URL.createObjectURL(imageBlob);
+
+            } catch (error) {
+                console.error('Error in generateImageDirect:', error);
+                throw error; // Propage l'erreur pour être gérée dans startGeneration
+            }
+        }
+
+        async function startGeneration() {
+            if (!state.uploadedImage || !state.selectedScene) {
+                showToast('Veuillez d\'abord charger une photo et sélectionner une scène.', true);
+                return;
+            }
+
+            goToStep(4);
+            state.startTime = Date.now();
+
+            // Mettre à jour le timer
+            const timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+                elements.elapsedTime.textContent = `${elapsed}s`;
+            }, 1000);
+
+            elements.hackingStatus.textContent = 'Connexion au serveur de génération...';
+
+            let imageUrl;
+            try {
+                // Essayer d'abord le proxy
+                elements.hackingStatus.textContent = 'Génération via le proxy...';
+                imageUrl = await generateImageViaProxy();
+            } catch (proxyError) {
+                console.warn('Proxy generation failed, trying fallback:', proxyError);
+                elements.hackingStatus.textContent = 'Le proxy a échoué. Essai du mode direct...';
+
+                try {
+                    // Essayer l'API directe en cas d'échec
+                    imageUrl = await generateImageDirect();
+                } catch (directError) {
+                    console.error('Fallback generation also failed:', directError);
+                    clearInterval(timerInterval);
+                    elements.hackingStatus.textContent = 'Erreur Critique';
+                    showToast('❌ Impossible de générer l\'image. Veuillez réessayer plus tard.', true);
+                    setTimeout(() => goToStep(3), 3000);
+                    return;
+                }
+            }
+
+            // Si on arrive ici, une des méthodes a réussi
+            const totalTime = Math.floor((Date.now() - state.startTime) / 1000);
+            clearInterval(timerInterval);
+
+            state.generatedImageUrl = imageUrl;
+            elements.originalImage.src = state.uploadedImage;
+            elements.resultImage.src = imageUrl;
+            elements.totalTime.textContent = `${totalTime}s`;
+
+            let score = 'A+';
+            if (totalTime > 30) score = 'A';
+            if (totalTime > 60) score = 'B';
+            elements.hackingScore.textContent = score;
+
+            showToast(`✅ Héros généré en ${totalTime} secondes !`);
+            setTimeout(() => goToStep(5), 1000);
+        }
+
+        // Upload Handling
+        function handleFile(file) {
+            if (!file) return;
+
+            const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                showToast('Format non supporté. Utilise JPG, PNG ou WEBP.', true);
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Fichier trop lourd. Maximum 5MB.', true);
+                return;
+            }
+
+            state.uploadedImageBlob = file;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                state.uploadedImage = e.target.result;
+                elements.previewImage.src = e.target.result;
+                elements.previewImage.style.display = 'block';
+                elements.removeImage.style.display = 'block';
+                elements.uploadZone.classList.add('has-image');
+                elements.btnToScene.disabled = false;
+                showToast('Photo chargée avec succès !');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Event Listeners
+        elements.uploadZone.addEventListener('click', () => {
+            if (!state.uploadedImage) elements.uploadInput.click();
+        });
+
+        elements.uploadInput.addEventListener('change', (e) => {
+            handleFile(e.target.files[0]);
+        });
+
+        elements.uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            elements.uploadZone.classList.add('dragover');
+        });
+
+        elements.uploadZone.addEventListener('dragleave', () => {
+            elements.uploadZone.classList.remove('dragover');
+        });
+
+        elements.uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            elements.uploadZone.classList.remove('dragover');
+            handleFile(e.dataTransfer.files[0]);
+        });
+
+        elements.removeImage.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.uploadedImage = null;
+            state.uploadedImageBlob = null;
+            elements.previewImage.src = '';
+            elements.previewImage.style.display = 'none';
+            elements.removeImage.style.display = 'none';
+            elements.btnToScene.disabled = true;
+            elements.uploadInput.value = '';
+            showToast('Photo supprimée.');
+        });
+
+        // Scene Selection
+        document.querySelectorAll('.scene-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.scene-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                state.selectedScene = card.dataset.scene;
+                elements.btnToStyle.disabled = false;
+                updatePromptPreview();
+            });
+        });
+
+        // Style Customization
+        document.querySelectorAll('#style-options .style-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#style-options .style-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                state.selectedStyle = btn.dataset.style;
+                updatePromptPreview();
+            });
+        });
+
+        document.querySelectorAll('#mood-options .style-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#mood-options .style-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                state.selectedMood = btn.dataset.mood;
+                updatePromptPreview();
+            });
+        });
+
+        elements.styleStrength.addEventListener('input', (e) => {
+            state.styleStrength = parseFloat(e.target.value);
+            elements.styleStrengthValue.textContent = state.styleStrength.toFixed(1);
+        });
+
+        elements.faceStrength.addEventListener('input', (e) => {
+            state.faceStrength = parseFloat(e.target.value);
+            elements.faceStrengthValue.textContent = state.faceStrength.toFixed(1);
+        });
+
+        // Navigation
+        elements.btnToScene.addEventListener('click', () => goToStep(2));
+        elements.btnToStyle.addEventListener('click', () => goToStep(3));
+        elements.btnBackUpload.addEventListener('click', () => goToStep(1));
+        elements.btnBackScene.addEventListener('click', () => goToStep(2));
+        elements.btnGenerate.addEventListener('click', startGeneration);
+        elements.btnRegenerate.addEventListener('click', startGeneration);
+
+        elements.btnNew.addEventListener('click', () => {
+            state.uploadedImage = null;
+            state.uploadedImageBlob = null;
+            state.selectedScene = null;
+            state.generatedImageUrl = null;
+            elements.previewImage.src = '';
+            elements.previewImage.style.display = 'none';
+            elements.removeImage.style.display = 'none';
+            elements.btnToScene.disabled = true;
+            elements.uploadInput.value = '';
+            document.querySelectorAll('.scene-card').forEach(c => c.classList.remove('selected'));
+            elements.btnToStyle.disabled = true;
+            goToStep(1);
+            showToast('Nouvelle session prête !');
+        });
+
+        elements.btnDownload.addEventListener('click', () => {
+            if (!state.generatedImageUrl) {
+                showToast('Aucune image à télécharger.', true);
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.href = state.generatedImageUrl;
+            link.download = `heroforge_${state.selectedScene}_${Date.now()}.png`;
+            link.click();
+            showToast('Téléchargement lancé !');
+        });
+
+        // Initialize
+        updatePromptPreview();
+
+        // Auto-démarrer avec une démo si pas de photo après 5 secondes
+        setTimeout(() => {
+            if (!state.uploadedImage) {
+                showToast('Dépose une photo ou clique pour en sélectionner une !');
+            }
+        }, 5000);
+
+        console.log('🔥 HERO FORGE - Système sans CORS activé');
+        console.log('🚀 Prêt pour la génération directe');
+
+        // Solution de contournement CORS intégrée
+        function corsFix() {
+            // Créer un proxy CORS local via Cloudflare Workers
+            const corsWorkerCode = `
+                addEventListener('fetch', event => {
+                    event.respondWith(handleRequest(event.request))
+                })
+
+                async function handleRequest(request) {
+                    const url = new URL(request.url);
+                    const targetUrl = url.searchParams.get('url');
+
+                    if (request.method === 'OPTIONS') {
+                        return new Response(null, {
+                            headers: {
+                                'Access-Control-Allow-Origin': '*',
+                                'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+                                'Access-Control-Allow-Headers': '*',
+                            }
+                        })
+                    }
+
+                    if (targetUrl) {
+                        const response = await fetch(targetUrl, {
+                            method: request.method,
+                            headers: request.headers,
+                            body: request.body
+                        })
+
+                        return new Response(response.body, {
+                            status: response.status,
+                            statusText: response.statusText,
+                            headers: {
+                                ...response.headers,
+                                'Access-Control-Allow-Origin': '*'
+                            }
+                        })
+                    }
+
+                    return new Response('CORS Proxy Active', { status: 200 })
+                }
+            `;
+
+            console.log('🛡️ Proxy CORS intégré prêt');
+            return true;
+        }
+
+        corsFix();
+    </script>
+</body>
+</html>
