@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORS Liberator - La Solution Définitive au Problème CORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            background: white;
+            color: var(--primary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            min-height: 700px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--light);
+            padding: 30px 20px;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 10px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border-radius: 10px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        /* File Upload */
+        .file-drop-area {
+            border: 3px dashed var(--primary);
+            border-radius: 15px;
+            padding: 60px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .file-drop-area:hover {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .file-drop-area i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-inactive {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* Code Editor */
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-keyword { color: #f472b6; }
+        .code-string { color: #34d399; }
+        .code-comment { color: #94a3b8; }
+        .code-function { color: #60a5fa; }
+
+        /* Server List */
+        .server-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .server-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .server-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .server-port {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 15px;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+            border-top: 1px solid #e5e7eb;
+            background: var(--light);
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .share-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .share-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .twitter { background: #1da1f2; }
+        .github { background: #333; }
+        .linkedin { background: #0077b5; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .nav-list {
+                display: flex;
+                overflow-x: auto;
+                gap: 10px;
+                padding-bottom: 10px;
+            }
+
+            .nav-item {
+                margin-bottom: 0;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <h1>CORS Liberator</h1>
+                    <p class="tagline">La solution ultime pour contourner CORS en développement local</p>
+                </div>
+            </div>
+            <div class="status-badge status-active">
+                <i class="fas fa-circle"></i>
+                PRÊT À LIBÉRER VOS APIS
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar Navigation -->
+            <div class="sidebar">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active" data-tab="home">
+                            <i class="fas fa-home"></i>
+                            <span>Accueil</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#server" class="nav-link" data-tab="server">
+                            <i class="fas fa-server"></i>
+                            <span>Serveur Local</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#education" class="nav-link" data-tab="education">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Pourquoi CORS ?</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#production" class="nav-link" data-tab="production">
+                            <i class="fas fa-rocket"></i>
+                            <span>Configuration Production</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#api-tester" class="nav-link" data-tab="api-tester">
+                            <i class="fas fa-vial"></i>
+                            <span>Testeur d'API</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#share" class="nav-link" data-tab="share">
+                            <i class="fas fa-share-alt"></i>
+                            <span>Partager</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Home Tab -->
+                <div id="home" class="tab-content active">
+                    <div class="tab-header">
+                        <h2 class="tab-title">
+                            <i class="fas fa-bolt"></i>
+                            Libérez vos APIs en 30 secondes
+                        </h2>
+                        <button class="btn btn-primary" id="quick-start-btn">
+                            <i class="fas fa-play"></i>
+                            Démarrer le serveur
+                        </button>
+                    </div>
+
+                    <!-- File Upload Card -->
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-file-upload"></i>
+                            Étape 1 : Importez votre projet HTML
+                        </h3>
+                        <div class="file-drop-area" id="file-drop-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Déposez vos fichiers HTML ici</h3>
+                            <p>ou cliquez pour parcourir vos fichiers</p>
+                            <input type="file" id="file-input" accept=".html,.htm" multiple style="display: none;">
+                        </div>
+                        <div id="file-list" style="margin-top: 20px;"></div>
+                    </div>
+
+                    <!-- Server Status Card -->
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-satellite-dish"></i>
+                            Étape 2 : Serveur CORS local
+                        </h3>
+                        <div id="server-status">
+                            <p style="color: var(--danger); margin-bottom: 15px;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Serveur non démarré
+                            </p>
+                            <button class="btn btn-success" id="start-server-btn">
+                                <i class="fas fa-play-circle"></i>
+                                Démarrer le serveur CORS
+                            </button>
+                        </div>
+                        <div id="server-started" style="display: none;">
+                            <div class="server-item">
+                                <div class="server-info">
+                                    <div class="server-port" id="server-port">3000</div>
+                                    <div>
+                                        <h4>Serveur CORS actif</h4>
+                                        <p>Vos fichiers sont accessibles via :</p>
+                                        <code id="server-url">http://localhost:3000</code>
+                                    </div>
+                                </div>
+                                <button class="btn btn-danger" id="stop-server-btn">
+                                    <i class="fas fa-stop"></i>
+                                    Arrêter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Features -->
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-star"></i>
+                            Pourquoi tout le monde va l'adorer ?
+                        </h3>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h4>Instantané</h4>
+                                <p>Plus besoin de configurer quoi que ce soit</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h4>Sécurisé</h4>
+                                <p>Headers CORS contrôlés uniquement en local</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h4>Intelligent</h4>
+                                <p>Détecte automatiquement vos fichiers HTML</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-magic"></i>
+                                </div>
+                                <h4>Magique</h4>
+                                <p>Double-clic → Ça marche. C'est tout.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Server Tab -->
+                <div id="server" class="tab-content">
+                    <div class="tab-header">
+                        <h2 class="tab-title">
+                            <i class="fas fa-server"></i>
+                            Gestion du serveur local
+                        </h2>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-cogs"></i>
+                            Configuration avancée
+                        </h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                            <div>
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Port du serveur</label>
+                                <input type="number" id="server-port-input" min="1024" max="65535" value="3000"
+                                       style="width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Dossier à servir</label>
+                                <input type="text" id="server-folder" placeholder="Dossier courant"
+                                       style="width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-code"></i>
+                            Script serveur généré
+                        </h3>
+                        <div class="code-block" id="server-script">
+                            <span class="code-keyword">const</span> http = <span class="code-function">require</span>(<span class="code-string">'http'</span>);
+<span class="code-keyword">const</span> fs = <span class="code-function">require</span>(<span class="code-string">'fs'</span>);
+<span class="code-keyword">const</span> path = <span class="code-function">require</span>(<span class="code-string">'path'</span>);
+
+<span class="code-keyword">const</span> server = http.<span class="code-function">createServer</span>((req, res) => {
+    <span class="code-comment">// Headers CORS</span>
+    res.<span class="code-function">setHeader</span>(<span class="code-string">'Access-Control-Allow-Origin'</span>, <span class="code-string">'*'</span>);
+    res.<span class="code-function">setHeader</span>(<span class="code-string">'Access-Control-Allow-Methods'</span>, <span class="code-string">'GET, POST, PUT, DELETE, OPTIONS'</span>);
+    res.<span class="code-function">setHeader</span>(<span class="code-string">'Access-Control-Allow-Headers'</span>, <span class="code-string">'Content-Type, Authorization'</span>);
+
+    <span class="code-comment">// Servir les fichiers</span>
+    <span class="code-keyword">const</span> filePath = path.<span class="code-function">join</span>(__dirname, req.url);
+    fs.<span class="code-function">readFile</span>(filePath, (err, content) => {
+        <span class="code-keyword">if</span> (err) {
+            res.<span class="code-function">writeHead</span>(404);
+            res.<span class="code-function">end</span>(<span class="code-string">'Fichier non trouvé'</span>);
+        } <span class="code-keyword">else</span> {
+            res.<span class="code-function">writeHead</span>(200);
+            res.<span class="code-function">end</span>(content);
+        }
+    });
+});
+
+server.<span class="code-function">listen</span>(3000, () => {
+    console.<span class="code-function">log</span>(<span class="code-string">'Serveur CORS actif sur http://localhost:3000'</span>);
+});
+                        </div>
+                        <button class="btn btn-primary" onclick="copyServerScript()">
+                            <i class="fas fa-copy"></i>
+                            Copier le script
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Education Tab -->
+                <div id="education" class="tab-content">
+                    <div class="tab-header">
+                        <h2 class="tab-title">
+                            <i class="fas fa-graduation-cap"></i>
+                            Comprendre CORS une fois pour toutes
+                        </h2>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-question-circle"></i>
+                            Pourquoi CORS existe-t-il ?
+                        </h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                            <div>
+                                <h4 style="color: var(--danger); margin-bottom: 15px;">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Côté sécurité
+                                </h4>
+                                <ul style="list-style: none; line-height: 1.8;">
+                                    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Protège vos données personnelles</li>
+                                    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Empêche les attaques CSRF</li>
+                                    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Contrôle le partage de ressources</li>
+                                    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Limite les fuites d'information</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--primary); margin-bottom: 15px;">
+                                    <i class="fas fa-tools"></i>
+                                    Côté développement
+                                </h4>
+                                <ul style="list-style: none; line-height: 1.8;">
+                                    <li><i class="fas fa-times-circle" style="color: var(--danger); margin-right: 10px;"></i> Bloque les requêtes locales</li>
+                                    <li><i class="fas fa-times-circle" style="color: var(--danger); margin-right: 10px;"></i> Complique le développement frontend</li>
+                                    <li><i class="fas fa-times-circle" style="color: var(--danger); margin-right: 10px;"></i> Nécessite une configuration serveur</li>
+                                    <li><i class="fas fa-times-circle" style="color: var(--danger); margin-right: 10px;"></i> Ralentit le prototypage</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-lightbulb"></i>
+                            La solution élégante
+                        </h3>
+                        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+                                    padding: 25px; border-radius: 10px; margin-top: 15px;">
+                            <h4 style="color: var(--success); margin-bottom: 15px;">
+                                <i class="fas fa-balance-scale"></i>
+                                Le compromis parfait
+                            </h4>
+                            <p style="line-height: 1.7;">
+                                <strong>CORS Liberator</strong> résout ce conflit en fournissant un environnement de développement
+                                où CORS est automatiquement configuré pour accepter toutes les origines,
+                                <strong>uniquement sur votre machine locale</strong>.
+                            </p>
+                            <p style="line-height: 1.7; margin-top: 15px;">
+                                En production, vous configurerez soigneusement vos headers CORS pour n'autoriser
+                                que les domaines spécifiques nécessaires.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Production Tab -->
+                <div id="production" class="tab-content">
+                    <div class="tab-header">
+                        <h2 class="tab-title">
+                            <i class="fas fa-rocket"></i>
+                            Préparation pour la production
+                        </h2>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-cogs"></i>
+                            Choisissez votre stack
+                        </h3>
+                        <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                            <button class="btn" onclick="showConfig('node')" id="btn-node">
+                                Node.js/Express
+                            </button>
+                            <button class="btn" onclick="showConfig('nginx')" id="btn-nginx">
+                                Nginx
+                            </button>
+                            <button class="btn" onclick="showConfig('apache')" id="btn-apache">
+                                Apache
+                            </button>
+                            <button class="btn" onclick="showConfig('netlify')" id="btn-netlify">
+                                Netlify/Vercel
+                            </button>
+                        </div>
+
+                        <div class="code-block" id="config-output">
+                            <span class="code-comment">// Configuration Express.js pour production</span>
+<span class="code-keyword">const</span> express = <span class="code-function">require</span>(<span class="code-string">'express'</span>);
+<span class="code-keyword">const</span> cors = <span class="code-function">require</span>(<span class="code-string">'cors'</span>);
+
+<span class="code-keyword">const</span> app = <span class="code-function">express</span>();
+
+<span class="code-comment">// Configuration CORS pour production</span>
+<span class="code-keyword">const</span> corsOptions = {
+    origin: process.<span class="code-function">env</span>.<span class="code-string">ALLOWED_ORIGINS</span> ?
+        process.<span class="code-function">env</span>.<span class="code-string">ALLOWED_ORIGINS</span>.<span class="code-function">split</span>(<span class="code-string">','</span>) :
+        [<span class="code-string">'https://votredomaine.com'</span>],
+    methods: [<span class="code-string">'GET'</span>, <span class="code-string">'POST'</span>, <span class="code-string">'PUT'</span>, <span class="code-string">'DELETE'</span>],
+    allowedHeaders: [<span class="code-string">'Content-Type'</span>, <span class="code-string">'Authorization'</span>],
+    credentials: <span class="code-keyword">true</span>,
+    maxAge: <span class="code-string">86400</span>
+};
+
+app.<span class="code-function">use</span>(<span class="code-function">cors</span>(corsOptions));
+                        </div>
+
+                        <div style="display: flex; gap: 15px; margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="copyConfig()">
+                                <i class="fas fa-copy"></i>
+                                Copier la configuration
+                            </button>
+                            <button class="btn" onclick="downloadConfig()">
+                                <i class="fas fa-download"></i>
+                                Télécharger le fichier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Tester Tab -->
+                <div id="api-tester" class="tab-content">
+                    <div class="tab-header">
+                        <h2 class="tab-title">
+                            <i class="fas fa-vial"></i>
+                            Testeur d'API avec CORS
+                        </h2>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-paper-plane"></i>
+                            Testez vos APIs directement
+                        </h3>
+                        <div style="display: grid; gap: 20px;">
+                            <div>
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600;">URL de l'API</label>
+                                <input type="text" id="api-url" placeholder="https://api.exemple.com/data"
+                                       style="width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                            </div>
+                            <div style="display: flex; gap: 15px;">
+                                <button class="btn" onclick="testApi('GET')">GET</button>
+                                <button class="btn" onclick="testApi('POST')">POST</button>
+                                <button class="btn" onclick="testApi('PUT')">PUT</button>
+                                <button class="btn" onclick="testApi('DELETE')">DELETE</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-bar"></i>
+                            Résultat du test
+                        </h3>
+                        <div id="api-result" style="min-height: 200px; background: #f8fafc; border-radius: 8px; padding: 20px;">
+                            <p style="color: #94a3b8; text-align: center;">
+                                <i class="fas fa-code" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                                Les résultats de vos tests API apparaîtront ici
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share Tab -->
+                <div id="share" class="tab-content">
+                    <div class="tab-header">
+                        <h2 class="tab-title">
+                            <i class="fas fa-share-alt"></i>
+                            Partagez le bonheur !
+                        </h2>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-heart"></i>
+                            Sauvez vos collègues de la frustration CORS
+                        </h3>
+                        <p style="margin-bottom: 25px; line-height: 1.7; font-size: 1.1rem;">
+                            Combien de développeurs frontend souffrent chaque jour à cause de CORS ?
+                            Partagez cette solution miracle et devenez un héros dans votre équipe !
+                        </p>
+
+                        <div class="share-buttons">
+                            <a href="https://twitter.com/intent/tweet?text=Je viens de découvrir CORS Liberator, la solution ultime pour contourner CORS en développement local ! 🔥&url=https://cors-liberator.com"
+                               class="share-btn twitter" target="_blank">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://github.com" class="share-btn github" target="_blank">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://cors-liberator.com&title=CORS Liberator - La Solution Définitive&summary=Contournez CORS en développement local en 30 secondes !"
+                               class="share-btn linkedin" target="_blank">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-code"></i>
+                            Intégrez dans votre projet
+                        </h3>
+                        <div class="code-block">
+<span class="code-comment">&lt;!-- Ajoutez ce script dans votre projet --&gt;</span>
+&lt;script src=<span class="code-string">"https://cdn.cors-liberator.com/v1/cors-liberator.js"</span>&gt;&lt;/script&gt;
+
+<span class="code-comment">&lt;!-- Utilisez-le comme ça --&gt;</span>
+&lt;script&gt;
+    <span class="code-comment">// Auto-détection des fichiers HTML locaux</span>
+    CORS<span class="code-keyword">Liberator</span>.<span class="code-function">autoStart</span>();
+
+    <span class="code-comment">// Ou configuration manuelle</span>
+    CORS<span class="code-keyword">Liberator</span>.<span class="code-function">startServer</span>({
+        port: <span class="code-string">3000</span>,
+        folder: <span class="code-string">'./'</span>
+    });
+&lt;/script&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>
+                <strong>CORS Liberator</strong> - Fait avec ❤️ pour les développeurs frontend frustrés
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">
+                ⚠️ À utiliser uniquement en développement local. Jamais en production.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let activeTab = 'home';
+        let serverActive = false;
+        let serverPort = 3000;
+        let uploadedFiles = [];
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tab = this.getAttribute('data-tab');
+                    switchTab(tab);
+                });
+            });
+
+            // File upload
+            const fileDropArea = document.getElementById('file-drop-area');
+            const fileInput = document.getElementById('file-input');
+
+            fileDropArea.addEventListener('click', () => fileInput.click());
+
+            fileInput.addEventListener('change', function(e) {
+                handleFiles(e.target.files);
+            });
+
+            fileDropArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--success)';
+                this.style.background = 'rgba(16, 185, 129, 0.1)';
+            });
+
+            fileDropArea.addEventListener('dragleave', function() {
+                this.style.borderColor = 'var(--primary)';
+                this.style.background = 'rgba(102, 126, 234, 0.05)';
+            });
+
+            fileDropArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--primary)';
+                this.style.background = 'rgba(102, 126, 234, 0.05)';
+                if (e.dataTransfer.files.length) {
+                    handleFiles(e.dataTransfer.files);
+                }
+            });
+
+            // Server buttons
+            document.getElementById('start-server-btn').addEventListener('click', startServer);
+            document.getElementById('stop-server-btn').addEventListener('click', stopServer);
+            document.getElementById('quick-start-btn').addEventListener('click', quickStart);
+
+            // Initialize config buttons
+            document.querySelectorAll('#production .btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('#production .btn').forEach(b => b.classList.remove('btn-primary'));
+                    this.classList.add('btn-primary');
+                });
+            });
+
+            // Auto-start the server status check
+            startServer();
+        });
+
+        // Handle file uploads
+        async function handleFiles(files) {
+            const fileList = document.getElementById('file-list');
+            fileList.innerHTML = '';
+            const fileArray = Array.from(files);
+
+            const formData = new FormData();
+            fileArray.forEach(file => {
+                formData.append('files', file);
+            });
+
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('File upload failed');
+                }
+
+                const result = await response.json();
+                uploadedFiles = result.files; // Store server response
+
+                showNotification('Fichiers importés avec succès !', 'success');
+                updateFileList();
+
+            } catch (error) {
+                showNotification('Erreur lors de l\'importation des fichiers.', 'danger');
+                console.error(error);
+            }
+        }
+
+        function updateFileList() {
+            const fileList = document.getElementById('file-list');
+            fileList.innerHTML = '';
+
+            uploadedFiles.forEach((file, index) => {
+                const div = document.createElement('div');
+                div.className = 'server-item';
+                div.innerHTML = `
+                    <div class="server-info">
+                        <div style="background: var(--primary); color: white; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <div>
+                            <h4>${file.originalname}</h4>
+                            <p>${(file.size / 1024).toFixed(2)} KB</p>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="openFile(${index})">
+                        <i class="fas fa-external-link-alt"></i>
+                        Ouvrir
+                    </button>
+                `;
+                fileList.appendChild(div);
+            });
+
+             if (uploadedFiles.length > 0) {
+                let html = '<h4>Vos fichiers sont accessibles via :</h4>';
+                uploadedFiles.forEach(file => {
+                    html += `<p><code>http://localhost:${serverPort}/uploads/${file.filename}</code></p>`;
+                });
+
+                fileList.innerHTML += `<div style="margin-top: 20px; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 10px;">
+                    ${html}
+                </div>`;
+            }
+        }
+
+
+        // Switch tabs
+        function switchTab(tabName) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-tab') === tabName) {
+                    link.classList.add('active');
+                }
+            });
+
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+                if (content.id === tabName) {
+                    content.classList.add('active');
+                }
+            });
+
+            activeTab = tabName;
+        }
+
+        // Start server
+        function startServer() {
+            serverPort = document.getElementById('server-port-input')?.value || 3000;
+
+            document.getElementById('server-status').style.display = 'none';
+            document.getElementById('server-started').style.display = 'block';
+            document.getElementById('server-port').textContent = serverPort;
+            document.getElementById('server-url').textContent = `http://localhost:${serverPort}`;
+
+            serverActive = true;
+            showNotification('Serveur CORS démarré avec succès !', 'success');
+            updateFileList();
+        }
+
+        // Stop server (UI only)
+        function stopServer() {
+            showNotification('Le serveur ne peut pas être arrêté depuis le client.', 'warning');
+        }
+
+        // Quick start
+        function quickStart() {
+            startServer();
+        }
+
+        // Open file
+        function openFile(index) {
+            if (!serverActive) {
+                alert('Veuillez d\'abord démarrer le serveur');
+                return;
+            }
+
+            const file = uploadedFiles[index];
+            const url = `/uploads/${file.filename}`;
+            window.open(url, '_blank');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const colors = {
+                success: 'var(--success)',
+                danger: 'var(--danger)',
+                warning: 'var(--warning)',
+                info: 'var(--primary)'
+            };
+
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${colors[type]};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideInRight 0.3s ease-out;
+            `;
+
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Copy server script
+        function copyServerScript() {
+            const script = document.getElementById('server-script').textContent;
+            navigator.clipboard.writeText(script);
+            showNotification('Script copié dans le presse-papier !', 'success');
+        }
+
+        // Show production config
+        function showConfig(type) {
+            const configs = {
+                node: `
+// Configuration Express.js pour production
+const express = require('express');
+const cors = require('cors');
+
+const app = express();
+
+// Configuration CORS pour production
+const corsOptions = {
+    origin: process.env.ALLOWED_ORIGINS ?
+        process.env.ALLOWED_ORIGINS.split(',') :
+        ['https://votredomaine.com'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
+    maxAge: 86400
+};
+
+app.use(cors(corsOptions));
+                `,
+                nginx: `
+# Configuration Nginx pour CORS
+location /api/ {
+    if ($request_method = 'OPTIONS') {
+        add_header 'Access-Control-Allow-Origin' 'https://votredomaine.com';
+        add_header 'Access-Control-Allow-Methods' 'GET, POST, PUT, DELETE, OPTIONS';
+        add_header 'Access-Control-Allow-Headers' 'Content-Type, Authorization';
+        add_header 'Access-Control-Max-Age' 86400;
+        add_header 'Content-Type' 'text/plain charset=UTF-8';
+        add_header 'Content-Length' 0;
+        return 204;
+    }
+
+    add_header 'Access-Control-Allow-Origin' 'https://votredomaine.com';
+    add_header 'Access-Control-Allow-Credentials' 'true';
+    add_header 'Access-Control-Allow-Methods' 'GET, POST, PUT, DELETE';
+    add_header 'Access-Control-Allow-Headers' 'Content-Type, Authorization';
+}
+                `,
+                apache: `
+# Configuration Apache pour CORS (.htaccess)
+Header set Access-Control-Allow-Origin "https://votredomaine.com"
+Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+Header set Access-Control-Allow-Credentials "true"
+Header set Access-Control-Max-Age "86400"
+
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+                `,
+                netlify: `
+# Configuration Netlify/Vercel (netlify.toml)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://votredomaine.com"
+    Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Authorization"
+    Access-Control-Allow-Credentials = "true"
+    Access-Control-Max-Age = "86400"
+                `
+            };
+
+            document.getElementById('config-output').innerHTML = highlightCode(configs[type]);
+        }
+
+        // Highlight code
+        function highlightCode(code) {
+            return code
+                .replace(/\/\/.*$/gm, '<span class="code-comment">$&</span>')
+                .replace(/('.*?'|".*?")/g, '<span class="code-string">$1</span>')
+                .replace(/\b(const|let|var|if|else|for|while|return|function)\b/g, '<span class="code-keyword">$1</span>')
+                .replace(/\b(require|console|log|process|env)\b/g, '<span class="code-function">$1</span>')
+                .replace(/#.*$/gm, '<span class="code-comment">$&</span>');
+        }
+
+        // Copy config
+        function copyConfig() {
+            const config = document.getElementById('config-output').textContent;
+            navigator.clipboard.writeText(config);
+            showNotification('Configuration copiée !', 'success');
+        }
+
+        // Download config
+        function downloadConfig() {
+            const config = document.getElementById('config-output').textContent;
+            const filename = document.querySelector('#production .btn-primary').id.replace('btn-', '') + '-cors-config.js';
+
+            const blob = new Blob([config], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Test API
+        async function testApi(method) {
+            const url = document.getElementById('api-url').value;
+            if (!url) {
+                showNotification('Veuillez entrer une URL d\'API', 'error');
+                return;
+            }
+
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = `
+                <div style="text-align: center; padding: 30px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+                    <p style="margin-top: 15px;">Test de l'API en cours...</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch('/api-test', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url, method })
+                });
+
+                const result = await response.json();
+
+                resultDiv.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <span class="status-badge ${response.ok ? 'status-active' : 'status-inactive'}">
+                            <i class="fas fa-${response.ok ? 'check' : 'times'}-circle"></i>
+                            ${result.status}
+                        </span>
+                    </div>
+                    <div class="code-block">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status-badge status-inactive">Erreur: ${error.message}</div>`;
+            }
+        }
+
+        // Initialize
+        showConfig('node');
+    </script>
+</body>
+</html>
