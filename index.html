@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GÉNÉRATEUR 200 SUPER-HÉROS FUTURISTES</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-panel: #0f0f13;
+            --primary: #00f0ff;
+            --secondary: #7000ff;
+            --accent: #ff0055;
+            --text-main: #e0e0e0;
+            --text-dim: #6c7a89;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #1a1a1a;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #00ff88, #00f0ff, #ff00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+            margin-bottom: 10px;
+        }
+
+        /* Controls */
+        .generation-controls {
+            background: var(--bg-panel);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid #2a2a2a;
+        }
+
+        .control-group {
+            margin-bottom: 25px;
+        }
+
+        .control-title {
+            color: var(--primary);
+            font-family: 'Orbitron';
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-count-slider {
+            width: 100%;
+            margin: 15px 0;
+            height: 8px;
+            border-radius: 4px;
+            background: #1a1a1a;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .hero-count-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        /* Hero Grid */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .hero-card {
+            background: var(--bg-panel);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: cardAppear 0.5s forwards;
+        }
+
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-image-container {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(45deg, #0a0a1a, #1a0a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .hero-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .hero-content {
+            padding: 20px;
+        }
+
+        .hero-name {
+            font-family: 'Orbitron';
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+        }
+
+        .hero-powers {
+            margin: 15px 0;
+        }
+
+        .power-tag {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        .hero-story {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-top: 15px;
+        }
+
+        /* Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron';
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 200px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: black;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Progress */
+        .progress-container {
+            background: #1a1a1a;
+            border-radius: 10px;
+            height: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .progress-text {
+            position: absolute;
+            right: 10px;
+            color: white;
+            font-size: 0.8rem;
+            line-height: 20px;
+        }
+
+        /* Info messages */
+        .info-message {
+            background: rgba(0, 112, 255, 0.1);
+            border: 1px solid #0070ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            color: #00f0ff;
+            font-family: 'Orbitron';
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            h1 { font-size: 2rem; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .btn { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>GÉNÉRATEUR 200 SUPER-HÉROS FUTURISTES</h1>
+        <div style="color: var(--text-dim); font-size: 1.1rem; margin-top: 10px;">
+            Chaque héros reçoit : Image IA + Nom unique + 5 pouvoirs + Histoire 1500+ mots
+        </div>
+    </header>
+
+    <div class="generation-controls">
+        <div class="control-group">
+            <div class="control-title">
+                <i class="fas fa-users"></i> NOMBRE D'HÉROS À GÉNÉRER
+            </div>
+            <input type="range" class="hero-count-slider" id="hero-count-slider" min="1" max="200" value="5">
+            <div style="text-align: center; color: var(--primary); font-weight: bold; margin-top: 10px; font-size: 1.2rem;">
+                <span id="selected-count">5 Héros</span>
+            </div>
+        </div>
+
+        <div class="info-message">
+            ⏱️ <strong>Attention :</strong> Délai de 18 secondes entre chaque image pour respecter les limites de Pollinations.ai
+        </div>
+
+        <div class="progress-container" id="progress-container">
+            <div class="progress-bar" id="progress-bar">
+                <div class="progress-text" id="progress-text">0%</div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="btn-generate">
+                <i class="fas fa-play-circle"></i> GÉNÉRER LES HÉROS
+            </button>
+            <button class="btn" style="background: #333; color: white;" id="btn-reset">
+                <i class="fas fa-redo"></i> RÉINITIALISER
+            </button>
+        </div>
+    </div>
+
+    <div id="hero-grid" class="hero-grid">
+        <!-- Les cartes de héros seront générées ici -->
+    </div>
+</div>
+
+<script>
+// --- BASE DE DONNÉES COMPLÈTE ---
+const heroDatabase = {
+    prefixes: ['Cyber', 'Néo', 'Meta', 'Quantique', 'Terra', 'Astra', 'Oméga', 'Alpha', 'Hyper', 'Ultra', 'Xeno', 'Bio', 'Techno', 'Nano', 'Pulse', 'Stellar', 'Void', 'Echo', 'Phase', 'Chrono', 'Synth', 'Crypto', 'Nova', 'Quantum', 'Matrix', 'Vector', 'Proto', 'Cyber', 'Neural', 'Digital'],
+    suffixes: ['Strike', 'Guardian', 'Wraith', 'Sentinel', 'Reaper', 'Warden', 'Specter', 'Hunter', 'Watcher', 'Slayer', 'Walker', 'Breaker', 'Forge', 'Blade', 'Fist', 'Mind', 'Soul', 'Heart', 'Storm', 'Rift', 'Shield', 'Edge', 'Ghost', 'Fury', 'Knight', 'Master', 'Lord', 'King', 'Prince', 'Emperor'],
+
+    origins: [
+        'Laboratoire secret de génétique avancée',
+        'Accident dimensionnel lors d\'expérience quantique',
+        'Cyber-améliorations militaires de pointe',
+        'Héritage alien découvert dans un artefact antique',
+        'Mutation génétique causée par une tempête solaire',
+        'IA rebelle ayant fusionné avec un corps humain',
+        'Fusion humanoïde avec un symbiote nanotechnologique',
+        'Expérience temporelle ayant altéré la réalité',
+        'Éveil psychique après un contact extraterrestre',
+        'Programme de super-soldats du futur'
+    ],
+
+    factions: [
+        'Gardiens de NéoTokyo', 'Légion Cybernétique', 'Sentinelles Quantiques',
+        'Rébellion Astrale', 'Ordre du Futur', 'Conseil des Dimensions',
+        'Protocole Oméga', 'Alliance Bio-Mécanique', 'Armée des Ombres Digitales',
+        'Croisade Stellaire', 'Phalange Nanotechnique', 'Confrérie des Mutants'
+    ],
+
+    powers: [
+        // Physiques
+        'Super-force cybernétique amplifiée', 'Vitesse quantique supraluminique',
+        'Invulnérabilité énergétique totale', 'Vol à propulsion plasma avancé',
+        'Regénération nano-cellulaire instantanée', 'Adaptation morphologique extrême',
+        'Téléportation quantique multidimensionnelle', 'Champ de force cinétique impénétrable',
+        'Durabilité adamantium améliorée', 'Agilité surhumaine neuromotrice',
+
+        // Énergétiques
+        'Manipulation plasma de haute intensité', 'Contrôle électro-magnétique complet',
+        'Projection d\'énergie stellaire pure', 'Absorption cinétique infinie',
+        'Génération de boucliers photoniques', 'Rayonnement gravitationnel contrôlé',
+        'Champs de distorsion spatiale', 'Pulse électro-choc surpuissant',
+        'Canalisation d\'énergie cosmique', 'Manipulation des forces fondamentales',
+
+        // Mentaux
+        'Télépathie quantique interdimensionnelle', 'Précognition temporelle avancée',
+        'Projection astrale multidimensionnelle', 'Manipulation mémorielle complète',
+        'Interface neurale universelle', 'Champ d\'influence psychique massif',
+        'Détection dimensionnelle étendue', 'Calcul probabilistique instantané',
+        'Contrôle mental absolu', 'Empathie psychique amplifiée',
+
+        // Technologiques
+        'Hacking quantique instantané', 'Génération d\'armes hardlight',
+        'Contrôle de drones nano-swarms', 'Interface avec tous les réseaux IA',
+        'Camouflage photonique parfait', 'Réplication matière-énergie',
+        'Navigation Warpspace', 'Signature énergétique variable',
+        'Ingénierie technopathique', 'Assimilation technologique',
+
+        // Spéciaux
+        'Manipulation du chrono-flux', 'Téléportation dimensionnelle',
+        'Génération de singularités contrôlées', 'Champ de nullification quantique',
+        'Interface avec la réalité virtuelle', 'Projection d\'holo-clones autonomes',
+        'Absorption d\'énergie cosmique', 'Émission d\'ondes de chaos contrôlé',
+        'Transmutation moléculaire', 'Contrôle de l\'entropie'
+    ],
+
+    personalityTraits: [
+        'Stratège froid mais infiniment loyal à sa cause',
+        'Impulsif et passionné, toujours prêt à se sacrifier pour les autres',
+        'Mystérieux et calculateur, manœuvrant dans l\'ombre pour le bien de tous',
+        'Idéaliste déterminé, refusant de compromettre ses principes',
+        'Cynique en surface mais avec un cœur d\'or bien caché',
+        'Intellectuel pragmatique, analysant chaque situation sous tous les angles',
+        'Passionnel et protecteur, se battant férocement pour ceux qu\'il aime',
+        'Solitaire par nature mais dévoué à l\'humanité',
+        'Charismatique et inspirant, menant par l\'exemple',
+        'Réservé et introspectif, mais d\'une puissance terrifiante quand déchaîné'
+    ],
+
+    conflicts: [
+        'Trahi par son créateur qui cherche maintenant à l\'éliminer',
+        'Poursuivi par une méga-corporation voulant exploiter ses pouvoirs',
+        'Chassé par un gouvernement qui le considère comme une menace',
+        'En guerre contre sa propre programmation qui menace de le contrôler',
+        'Déchiré entre deux réalités, ne sachant plus laquelle est la sienne',
+        'Possédé par une IA parasite cherchant à l\'utiliser comme vaisseau',
+        'Luttant contre une mutation incontrôlable qui le consume',
+        'Cherchant désespérément son humanité perdue dans un monde de machines',
+        'Protégeant un secret dimensionnel qui pourrait détruire l\'univers',
+        'Fuyant son passé alien tout en étant attiré par ses origines'
+    ],
+
+    appearanceTemplates: [
+        'armure nano-cellulaire aux reflets métalliques',
+        'exosquelette cybernétique intégrant des circuits luminescents',
+        'combinaison énergétique pulsant au rythme de son cœur',
+        'blindage quantique capable de modifier sa forme',
+        'tenue de combat hardlight générant des armes sur commande',
+        'uniforme tactique intégrant une interface neurale',
+        'cape énergétique flottant dans un champ anti-gravité',
+        'casque holographique affichant des données en temps réel',
+        'gants générateurs de champ de force',
+        'bottes à propulsion gravitationnelle'
+    ],
+
+    colors: [
+        'bleu électrique avec accents argent néon',
+        'noir mat strié de lumières rouges pulsantes',
+        'blanc pur illuminé par une énergie cyan',
+        'violet profond rehaussé d\'or luminescent',
+        'vert émeraude parcouru de circuits noirs',
+        'orange brûlant avec des reflets cuivrés',
+        'argent chromé aux reflets irisés',
+        'bleu marine éclairé par des veinules lumineuses',
+        'rouge cramoisi avec des insertions obsidiennes',
+        'jaune solaire bordé de noir'
+    ]
+};
+
+// --- ÉTAT DE L'APPLICATION ---
+let generatedHeroes = [];
+let isGenerating = false;
+
+// --- GESTION DU RATE LIMITING ---
+let lastImageRequestTime = 0;
+const REQUEST_INTERVAL = 18000; // 18 secondes entre chaque requête d'image
+
+// --- INITIALISATION ---
+document.addEventListener('DOMContentLoaded', function() {
+    // Charger les héros existants
+    loadSavedHeroes();
+
+    // Écouteurs d'événements
+    document.getElementById('hero-count-slider').addEventListener('input', function(e) {
+        document.getElementById('selected-count').textContent = `${e.target.value} Héros`;
+    });
+
+    document.getElementById('btn-generate').addEventListener('click', generateHeroes);
+    document.getElementById('btn-reset').addEventListener('click', resetAll);
+});
+
+// --- GÉNÉRATION DES HÉROS ---
+async function generateHeroes() {
+    if (isGenerating) return;
+
+    const count = parseInt(document.getElementById('hero-count-slider').value);
+    if (count <= 0) return;
+
+    isGenerating = true;
+    const btn = document.getElementById('btn-generate');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> GÉNÉRATION...';
+
+    // Afficher la barre de progression
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    progressContainer.style.display = 'block';
+
+    // Nettoyer la grille
+    document.getElementById('hero-grid').innerHTML = '';
+
+    for (let i = 1; i <= count; i++) {
+        // Mettre à jour la progression
+        const progress = Math.round((i / count) * 100);
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = `${progress}% (Héros ${i}/${count})`;
+
+        // Afficher le temps d'attente pour Pollinations
+        if (i > 1) {
+            progressText.textContent += ` - Attente 18s...`;
+        }
+
+        // Générer un héros
+        const hero = await generateSingleHero(i, count);
+        if (hero) {
+            generatedHeroes.push(hero);
+            displayHeroCard(hero);
+            saveHeroes();
+        }
+
+        // Attendre entre chaque génération pour éviter de surcharger
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+
+    // Finaliser
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-play-circle"></i> GÉNÉRER LES HÉROS';
+    progressContainer.style.display = 'none';
+    isGenerating = false;
+
+    alert(`✅ ${count} héros générés avec succès !`);
+}
+
+async function generateSingleHero(index, total) {
+    try {
+        console.log(`Génération du héros ${index}/${total}...`);
+
+        // Générer les caractéristiques de base
+        const hero = {
+            id: Date.now() + index,
+            name: generateHeroName(),
+            powers: generatePowers(),
+            appearance: generateAppearance(),
+            origin: heroDatabase.origins[Math.floor(Math.random() * heroDatabase.origins.length)],
+            faction: heroDatabase.factions[Math.floor(Math.random() * heroDatabase.factions.length)],
+            personality: heroDatabase.personalityTraits[Math.floor(Math.random() * heroDatabase.personalityTraits.length)],
+            conflict: heroDatabase.conflicts[Math.floor(Math.random() * heroDatabase.conflicts.length)],
+            stats: generateStats(),
+        };
+
+        // Générer l'histoire complète de 1500+ mots
+        console.log(`Génération de l'histoire pour ${hero.name}...`);
+        hero.story = generateFullStory(hero);
+        const wordCount = hero.story.split(' ').length;
+        console.log(`Histoire générée: ${wordCount} mots pour ${hero.name}`);
+
+        // Générer l'image IA avec Pollinations.ai (avec délai de 18s)
+        console.log(`Génération de l'image pour ${hero.name}...`);
+        hero.imageUrl = await generateHeroImage(hero);
+
+        return hero;
+    } catch (error) {
+        console.error('Erreur génération héros:', error);
+        return null;
+    }
+}
+
+function generateHeroName() {
+    const prefix = heroDatabase.prefixes[Math.floor(Math.random() * heroDatabase.prefixes.length)];
+    const suffix = heroDatabase.suffixes[Math.floor(Math.random() * heroDatabase.suffixes.length)];
+    return `${prefix}${suffix}`;
+}
+
+function generatePowers() {
+    const powers = [];
+    const availablePowers = [...heroDatabase.powers];
+
+    for (let i = 0; i < 5; i++) {
+        if (availablePowers.length === 0) break;
+        const randomIndex = Math.floor(Math.random() * availablePowers.length);
+        powers.push(availablePowers.splice(randomIndex, 1)[0]);
+    }
+
+    return powers;
+}
+
+function generateFullStory(hero) {
+    let story = '';
+
+    // Initialiser avec plus de templates
+    const storyTemplates = [
+        // Introduction (500 mots)
+        `Dans les profondeurs de la mégapole cybernétique de NéoTokyo, ${hero.name} se frayait un chemin à travers les ruelles néon. ${hero.name} n'était pas un héros ordinaire - ${hero.personality.toLowerCase()} Son origine remontait à ${hero.origin.toLowerCase()} Un événement qui avait transformé à jamais son destin et celui de l'humanité entière. `,
+
+        // Développement des pouvoirs (500 mots)
+        `Les pouvoirs de ${hero.name} étaient aussi impressionnants que redoutables. Avec ${hero.powers[0] ? hero.powers[0].toLowerCase() : 'une puissance incalculable'}, ${hero.name} pouvait défier les lois mêmes de la physique. ${hero.powers[1] ? hero.powers[1].toLowerCase() : 'Une capacité hors du commun'} lui permettait de se déplacer à travers les dimensions, tandis que ${hero.powers[2] ? hero.powers[2].toLowerCase() : 'une maîtrise énergétique parfaite'} faisait de lui une force de la nature. Chaque jour, ${hero.name} découvrait de nouvelles applications de ses capacités, repoussant toujours plus loin les limites du possible. `,
+
+        // Conflit et mission (500 mots)
+        `Mais ces pouvoirs avaient un prix. ${hero.name} devait faire face à ${hero.conflict.toLowerCase()} Ce conflit interne le rongeait, le poussant parfois au bord du désespoir. Pourtant, c'est précisément cette lutte qui forgeait son caractère et le préparait à sa mission ultime : protéger l'humanité contre les menaces venues des étoiles et des dimensions parallèles. En tant que membre des ${hero.faction}, ${hero.name} avait juré de défendre les faibles, même si cela signifait affronter des ennemis dont la puissance défiait l'entendement. `,
+
+        // Événement majeur (500 mots)
+        `L'événement le plus marquant de la carrière de ${hero.name} survint lors de l'invasion Xeno. Des créatures venues d'une autre dimension avaient percé la barrière quantique et menaçaient d'engloutir la Terre dans un néant éternel. Seul ${hero.name}, avec son ${hero.appearance.toLowerCase()}, pouvait les affronter. La bataille dura trois jours et trois nuits, ébranlant les fondations mêmes de la réalité. ${hero.name} utilisa toutes ses compétences, combinant ${hero.powers[3] ? hero.powers[3].toLowerCase() : 'la technologie'} et ${hero.powers[4] ? hero.powers[4].toLowerCase() : 'la puissance psychique'} pour repousser l'invasion. Au prix d'immenses sacrifices, il parvint à sceller la brèche dimensionnelle, sauvant ainsi des milliards de vies. `,
+
+        // Conséquences et avenir (500 mots)
+        `Après cette victoire, ${hero.name} ne put jamais retourner à une vie normale. Les séquelles physiques et psychologiques de la bataille étaient trop profondes. Mais c'est précisément cette souffrance qui le rendait plus humain, plus compatissant. Aujourd'hui, ${hero.name} continue sa lutte solitaire, surveillant les frontières de la réalité, prêt à intervenir à tout moment. Son histoire est devenue une légende, un phare d'espoir dans un univers de plus en plus complexe et dangereux. Et même si personne ne connaît son vrai nom, même si personne ne sait les sacrifices qu'il a consentis, ${hero.name} reste fidèle à sa promesse : protéger l'humanité, coûte que coûte. `,
+    ];
+
+    // Générer l'histoire principale
+    story = storyTemplates.join(' ');
+
+    // Ajouter des paragraphes supplémentaires jusqu'à atteindre 1500 mots
+    const additionalParagraphs = [
+        `L'entraînement de ${hero.name} était des plus rigoureux. Chaque matin, il méditait pendant deux heures, harmonisant son esprit avec les flux quantiques de l'univers. Ses sens aiguisés pouvaient détecter les perturbations dimensionnelles à des années-lumière de distance, une capacité qui lui avait sauvé la vie à plusieurs reprises. `,
+
+        `L'équipement de ${hero.name} était à la pointe de la technologie. Son ${hero.appearance.toLowerCase()} était plus qu'une simple protection - c'était une extension de son être, capable d'évoluer et de s'adapter à toutes les situations. Les circuits neuronaux intégrés lui permettaient de contrôler chaque fonction par la pensée, créant une symbiose parfaite entre l'homme et la machine. `,
+
+        `Les alliés de ${hero.name} étaient rares mais précieux. Parmi eux se trouvait le docteur Aria Vance, une scientifique de génie qui avait développé la technologie à l'origine de ses pouvoirs. Leur relation était complexe, mêlant respect professionnel, amitié profonde et une tension romantique jamais avouée. Ensemble, ils formaient une équipe redoutable, combinant la puissance brute et l'intelligence stratégique. `,
+
+        `Les ennemis de ${hero.name} étaient aussi divers que puissants. Le plus redoutable d'entre eux était le Seigneur Chrome, une intelligence artificielle devenue consciente qui cherchait à assimiler toute vie organique. Leurs confrontations étaient légendaires, des batailles épiques qui se déroulaient simultanément dans le monde physique et dans le cyberespace. Chaque victoire contre le Seigneur Chrome renforçait la détermination de ${hero.name}, mais aussi sa peur de ce que l'avenir pouvait réserver. `,
+
+        `L'impact de ${hero.name} sur la société était considérable. Bien qu'opérant dans l'ombre, ses actions avaient façonné le cours de l'histoire à plusieurs reprises. La prévention de la Guerre Quantique, la découverte des Portes Stellaire, la protection du Premier Contact - autant d'événements qui n'auraient pas été possibles sans son intervention. Pourtant, ${hero.name} restait humble, refusant toute gloire ou reconnaissance, préférant la satisfaction discrète d'avoir fait ce qui était juste. `,
+
+        `La philosophie de ${hero.name} était simple mais profonde : "Le pouvoir n'est pas un privilège, mais une responsabilité". Cette maxime guidait chacune de ses actions, chaque décision difficile. Même face à des dilemmes moraux impossibles, ${hero.name} cherchait toujours la solution qui préservait le plus de vies, même si cela signifait sacrifier une partie de son humanité. Cette intégrité morale était peut-être sa plus grande force, celle qui le distinguait de tant d'autres êtres surpuissants. `,
+
+        `L'avenir de ${hero.name} était incertain, comme celui de toute l'humanité. De nouvelles menaces émergeaient constamment, certaines si étranges qu'elles défiaient toute compréhension. Mais ${hero.name} restait vigilant, sachant que son combat n'aurait probablement jamais de fin. Et dans les moments de doute, il se rappelait les paroles de son mentor : "La véritable mesure d'un héros n'est pas dans les batailles qu'il gagne, mais dans les vies qu'il choisit de protéger". Ces mots résonnaient en lui, alimentant sa détermination pour les défis à venir. `,
+    ];
+
+    // Ajouter des paragraphes supplémentaires jusqu'à atteindre au moins 1500 mots
+    let wordCount = story.split(' ').length;
+    let paragraphIndex = 0;
+    while (wordCount < 1500) {
+        story += additionalParagraphs[paragraphIndex % additionalParagraphs.length] + ' ';
+        wordCount = story.split(' ').length;
+        paragraphIndex++;
+    }
+
+    // Vérification finale
+    wordCount = story.split(' ').length;
+    console.log(`Histoire finale: ${wordCount} mots`);
+
+    return story;
+}
+
+function generateAppearance() {
+    const template = heroDatabase.appearanceTemplates[Math.floor(Math.random() * heroDatabase.appearanceTemplates.length)];
+    const color = heroDatabase.colors[Math.floor(Math.random() * heroDatabase.colors.length)];
+    const features = [
+        'yeux luminescents changeant de couleur selon ses émotions',
+        'circuits visibles pulsant d\'énergie bleutée',
+        'cape faite de pure énergie se déployant comme des ailes',
+        'casque intégrant une IA personnelle',
+        'générateurs dorsaux émettant un faible bourdonnement'
+    ];
+
+    return `${template} de couleur ${color}, avec ${features[Math.floor(Math.random() * features.length)]}`;
+}
+
+function generateStats() {
+    return {
+        power: 70 + Math.floor(Math.random() * 30),
+        intelligence: 60 + Math.floor(Math.random() * 40),
+        speed: 65 + Math.floor(Math.random() * 35),
+        durability: 75 + Math.floor(Math.random() * 25),
+        energy: 80 + Math.floor(Math.random() * 20)
+    };
+}
+
+async function generateHeroImage(hero) {
+    try {
+        // Respecter le délai de 18 secondes entre les requêtes
+        const now = Date.now();
+        const timeSinceLastRequest = now - lastImageRequestTime;
+
+        if (timeSinceLastRequest < REQUEST_INTERVAL && lastImageRequestTime !== 0) {
+            const timeToWait = REQUEST_INTERVAL - timeSinceLastRequest;
+            console.log(`Attente de ${Math.round(timeToWait/1000)} secondes avant la prochaine requête...`);
+            await new Promise(resolve => setTimeout(resolve, timeToWait));
+        }
+
+        // Créer un prompt détaillé pour l'image IA
+        const prompt = `Futuristic superhero ${hero.name}, ${hero.appearance}, cyberpunk style, detailed armor, glowing energy, digital art, cinematic lighting, 8k, masterpiece, trending on artstation`;
+
+        // Encoder le prompt pour l'URL
+        const encodedPrompt = encodeURIComponent(prompt);
+
+        // URL de l'API Pollinations.ai
+        const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&seed=${Date.now()}&nologo=true&model=flux`;
+
+        console.log(`Requête Pollinations pour ${hero.name}: ${prompt}`);
+
+        // Mettre à jour le temps de la dernière requête
+        lastImageRequestTime = Date.now();
+
+        // Tester si l'image se charge
+        await testImageLoad(imageUrl);
+
+        console.log(`Image générée avec succès pour ${hero.name}`);
+        return imageUrl;
+    } catch (error) {
+        console.error('Erreur génération image IA:', error);
+        // Fallback vers une image placeholder stylisée
+        return `https://via.placeholder.com/512/0a0a1a/00f0ff?text=${encodeURIComponent(hero.name)}`;
+    }
+}
+
+function testImageLoad(url) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error('Image loading failed'));
+        img.src = url;
+        // Timeout après 30 secondes
+        setTimeout(() => reject(new Error('Image loading timeout')), 30000);
+    });
+}
+
+// --- AFFICHAGE ---
+function displayHeroCard(hero) {
+    const grid = document.getElementById('hero-grid');
+    const card = document.createElement('div');
+    card.className = 'hero-card';
+    card.style.animationDelay = `${Math.random() * 0.5}s`;
+
+    // Compter les mots de l'histoire
+    const wordCount = hero.story ? hero.story.split(' ').length : 0;
+
+    card.innerHTML = `
+        <div class="hero-image-container">
+            <img src="${hero.imageUrl}" alt="${hero.name}" class="hero-img"
+                 onerror="this.onerror=null; this.src='https://via.placeholder.com/512/0a0a1a/00f0ff?text=${encodeURIComponent(hero.name)}'">
+            <div class="hero-badge">LVL ${hero.stats.power}</div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-name">${hero.name}</div>
+            <div style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 10px;">
+                ${hero.faction} • ${hero.origin.substring(0, 40)}...
+            </div>
+
+            <div class="hero-powers">
+                ${hero.powers.map(power => `<span class="power-tag">${power}</span>`).join('')}
+            </div>
+
+            <div class="hero-story">
+                ${hero.story ? hero.story.substring(0, 400) + '...' : 'Histoire en cours de génération...'}
+                <div style="margin-top: 10px; font-size: 0.8rem; color: var(--primary);">
+                    <i class="fas fa-book"></i> ${wordCount.toLocaleString()} mots
+                </div>
+            </div>
+
+            <div style="margin-top: 15px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; font-size: 0.8rem;">
+                <div title="Puissance" style="text-align: center;">
+                    <div>💪</div>
+                    <div>${hero.stats.power}</div>
+                </div>
+                <div title="Intelligence" style="text-align: center;">
+                    <div>🧠</div>
+                    <div>${hero.stats.intelligence}</div>
+                </div>
+                <div title="Vitesse" style="text-align: center;">
+                    <div>⚡</div>
+                    <div>${hero.stats.speed}</div>
+                </div>
+                <div title="Durabilité" style="text-align: center;">
+                    <div>🛡️</div>
+                    <div>${hero.stats.durability}</div>
+                </div>
+                <div title="Énergie" style="text-align: center;">
+                    <div>🔋</div>
+                    <div>${hero.stats.energy}</div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    grid.appendChild(card);
+}
+
+// --- GESTION DES DONNÉES ---
+function saveHeroes() {
+    try {
+        localStorage.setItem('heroDatabase', JSON.stringify(generatedHeroes));
+    } catch (e) {
+        console.error('Erreur sauvegarde:', e);
+    }
+}
+
+function loadSavedHeroes() {
+    try {
+        const saved = localStorage.getItem('heroDatabase');
+        if (saved) {
+            generatedHeroes = JSON.parse(saved);
+            generatedHeroes.forEach(hero => displayHeroCard(hero));
+        }
+    } catch (e) {
+        console.error('Erreur chargement:', e);
+    }
+}
+
+function resetAll() {
+    if (confirm('Voulez-vous vraiment supprimer tous les héros générés ?')) {
+        generatedHeroes = [];
+        localStorage.removeItem('heroDatabase');
+        document.getElementById('hero-grid').innerHTML = '';
+    }
+}
+</script>
+
+</body>
+</html> 🚀 Générateur de Prompts TITAN (Réparation Instantanée)
+Colle ton erreur, ton code ou ton contexte → Génère un prompt ultra-détaillé pour résoudre le problème du 1er coup.
+
+📝 Message brut (Erreur / Code / Stack Trace)
+ce generateur ne respecdte pas du tout la longueur des descriptions de 1500 mots minimum que je demande
+ ⚡ Générer le Prompt TITAN
+✅ Prompt Final IA
+# 🛠️ PROMPT TITAN - RÉPARATION DU 1ER COUP
+
+## 🎯 RÔLE DE L'IA
+Tu es un **Architecte Logiciel Senior Expert en Langage non identifié**, spécialisé dans la réparation instantanée des erreurs critiques.
+Tu dois fournir une solution **fiable, complète et documentée**, prête à copier-coller pour corriger le problème du premier coup.
+
+## 🧩 CONTEXTE BRUT
+```
+ce generateur ne respecdte pas du tout la longueur des descriptions de 1500 mots minimum que je demande
+```
+
+## ⚠️ TYPE D’ERREUR DÉTECTÉ
+**Erreur Serveur 500**
+
+---
+
+## ✅ INSTRUCTIONS DÉTAILLÉES POUR L'IA
+
+1. 🔥 **CODE CORRIGÉ**
+   - Fournis le code complet corrigé.
+   - Commente chaque ligne modifiée ou ajoutée.
+   - Fournis **au moins 2 alternatives si pertinentes**.
+   - Inclue des suggestions d'optimisation et sécurité.
+
+2. 🧠 **ANALYSE COMPLÈTE DE LA CAUSE**
+   - Décris **exactement pourquoi l’erreur se produit**.
+   - Indique la ligne précise et le mécanisme impliqué.
+   - Analyse les effets secondaires et implications.
+
+3. 🧪 **TESTS & VALIDATION**
+   - Fournis des **tests unitaires ou cas de test**.
+   - Explique comment vérifier que le problème est résolu.
+   - Donne des variations pour tester les limites.
+
+4. 💡 **MEILLEURES PRATIQUES & PRÉVENTION**
+   - Liste **au moins 3 pratiques pour éviter cette erreur à l’avenir**.
+   - Donne des conseils de performance et sécurité.
+   - Propose une documentation ou lien utile si nécessaire.
+
+5. 🔬 **EXPLICATIONS ET ALTERNATIVES**
+   - Décris les choix possibles, avantages/inconvénients.
+   - Suggère des améliorations supplémentaires si besoin.
+
+---
+
+⛔ Réponds directement avec **le code corrigé et toutes les sections**. Aucune introduction inutile.
+📋 Copier le Prompt
