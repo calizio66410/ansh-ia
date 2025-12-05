@@ -1,0 +1,12 @@
+{
+  "name": "face-swap-app",
+  "version": "1.0.0",
+  "description": "A simple face-swapping application.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
