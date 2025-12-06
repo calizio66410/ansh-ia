@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaPrompt Factory - Créateur de Générateurs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #4361ee;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4361ee;
+        }
+
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .example-btn {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .example-btn:hover {
+            border-color: #4361ee;
+            background: #eef2ff;
+        }
+
+        .example-btn h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .example-btn p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        .code-preview {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 400px;
+            max-height: 500px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        pre {
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .html-tag { color: #569cd6; }
+        .html-attr { color: #9cdcfe; }
+        .html-value { color: #ce9178; }
+        .html-comment { color: #6a9955; }
+		.js-keyword { color: #c586c0; }
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: white;
+            border: 2px solid #4361ee;
+            color: #4361ee;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #4361ee;
+            color: white;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-left: 5px solid #4361ee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(150%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            color: #4361ee;
+            font-size: 24px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cogs"></i> MetaPrompt Factory</h1>
+            <p>Créez des générateurs de prompts HTML en 1 clic</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Partie gauche : Configuration -->
+            <div class="card">
+                <h2><i class="fas fa-wrench"></i> Configuration</h2>
+
+                <label>Décrivez votre générateur :</label>
+                <textarea id="description" placeholder="Ex: Je veux un générateur de prompts pour créer des recettes de cuisine. Il doit demander : type de plat, ingrédients, difficulté, temps de préparation. Le ton doit être créatif et professionnel."></textarea>
+
+                <div class="examples">
+                    <div class="example-btn" onclick="loadExample('recette')">
+                        <h4><i class="fas fa-utensils"></i> Recettes</h4>
+                        <p>Générateur de recettes créatives</p>
+                    </div>
+                    <div class="example-btn" onclick="loadExample('histoire')">
+                        <h4><i class="fas fa-book"></i> Histoires</h4>
+                        <p>Générateur d'histoires courtes</p>
+                    </div>
+                    <div class="example-btn" onclick="loadExample('marketing')">
+                        <h4><i class="fas fa-bullhorn"></i> Marketing</h4>
+                        <p>Générateur de contenu marketing</p>
+                    </div>
+                    <div class="example-btn" onclick="loadExample('code')">
+                        <h4><i class="fas fa-code"></i> Code</h4>
+                        <p>Générateur de prompts pour code</p>
+                    </div>
+                </div>
+
+                <button class="generate-btn" onclick="generateGenerator()">
+                    <i class="fas fa-bolt"></i> CRÉER LE GÉNÉRATEUR
+                </button>
+            </div>
+
+            <!-- Partie droite : Résultat -->
+            <div class="card">
+                <h2><i class="fas fa-code"></i> Code HTML Généré</h2>
+
+                <div class="code-preview">
+                    <pre id="html-output"><span class="html-comment">&lt;!-- Le code de votre générateur apparaîtra ici --&gt;</span></pre>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="copyCode()">
+                        <i class="far fa-copy"></i> Copier
+                    </button>
+                    <button class="action-btn" onclick="downloadCode()">
+                        <i class="fas fa-download"></i> Télécharger
+                    </button>
+                    <button class="action-btn" onclick="testGenerator()">
+                        <i class="fas fa-play"></i> Tester
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>MetaPrompt Factory v1.0 • Générez des générateurs de prompts HTML complets</p>
+        </footer>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <strong id="notification-title">Succès !</strong>
+            <p id="notification-message">Opération réussie</p>
+        </div>
+    </div>
+
+    <script>
+        // Exemples pré-définis
+        const examples = {
+            recette: {
+                title: "Générateur de Recettes Culinaires",
+                description: "Créez des recettes de cuisine innovantes",
+                fields: [
+                    { name: "type_plat", label: "Type de plat", type: "select", options: ["Entrée", "Plat principal", "Dessert", "Apéritif"] },
+                    { name: "ingredients", label: "Ingrédients principaux", type: "text", placeholder: "ex: poulet, tomates, basilic" },
+                    { name: "difficulte", label: "Niveau de difficulté", type: "select", options: ["Facile", "Intermédiaire", "Expert"] },
+                    { name: "temps", label: "Temps de préparation", type: "select", options: ["< 30 min", "30-60 min", "1-2h", "> 2h"] }
+                ],
+                template: "Crée une recette de {type_plat} utilisant {ingredients}. Niveau de difficulté: {difficulte}. Temps de préparation: {temps}. La recette doit être originale et inclure : 1. Liste des ingrédients 2. Étapes de préparation 3. Conseils de présentation"
+            },
+            histoire: {
+                title: "Générateur d'Histoires Courtes",
+                description: "Créez des histoires captivantes",
+                fields: [
+                    { name: "genre", label: "Genre", type: "select", options: ["Fantasy", "Science-Fiction", "Romance", "Policier", "Horreur"] },
+                    { name: "personnage", label: "Personnage principal", type: "text", placeholder: "ex: un détective à la retraite" },
+                    { name: "conflit", label: "Conflit principal", type: "text", placeholder: "ex: doit résoudre un mystère familial" },
+                    { name: "ton", label: "Ton", type: "select", options: ["Sombre", "Humoristique", "Dramatique", "Mystérieux"] }
+                ],
+                template: "Écris une histoire courte de genre {genre} avec pour personnage principal {personnage}. Conflit: {conflit}. Ton: {ton}. L'histoire doit avoir: 1. Une introduction captivante 2. Un développement avec tension 3. Un dénouement satisfaisant"
+            },
+            marketing: {
+                title: "Générateur de Contenu Marketing",
+                description: "Créez du contenu marketing percutant",
+                fields: [
+                    { name: "produit", label: "Produit/Service", type: "text", placeholder: "ex: application de fitness" },
+                    { name: "cible", label: "Public cible", type: "select", options: ["Jeunes adultes", "Professionnels", "Familles", "Seniors"] },
+                    { name: "plateforme", label: "Plateforme", type: "select", options: ["Instagram", "Facebook", "Email", "Blog", "YouTube"] },
+                    { name: "objectif", label: "Objectif", type: "select", options: ["Vente", "Notoriété", "Engagement", "Leads"] }
+                ],
+                template: "Crée un contenu marketing pour promouvoir {produit} sur {plateforme}. Public cible: {cible}. Objectif: {objectif}. Le contenu doit: 1. Attirer l'attention 2. Mettre en valeur les bénéfices 3. Inclure un appel à l'action clair"
+            },
+            code: {
+                title: "Générateur de Code IA",
+                description: "Générez du code avec l'IA",
+                fields: [
+                    { name: "langage", label: "Langage", type: "select", options: ["Python", "JavaScript", "Java", "C++", "PHP"] },
+                    { name: "type_code", label: "Type de code", type: "select", options: ["Fonction", "Classe", "Script", "API", "Interface"] },
+                    { name: "fonctionnalite", label: "Fonctionnalité", type: "text", placeholder: "ex: connexion à une base de données" },
+                    { name: "contraintes", label: "Contraintes", type: "text", placeholder: "ex: utiliser async/await, pas de librairies externes" }
+                ],
+                template: "Écris du code en {langage} pour créer {type_code} qui implémente {fonctionnalite}. Contraintes: {contraintes}. Le code doit être: 1. Propre et commenté 2. Efficace 3. Avec gestion d'erreurs"
+            }
+        };
+
+        // Charger un exemple
+        function loadExample(type) {
+            const example = examples[type];
+            if (!example) return;
+
+            document.getElementById('description').value = `Je veux un générateur de prompts pour : ${example.description}. Il doit demander les informations suivantes : ${example.fields.map(f => f.label).join(', ')}. Le ton doit être professionnel et précis.`;
+
+            showNotification(`Exemple "${example.title}" chargé`, 'success');
+        }
+
+        // Générer le générateur
+        function generateGenerator() {
+            const description = document.getElementById('description').value.trim();
+
+            if (!description) {
+                showNotification('Veuillez décrire votre générateur', 'error');
+                return;
+            }
+
+            // Détecter le type basé sur la description
+            let selectedExample = 'recette';
+            if (description.includes('histoire') || description.includes('récit')) selectedExample = 'histoire';
+            if (description.includes('marketing') || description.includes('publicité')) selectedExample = 'marketing';
+            if (description.includes('code') || description.includes('programmation')) selectedExample = 'code';
+
+            const example = examples[selectedExample];
+
+            // Générer le code HTML complet
+            const htmlCode = generateHTMLCode(example);
+
+            // Afficher le code
+            document.getElementById('html-output').innerHTML = highlightHTML(htmlCode);
+
+            // Stocker pour téléchargement
+            window.currentGenerator = {
+                code: htmlCode,
+                name: example.title.replace(/ /g, '_').toLowerCase()
+            };
+
+            showNotification('Générateur créé avec succès !', 'success');
+        }
+
+        // Générer le code HTML complet
+        function generateHTMLCode(example) {
+            const fieldsHTML = generateFieldsHTML(example.fields);
+            const template = example.template;
+
+            return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${example.title}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%); color: white; padding: 30px; text-align: center; }
+        .header h1 { font-size: 2rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .content { padding: 30px; }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: #333; }
+        input, select, textarea { width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 10px; font-size: 16px; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #4361ee; }
+        .generate-btn { background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%); color: white; border: none; padding: 18px; border-radius: 10px; font-size: 18px; font-weight: 600; cursor: pointer; width: 100%; margin: 20px 0; transition: transform 0.3s; }
+        .generate-btn:hover { transform: translateY(-2px); }
+        .result { border: 2px solid #ddd; border-radius: 10px; padding: 20px; margin-top: 20px; background: #f8f9fa; }
+        .result h3 { color: #333; margin-bottom: 15px; }
+        pre { white-space: pre-wrap; word-wrap: break-word; font-size: 16px; line-height: 1.6; }
+        .actions { display: flex; gap: 15px; margin-top: 20px; }
+        .action-btn { flex: 1; padding: 15px; border: 2px solid #4361ee; background: white; color: #4361ee; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .action-btn:hover { background: #4361ee; color: white; }
+        .footer { text-align: center; padding: 20px; color: #666; border-top: 1px solid #eee; }
+        @media (max-width: 600px) { .actions { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-magic"></i> ${example.title}</h1>
+            <p>${example.description}</p>
+        </div>
+        <div class="content">
+            <form id="promptForm">
+                ${fieldsHTML}
+                <button type="button" class="generate-btn" onclick="generatePrompt()">
+                    <i class="fas fa-bolt"></i> Générer le Prompt
+                </button>
+            </form>
+            <div class="result">
+                <h3><i class="fas fa-scroll"></i> Prompt Généré :</h3>
+                <pre id="promptOutput">Remplissez le formulaire et cliquez sur "Générer"</pre>
+                <div class="actions">
+                    <button class="action-btn" onclick="copyPrompt()">
+                        <i class="far fa-copy"></i> Copier
+                    </button>
+                    <button class="action-btn" onclick="savePrompt()">
+                        <i class="fas fa-save"></i> Sauvegarder
+                    </button>
+                    <button class="action-btn" onclick="resetForm()">
+                        <i class="fas fa-redo"></i> Réinitialiser
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>Généré avec MetaPrompt Factory • ${new Date().getFullYear()}</p>
+        </div>
+    </div>
+    <script>
+        const template = \`${template}\`;
+
+        function generatePrompt() {
+            let prompt = template;
+            ${example.fields.map(field =>
+                `const ${field.name} = document.getElementById('${field.name}').value;
+                prompt = prompt.replace(/{${field.name}}/g, ${field.name});`
+            ).join('\n            ')}
+            document.getElementById('promptOutput').textContent = prompt;
+        }
+
+        function copyPrompt() {
+            const promptText = document.getElementById('promptOutput').textContent;
+            navigator.clipboard.writeText(promptText).then(() => {
+                alert('Prompt copié dans le presse-papier !');
+            });
+        }
+
+        function savePrompt() {
+            const promptText = document.getElementById('promptOutput').textContent;
+            const blob = new Blob([promptText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'prompt_generé.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function resetForm() {
+            document.getElementById('promptForm').reset();
+            document.getElementById('promptOutput').textContent = 'Remplissez le formulaire et cliquez sur "Générer"';
+        }
+
+        // Générer automatiquement quand tous les champs sont remplis
+        ${example.fields.map(field =>
+            `document.getElementById('${field.name}').addEventListener('change', function() {
+                const allFilled = ${example.fields.map(f => `document.getElementById('${f.name}').value`).join(' && ')};
+                if (allFilled) {
+                    setTimeout(generatePrompt, 300);
+                }
+            });`
+        ).join('\n        ')}
+    </script>
+</body>
+</html>`;
+        }
+
+        // Générer le HTML des champs
+        function generateFieldsHTML(fields) {
+            let html = '';
+            fields.forEach(field => {
+                if (field.type === 'select') {
+                    html += `
+                    <div class="form-group">
+                        <label for="${field.name}">${field.label}</label>
+                        <select id="${field.name}" required>
+                            <option value="">Sélectionnez...</option>
+                            ${field.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>
+                    </div>`;
+                } else {
+                    html += `
+                    <div class="form-group">
+                        <label for="${field.name}">${field.label}</label>
+                        <input type="text" id="${field.name}" placeholder="${field.placeholder || ''}" required>
+                    </div>`;
+                }
+            });
+            return html;
+        }
+
+        // Coloration syntaxique
+        function highlightHTML(code) {
+            // First, escape HTML to prevent conflicts.
+            let escapedCode = code
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            // Highlight comments first to avoid highlighting keywords inside them.
+            escapedCode = escapedCode
+                .replace(/\/\*[\s\S]*?\*\//g, '<span class="html-comment">$&</span>')
+                .replace(/\/\/.*$/gm, '<span class="html-comment">$&</span>');
+
+            // Highlight HTML tags and attributes.
+            escapedCode = escapedCode
+                .replace(/&lt;(\/?)(\w+)/g, '&lt;$1<span class="html-tag">$2</span>')
+                .replace(/(\w+)=/g, '<span class="html-attr">$1</span>=');
+
+            // Highlight string values.
+            escapedCode = escapedCode.replace(/(".*?")/g, '<span class="html-value">$1</span>');
+
+            // Highlight JavaScript keywords.
+            escapedCode = escapedCode.replace(/\b(function|const|let|var|if|else|for|while|return|new|Date)\b/g, '<span class="js-keyword">$1</span>');
+
+            return escapedCode;
+        }
+
+        // Copier le code
+        function copyCode() {
+            if (!window.currentGenerator) {
+                showNotification('Générez d\'abord un générateur', 'error');
+                return;
+            }
+
+            navigator.clipboard.writeText(window.currentGenerator.code)
+                .then(() => showNotification('Code copié !', 'success'))
+                .catch(err => showNotification('Erreur: ' + err, 'error'));
+        }
+
+        // Télécharger le fichier
+        function downloadCode() {
+            if (!window.currentGenerator) {
+                showNotification('Générez d\'abord un générateur', 'error');
+                return;
+            }
+
+            const blob = new Blob([window.currentGenerator.code], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `generateur_${window.currentGenerator.name}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showNotification('Fichier téléchargé !', 'success');
+        }
+
+        // Tester le générateur
+        function testGenerator() {
+            if (!window.currentGenerator) {
+                showNotification('Générez d\'abord un générateur', 'error');
+                return;
+            }
+
+            const blob = new Blob([window.currentGenerator.code], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+
+            showNotification('Ouvrir dans un nouvel onglet...', 'info');
+        }
+
+        // Afficher une notification
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            const title = document.getElementById('notification-title');
+            const msg = document.getElementById('notification-message');
+
+            // Couleur selon le type
+            const colors = {
+                success: '#4caf50',
+                error: '#f44336',
+                info: '#2196f3'
+            };
+
+            notification.style.borderLeftColor = colors[type] || colors.info;
+
+            // Déterminer l'icône
+            let icon = 'fas fa-info-circle';
+            if (type === 'success') icon = 'fas fa-check-circle';
+            if (type === 'error') icon = 'fas fa-exclamation-circle';
+
+            notification.querySelector('i').className = icon;
+
+            title.textContent = type === 'success' ? 'Succès !' :
+                              type === 'error' ? 'Erreur !' : 'Information';
+            msg.textContent = message;
+
+            notification.classList.add('show');
+
+            // Cacher après 3 secondes
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charger un exemple par défaut
+            setTimeout(() => {
+                loadExample('recette');
+            }, 500);
+
+            // Raccourci clavier : Ctrl+Entrée pour générer
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    generateGenerator();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
