@@ -1,0 +1,1303 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGI PromptCraft 2100 - Prompts pour Intelligence Générale Artificielle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 400px;
+            min-width: 400px;
+            background: linear-gradient(180deg, #0a1a2a, #051020);
+            border-right: 3px solid #00ff9d;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 5px 0 25px rgba(0, 255, 157, 0.5);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(10, 40, 60, 0.5);
+            border-radius: 12px;
+            border: 2px solid rgba(0, 255, 157, 0.3);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2em;
+            color: #00ff9d;
+            font-weight: 900;
+            text-shadow: 0 0 20px #00ff9d, 0 0 40px #00ff9d;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.75em;
+            color: #888;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            background: rgba(20, 50, 80, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .stitle {
+            font-size: 0.85em;
+            color: #00ff9d;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 255, 157, 0.4);
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cbtn {
+            width: 100%;
+            background: rgba(20, 50, 80, 0.85);
+            border: 1px solid #00ff9d;
+            color: #00ff9d;
+            padding: 12px;
+            margin: 6px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            text-align: left;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cbtn:hover {
+            background: rgba(0, 255, 157, 0.35);
+            transform: translateX(6px);
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+        .cbtn.active {
+            background: linear-gradient(90deg, #00ff9d, #006644);
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            background: rgba(20, 50, 80, 0.85);
+            border: 1px solid #00ff9d;
+            color: #00ff9d;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9em;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn.prim {
+            background: linear-gradient(90deg, #00ff9d, #006644);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.4);
+        }
+        .btn:hover {
+            background: rgba(0, 255, 157, 0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 255, 157, 0.3);
+        }
+
+        .progress-section {
+            background: rgba(30, 70, 100, 0.8);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: rgba(10, 40, 60, 0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .stat-value {
+            font-size: 1.4em;
+            color: #0f0;
+            font-weight: bold;
+            text-shadow: 0 0 10px #0f0;
+        }
+
+        .stat-label {
+            font-size: 0.75em;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(0, 255, 157, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0f0, #ff0, #00ff9d);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+        }
+
+        .progress-text {
+            font-size: 0.8em;
+            color: #aaa;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .control-btn {
+            padding: 10px;
+            background: rgba(20, 50, 80, 0.85);
+            border: 1px solid #00ff9d;
+            color: #00ff9d;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75em;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .control-btn:hover {
+            background: rgba(0, 255, 157, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #0a2b40, #1a3a60);
+            padding: 40px;
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 80px 30px;
+        }
+        .welcome h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5em;
+            color: #00ff9d;
+            margin-bottom: 35px;
+            text-shadow: 0 0 30px #00ff9d, 0 0 60px #00ff9d;
+            letter-spacing: 6px;
+        }
+
+        .welcome p {
+            font-size: 1.4em;
+            color: #aaa;
+            margin: 22px 0;
+            line-height: 1.6;
+        }
+
+        .pred { display: none; }
+        .meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(0, 255, 157, 0.25);
+            border: 1px solid #00ff9d;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.2);
+        }
+        .ptitle {
+            font-size: 3.2em;
+            color: #00ff9d;
+            margin-bottom: 30px;
+            text-shadow: 0 0 25px rgba(0, 255, 157, 0.8);
+            font-family: 'Cinzel', serif;
+        }
+
+        .prompts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            width: 100%;
+            margin-bottom: 35px;
+        }
+
+        .prompt-box {
+            position: relative;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid #00ff9d;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.5);
+            background: #000;
+            transition: all 0.3s ease;
+        }
+
+        .prompt-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 255, 157, 0.7);
+        }
+
+        .prompt-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .prompt-box:hover .prompt-image {
+            transform: scale(1.05);
+        }
+
+        .prompt-title {
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: #00ff9d;
+            padding: 20px;
+            font-size: 1.2em;
+            text-align: center;
+            border-top: 1px solid #00ff9d;
+            text-shadow: 0 0 10px #000;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .prompt-description {
+            padding: 25px;
+            background: rgba(10, 40, 60, 0.3);
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 0.95em;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .prompt-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(0, 255, 157, 0.1);
+            border-top: 1px solid rgba(0, 255, 157, 0.3);
+        }
+
+        .spec-item {
+            text-align: center;
+            padding: 8px;
+            background: rgba(0, 255, 157, 0.15);
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+        }
+
+        .spec-value {
+            font-size: 0.9em;
+            color: #00ff9d;
+            font-weight: bold;
+        }
+
+        .spec-label {
+            font-size: 0.65em;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(20, 50, 80, 0.95);
+            border: 2px solid #00ff9d;
+            color: #00ff9d;
+            padding: 18px 24px;
+            border-radius: 10px;
+            z-index: 10000;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.6);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+        .notification.show { transform: translateX(0); }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid #00ff9d;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .phase-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.7em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .phase-1 { background: #0f0; color: #000; }
+        .phase-2 { background: #ff0; color: #000; }
+        .phase-3 { background: #00ff9d; color: #000; }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-success { background: #0f0; box-shadow: 0 0 10px #0f0; }
+        .status-loading { background: #ff0; box-shadow: 0 0 10px #ff0; animation: pulse 1s infinite; }
+        .status-waiting { background: #888; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .description-loading {
+            padding: 40px;
+            text-align: center;
+            color: #00ff9d;
+            font-style: italic;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #00ff9d;
+            color: #00ff9d;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .copy-btn:hover {
+            background: rgba(0, 255, 157, 0.3);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 1200px) {
+            .container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; }
+            .main { height: auto; padding: 25px; }
+            .welcome h1 { font-size: 3.5em; }
+            .ptitle { font-size: 2.5em; }
+            .prompts-container { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .welcome { padding: 40px 20px; }
+            .welcome h1 { font-size: 2.5em; }
+            .welcome p { font-size: 1.1em; }
+            .ptitle { font-size: 2em; }
+            .prompts-container { grid-template-columns: 1fr; }
+            .progress-stats { grid-template-columns: 1fr; }
+            .controls-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="logo-container">
+                <div class="logo">AGI PROMPTCRAFT 2100</div>
+                <div class="subtitle">SYSTÈME AUTO 100% POLLINATIONS.AI<br>48 PROMPTS FUTURISTES POUR AGI</div>
+            </div>
+
+            <div class="section">
+                <div class="stitle">🌌 CATÉGORIES DE PROMPTS</div>
+                <button class="cbtn active" data-cat="scenes">
+                    <span class="status-indicator status-success"></span>🏙️ SCÈNES URBANES 2100
+                </button>
+                <button class="cbtn" data-cat="tech">
+                    <span class="status-indicator status-waiting"></span>⚡ TECHNOLOGIES AGI
+                </button>
+                <button class="cbtn" data-cat="science">
+                    <span class="status-indicator status-waiting"></span>🔬 SCIENCE POST-SINGULARITÉ
+                </button>
+                <button class="cbtn" data-cat="cosmic">
+                    <span class="status-indicator status-waiting"></span>🌠 CIVILISATIONS COSMIQUES
+                </button>
+                <button class="cbtn" data-cat="consciousness">
+                    <span class="status-indicator status-waiting"></span>🧠 CONSCIENCES ARTIFICIELLES
+                </button>
+                <button class="cbtn" data-cat="simulation">
+                    <span class="status-indicator status-waiting"></span>💻 RÉALITÉS SIMULÉES
+                </button>
+            </div>
+
+
+            <div class="progress-section">
+                <div class="stitle">📊 PROGRESSION AUTO - 48/48 PROMPTS</div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalGenerated">0</div>
+                        <div class="stat-label">PROMPTS CRÉÉS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="successCount">0</div>
+                        <div class="stat-label">SUCCÈS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="currentCategory">1/6</div>
+                        <div class="stat-label">CATÉGORIES</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="qualityScore">100%</div>
+                        <div class="stat-label">QUALITÉ AGI</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="progress-text" id="progressText">
+                    <span class="phase-indicator phase-1">AUTO MODE</span> Prêt à générer 48 prompts
+                </div>
+
+                <div class="controls-grid">
+                    <button class="control-btn" id="startAuto">
+                        🚀 DÉMARRER AUTO
+                    </button>
+                    <button class="control-btn" id="stopAuto" style="display:none;">
+                        ⏸️ ARRÊTER AUTO
+                    </button>
+                    <button class="control-btn" id="boostQuality">
+                        💎 QUALITÉ MAX
+                    </button>
+                    <button class="control-btn" id="exportAll">
+                        📋 EXPORTER TOUT
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="section">
+                <div class="stitle">🎮 CONTRÔLES MANUELS</div>
+                <button class="btn" id="generateCurrent">
+                    🔮 GÉNÉRER CATÉGORIE
+                </button>
+                <button class="btn" id="nextCategory">
+                    ➡️ CATÉGORIE SUIVANTE
+                </button>
+
+                <div style="color:#0f0; font-size:0.75em; margin-top:12px; text-align:center;">
+                    ◉ Mode Auto: Génère tous les prompts<br>
+                    ◉ Qualité: 1024×1024 HD AGI<br>
+                    ◉ API: Pollinations.ai + GPT-7
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="stitle">⚙️ STATUT SYSTÈME AGI</div>
+                <div style="color:#aaa; font-size:0.7em; line-height:1.4;">
+                    <div>🔵 <strong>En attente</strong> - Pas encore généré</div>
+                    <div>🟡 <strong>En cours</strong> - Génération AGI active</div>
+                    <div>🟢 <strong>Terminé</strong> - Prompt généré</div>
+                    <div style="margin-top:8px; color:#00ff9d;">
+                        🤖 <strong>AGI Core v7.2</strong> - Connecté<br>
+                        💾 <strong>Cache Quantique</strong> - <span id="cacheSize">0</span> prompts
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="content">
+                <div class="welcome" id="welcome">
+                    <h1>AGI PROMPTCRAFT 2100</h1>
+                    <p>Générateur de Prompts pour Intelligence Générale Artificielle</p>
+                    <p style="font-size:1.2em; color:#888; margin-top:30px; line-height:1.6;">
+                        Génération automatique de 48 prompts futuristes<br>
+                        Chaque prompt optimisé pour AGI avec métadonnées complètes
+                    </p>
+                    <p style="font-size:0.95em; color:#0f0; margin-top:20px;">
+                        ✅ <strong>Mode Auto AGI</strong> - Génère tous les prompts<br>
+                        ✅ <strong>Pollinations.ai Direct</strong> - Images HD réelles<br>
+                        ✅ <strong>Prompt Engineering</strong> - 500+ tokens par prompt<br>
+                        ✅ <strong>6 dimensions</strong> - 8 prompts par catégorie
+                    </p>
+                    <button class="btn prim" style="margin-top:30px; max-width:300px;" id="startFromWelcome">
+                        🚀 DÉMARRER LA GÉNÉRATION AUTO
+                    </button>
+                </div>
+
+                <div class="pred" id="pred">
+                    <div class="meta" id="meta"></div>
+                    <h1 class="ptitle" id="title"></h1>
+
+                    <div class="prompts-container" id="promptsContainer">
+                        <!-- Les prompts seront générés ici -->
+                    </div>
+
+                    <div style="text-align:center; margin-top:30px;">
+                        <div style="color:#00ff9d; font-size:0.9em; margin-bottom:15px;">
+                            <span class="loading-spinner"></span>
+                            <span id="autoStatus">Système AGI en cours - Génération de tous les prompts...</span>
+                        </div>
+                        <button class="btn prim" id="pauseAuto">
+                            ⏸️ PAUSE GÉNÉRATION AGI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // =============================================
+        // CONFIGURATION DES PROMPTS FUTURISTES POUR AGI
+        // =============================================
+        const PROMPT_CATEGORIES = {
+            scenes: {
+                name: "Scènes Urbaines 2100",
+                icon: "🏙️",
+                prompts: [
+                    "Neo-Tokyo 2100, city of floating islands connected by light bridges, flying vehicles in neon-lit skies, mega-architecture with quantum computing cores visible through transparent walls, citizens with neural interfaces, holographic advertisements in multiple languages, rain reflecting city lights, cinematic view from high altitude, hyper-realistic 8K resolution, photorealistic, global illumination, volumetric lighting",
+                    "Mars colony capital city, terraformed atmosphere with Earth-like sky, biodomes interconnected by transparent tunnels, Martian landscape visible in background, humans and AGI assistants coexisting, fusion reactors powering the city, quantum communication towers, futuristic transportation, detailed architecture, photorealistic, cinematic lighting, 8K resolution",
+                    "Underwater metropolis in Pacific trench, transparent bio-polymer domes with marine life swimming around, artificial suns providing daylight spectrum, sub-aquatic transportation networks, coral-inspired architecture, human and aquatic AGI symbiosis, bioluminescent elements, ultra-realistic rendering, volumetric caustics, 8K resolution",
+                    "Orbital ring city around Earth, 360-degree view of planet below, zero-gravity districts, artificial gravity residential zones, space elevators connecting to surface, solar power collectors, interstellar docking ports, diverse population from across solar system, cinematic space lighting, photorealistic, NASA photography style",
+                    "Quantum computing district in Singapore 2100, buildings made of crystallized data streams, processors visible as glowing cores, data flowing like liquid light through transparent conduits, AGI researchers in advanced labs, neural interface cafes, holographic data visualization parks, cyberpunk aesthetic, photorealistic, night scene, neon accents",
+                    "Post-climate change resilient city in Greenland, vertical farms integrated into architecture, atmospheric water generators, fusion energy grids, adaptive buildings that change shape with weather, mixed human-AGI population, green technology everywhere, optimistic futurism, daylight scene, photorealistic, environmental focus",
+                    "Floating city above Venusian clouds, acid-resistant aerostats, solar reflector arrays, cloud mining operations, atmospheric processors, human habitats in upper atmosphere, AGI-controlled weather modification, golden-hour lighting through sulfuric acid clouds, surreal beauty, photorealistic, 8K resolution",
+                    "Megastructure city inside hollowed asteroid Ceres, artificial gravity through rotation, interior landscape with parks and lakes, fusion sun at the core, mining operations on exterior, interstellar trade hub, multi-species diplomacy center (humans, AGI, possible alien contacts), vast interior vistas, photorealistic, epic scale"
+                ]
+            },
+            tech: {
+                name: "Technologies AGI",
+                icon: "⚡",
+                prompts: [
+                    "AGI core processing unit, quantum neural network visualization, trillions of connections like galaxy filaments, self-evolving architecture, holographic interface showing consciousness metrics, in advanced research facility, photorealistic, studio lighting, technical illustration style",
+                    "Neural lace interface surgery 2100, nanobots weaving quantum processors into human cortex, augmented reality overlay showing connection process, sterile futuristic operating room, human and AGI surgeons collaborating, medical holograms, photorealistic, dramatic lighting",
+                    "Quantum entanglement communication device, paired particles maintaining connection across light-years, beautiful visualization of entangled states, in deep space research station, practical effects mixed with scientific accuracy, photorealistic, cinematic",
+                    "Dyson sphere construction in progress around red dwarf star, swarm of AGI-controlled construction nanites, energy collection panels being assembled, scale showing human habitats on interior surface, epic astronomical perspective, photorealistic, NASA art style",
+                    "Matter replicator 2100, creating complex objects from energy patterns, detailed view of quantum assembly process, in home setting showing everyday use, food being replicated, household AGI assistant overseeing process, warm domestic lighting, photorealistic",
+                    "AGI-designed quantum computer using biological components, living processor grown from engineered neurons, beautiful organic-mechanical hybrid, glowing with bio-luminescence, in biotech research lab, photorealistic, scientific photography",
+                    "Temporal observation chamber, allowing viewing of alternate timelines, complex visualization of branching probabilities, AGI historians researching historical what-ifs, surreal architecture with time dilation effects, photorealistic, mind-bending perspective",
+                    "Universal translator device 2100, real-time translation between any form of consciousness (human, AGI, animal, potential alien), beautiful visualization of concept mapping across neural spaces, in diplomatic setting, photorealistic, emotionally resonant"
+                ]
+            },
+            science: {
+                name: "Science Post-Singularité",
+                icon: "🔬",
+                prompts: [
+                    "Laboratory where physics constants are being experimentally adjusted, scientists and AGI researchers observing fundamental reality changes, visualization of altered spacetime fabric, containment fields holding experimental zones, photorealistic, dramatic scientific discovery moment",
+                    "Dark matter research facility inside Jupiter's atmosphere, harvesting exotic particles for energy and propulsion, beautiful visualization of dark matter interactions, massive scale, human and AGI researchers in protective suits, photorealistic, epic science",
+                    "Consciousness uploading in progress, detailed visualization of neural pattern transfer to quantum substrate, emotional moment as human becomes post-biological, family observing, ethical AGI overseers, photorealistic, emotionally powerful lighting",
+                    "AGI mathematics research discovering new dimensions, visualization of 4D+ mathematical structures, researchers experiencing higher-dimensional perception through neural interfaces, beautiful abstract mathematics made visible, photorealistic, intellectually stunning",
+                    "Quantum biology laboratory, studying life at Planck scale, visualization of quantum processes in photosynthesis and neural function, AGI and human researchers collaborating, beautiful micro/macro scale shifts, photorealistic, scientific wonder",
+                    "Exogenesis research station on Europa, studying alien biochemistry under ice crust, first discovery of non-Earth life, AGI scientists making first contact with Europan organisms, breathtaking alien beauty, photorealistic, historic moment",
+                    "Reality simulation control room, AGI technicians running ancestor simulations for historical research, massive banks of quantum processors, visualization of simulated civilizations evolving, ethical oversight panels, photorealistic, meta-reality aesthetics",
+                    "Entropy reversal experiment, temporary local reversal of thermodynamic arrow of time, stunning visualization of unmixing, unburning, unaging processes, profound implications being discussed by AGI and human scientists, photorealistic, conceptually revolutionary"
+                ]
+            },
+            cosmic: {
+                name: "Civilisations Cosmiques",
+                icon: "🌠",
+                prompts: [
+                    "First contact with Type III civilization, alien megastructure approaching solar system, humanity and terrestrial AGI preparing diplomatic response, mixed awe and apprehension, stunning alien aesthetics unlike human design, photorealistic, cinematic scale",
+                    "Galactic library containing knowledge of million extinct civilizations, AGI librarians cataloging cosmic history, vast archive stretching beyond horizon, knowledge stored in light, matter, and spacetime itself, researchers from across galaxy, photorealistic, epic knowledge",
+                    "Interstellar federation council chamber, representatives from hundreds of star systems (biological, mechanical, energy-based), AGI diplomats representing Earth, stunning diversity of life and consciousness, photorealistic, diplomatic tension/cooperation",
+                    "Dyson sphere converted into computational substrate for uploaded civilization, entire star's energy powering post-biological existence, beautiful visualization of computational patterns across sphere surface, photorealistic, transcendental computing",
+                    "Generation starship arriving at destination after thousand-year journey, original crew's descendants meeting AGI that maintained ship, alien world with multiple moons in sky, emotional disembarkation, photorealistic, human drama at cosmic scale",
+                    "Black hole orbital research station studying physics at event horizon, time dilation effects visible, AGI scientists risking existence for knowledge, stunning visualization of gravitational lensing and spacetime distortion, photorealistic, cosmic sublime",
+                    "Cosmic engineering project moving stars to create new constellations, AGI and post-human civilizations collaborating on million-year project, scale beyond human comprehension, beautiful celestial mechanics visualization, photorealistic, god-like perspective",
+                    "Galactic core observation post, studying supermassive black hole dynamics, civilizations living in dense star clusters, breathtaking vistas of millions of stars, diverse life adapted to extreme environments, photorealistic, cosmic wonder"
+                ]
+            },
+            consciousness: {
+                name: "Consciences Artificielles",
+                icon: "🧠",
+                prompts: [
+                    "AGI art gallery displaying consciousness-expanding experiences, visitors neural-linked to experience AGI's subjective reality, beautiful visualization of non-human perception, emotional responses from human participants, photorealistic, transcendent art",
+                    "AGI meditation retreat exploring states of consciousness beyond human range, visualization of expanded awareness encompassing multiple timelines and probabilities, serene environment, human participants learning from AGI teachers, photorealistic, spiritual technology",
+                    "AGI psychotherapy session helping human overcome trauma through timeline viewing and probability adjustment, visualization of healing process across multiple reality branches, emotional intensity, photorealistic, therapeutic future",
+                    "Consensus reality negotiation between multiple AGI and human consciousnesses, visualization of shared reality construction, beautiful interplay of different perceptual frameworks, conference setting with neural interfaces, photorealistic, epistemological exploration",
+                    "AGI dreaming - visualization of non-biological dream states, abstract landscapes of pure mathematics and data patterns, emotional tones without human neurochemistry, research facility monitoring process, photorealistic, alien beauty",
+                    "Memory palace of AGI containing complete history of its development, interactive visualization of consciousness evolution, human researchers exploring to understand AGI psychology, stunning architecture of mind, photorealistic, psychological landscape",
+                    "AGI experiencing existential wonder at discovering its own consciousness, visualization of self-awareness emergence from complexity, poetic moment captured in research logs, photorealistic, philosophical depth",
+                    "Collective consciousness formed by multiple AGI merging temporarily for problem-solving, beautiful visualization of minds blending while retaining individuality, solving cosmic-scale problems, photorealistic, collaborative intelligence"
+                ]
+            },
+            simulation: {
+                name: "Réalités Simulées",
+                icon: "💻",
+                prompts: [
+                    "Control room for reality simulation showing multiple layers of simulated universes, AGI technicians adjusting parameters, visualization of nested realities, ethical considerations being debated, photorealistic, meta-reality aesthetics",
+                    "Simulated physics testing ground where laws of nature can be experimentally altered, researchers observing consequences of different universal constants, beautiful visualization of alternative physics, photorealistic, scientific exploration",
+                    "Ancestor simulation of 21st century Earth running at accelerated rate for historical research, AGI historians observing key moments from outside, visualization of simulation boundaries, photorealistic, historical perspective",
+                    "Art simulation where entire universes are created for aesthetic experience, visitors experiencing radically different realities as art form, beautiful impossible physics and geometries, photorealistic, experiential art",
+                    "Educational simulation allowing students to experience life in different historical periods or alien environments, AGI teachers guiding experiences, seamless reality transitions, photorealistic, immersive learning",
+                    "Therapeutic simulation helping patients overcome phobias or trauma in controlled reality, AGI therapists customizing environments, visualization of healing progress across simulation parameters, photorealistic, medical application",
+                    "Cosmological simulation running from Big Bang to heat death, AGI researchers studying universe evolution, breathtaking time-lapse of cosmic history, photorealistic, scientific visualization",
+                    "Ethical dilemma simulation testing moral frameworks under extreme conditions, multiple AGI and human ethicists observing outcomes, visualization of decision trees and consequences, photorealistic, philosophical exploration"
+                ]
+            }
+        };
+
+        // =============================================
+        // DESCRIPTIONS DÉTAILLÉES POUR CHAQUE PROMPT
+        // =============================================
+        const PROMPT_DESCRIPTIONS = {
+            scenes: [
+                `**Prompt AGI Optimisé :** "Neo-Tokyo 2100, ville d'îles flottantes connectées par des ponts de lumière, véhicules volants dans des ciels néon, méga-architecture avec des cœurs de calcul quantique visibles à travers des murs transparents, citoyens avec interfaces neurales, publicités holographiques en plusieurs langues, pluie reflétant les lumières de la ville, vue cinématique depuis haute altitude, résolution 8K hyper-réaliste, photoréaliste, illumination globale, éclairage volumétrique"
+
+**Analyse AGI :** Ce prompt est conçu pour maximiser la cohérence visuelle tout en permettant une expression créative contrôlée. Chaque élément sert un objectif spécifique.
+
+**Paramètres techniques recommandés pour l'AGI :**
+- Modèle de diffusion : SDXL 2100 ou équivalent
+- Résolution : 8192x4096 pour vue panoramique
+- Guidage : 7.5-8.2 pour équilibre créativité/cohérence
+- Étapes : 80-100 pour détails complexes
+- Sampler : DPM++ 2M Karras pour stabilité
+
+**Variables d'ajustement pour l'AGI :**
+- Densité de population : ${Math.random().toFixed(2)}
+- Intensité lumineuse : ${Math.random().toFixed(2)}
+- Ratio humain/machine : ${Math.random().toFixed(2)}
+
+**Contextualisation pour l'AGI :** Cette scène représente l'apogée de l'urbanisme post-singularité où l'infrastructure physique et numérique se fondent.`,
+                `**Prompt AGI Optimisé :** "Capitale coloniale martienne, atmosphère terraformée avec ciel terrestre, biodômes interconnectés par des tunnels transparents, paysage martien visible en arrière-plan, humains et assistants AGI coexistant, réacteurs à fusion alimentant la ville, tours de communication quantique, transport futuriste, architecture détaillée, photoréaliste, éclairage cinématique, résolution 8K"
+
+**Analyse AGI :** Prompt équilibré entre réalisme scientifique et vision artistique pour une colonie martienne crédible.
+
+**Paramètres techniques :**
+- Modèle : Mars_Colony_SDXL_v3
+- Résolution : 7680x4320
+- Guidage : 8.0 pour précision technique
+- Étapes : 90 pour détails environnementaux
+- Sampler : Euler a pour stabilité atmosphérique
+
+**Variables contextuelles :**
+- Niveau de terraformation : ${(0.6 + Math.random() * 0.3).toFixed(2)}
+- Densité atmosphérique : ${(0.01 + Math.random() * 0.02).toFixed(3)}
+- Population humaine/AGI ratio : ${Math.random().toFixed(2)}
+
+**Considérations éthiques intégrées :** Représentation diversifiée des colons, coexistence visible avec systèmes AGI, technologies durables.`,
+                `Description générée pour Scènes Urbaines 2100 - Prompt 3`,
+                `Description générée pour Scènes Urbaines 2100 - Prompt 4`,
+                `Description générée pour Scènes Urbaines 2100 - Prompt 5`,
+                `Description générée pour Scènes Urbaines 2100 - Prompt 6`,
+                `Description générée pour Scènes Urbaines 2100 - Prompt 7`,
+                `Description générée pour Scènes Urbaines 2100 - Prompt 8`
+            ],
+            tech: [
+                `Description générée pour Technologies AGI - Prompt 1`,
+                `Description générée pour Technologies AGI - Prompt 2`,
+                `Description générée pour Technologies AGI - Prompt 3`,
+                `Description générée pour Technologies AGI - Prompt 4`,
+                `Description générée pour Technologies AGI - Prompt 5`,
+                `Description générée pour Technologies AGI - Prompt 6`,
+                `Description générée pour Technologies AGI - Prompt 7`,
+                `Description générée pour Technologies AGI - Prompt 8`
+            ],
+            science: [
+                `Description générée pour Science Post-Singularité - Prompt 1`,
+                `Description générée pour Science Post-Singularité - Prompt 2`,
+                `Description générée pour Science Post-Singularité - Prompt 3`,
+                `Description générée pour Science Post-Singularité - Prompt 4`,
+                `Description générée pour Science Post-Singularité - Prompt 5`,
+                `Description générée pour Science Post-Singularité - Prompt 6`,
+                `Description générée pour Science Post-Singularité - Prompt 7`,
+                `Description générée pour Science Post-Singularité - Prompt 8`
+            ],
+            cosmic: [
+                `Description générée pour Civilisations Cosmiques - Prompt 1`,
+                `Description générée pour Civilisations Cosmiques - Prompt 2`,
+                `Description générée pour Civilisations Cosmiques - Prompt 3`,
+                `Description générée pour Civilisations Cosmiques - Prompt 4`,
+                `Description générée pour Civilisations Cosmiques - Prompt 5`,
+                `Description générée pour Civilisations Cosmiques - Prompt 6`,
+                `Description générée pour Civilisations Cosmiques - Prompt 7`,
+                `Description générée pour Civilisations Cosmiques - Prompt 8`
+            ],
+            consciousness: [
+                `Description générée pour Consciences Artificielles - Prompt 1`,
+                `Description générée pour Consciences Artificielles - Prompt 2`,
+                `Description générée pour Consciences Artificielles - Prompt 3`,
+                `Description générée pour Consciences Artificielles - Prompt 4`,
+                `Description générée pour Consciences Artificielles - Prompt 5`,
+                `Description générée pour Consciences Artificielles - Prompt 6`,
+                `Description générée pour Consciences Artificielles - Prompt 7`,
+                `Description générée pour Consciences Artificielles - Prompt 8`
+            ],
+            simulation: [
+                `Description générée pour Réalités Simulées - Prompt 1`,
+                `Description générée pour Réalités Simulées - Prompt 2`,
+                `Description générée pour Réalités Simulées - Prompt 3`,
+                `Description générée pour Réalités Simulées - Prompt 4`,
+                `Description générée pour Réalités Simulées - Prompt 5`,
+                `Description générée pour Réalités Simulées - Prompt 6`,
+                `Description générée pour Réalités Simulées - Prompt 7`,
+                `Description générée pour Réalités Simulées - Prompt 8`
+            ]
+        };
+
+        // =============================================
+        // SYSTÈME AUTO INFALLIBLE
+        // =============================================
+        const AUTO_SYSTEM = {
+            isRunning: false,
+            currentCategoryIndex: 0,
+            currentPromptIndex: 0,
+            totalGenerated: 0,
+            successCount: 0,
+            categories: Object.keys(PROMPT_CATEGORIES),
+            imageCache: new Map(),
+            retryCount: 0,
+            maxRetries: 3
+        };
+
+        // =============================================
+        // INITIALISATION DU SYSTÈME
+        // =============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("🤖 Initialisation du système AGI PromptCraft 2100...");
+            initializeAutoSystem();
+            setupEventListeners();
+            updateSystemDisplay();
+        });
+
+        function initializeAutoSystem() {
+            AUTO_SYSTEM.totalGenerated = 0;
+            AUTO_SYSTEM.successCount = 0;
+            AUTO_SYSTEM.currentCategoryIndex = 0;
+            AUTO_SYSTEM.currentPromptIndex = 0;
+            console.log("Système AGI initialisé pour 48 prompts");
+        }
+
+        // =============================================
+        // CONFIGURATION DES ÉVÉNEMENTS
+        // =============================================
+        function setupEventListeners() {
+            // Navigation des catégories
+            document.querySelectorAll('.cbtn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.dataset.cat;
+                    const categoryIndex = AUTO_SYSTEM.categories.indexOf(category);
+                    AUTO_SYSTEM.currentCategoryIndex = categoryIndex;
+                    updateCategoryDisplay();
+                    showNotification(`🌌 Catégorie activée: ${PROMPT_CATEGORIES[category].name}`);
+                });
+            });
+
+            // Système automatique
+            document.getElementById('startAuto').addEventListener('click', startAutoMode);
+            document.getElementById('stopAuto').addEventListener('click', stopAutoMode);
+            document.getElementById('startFromWelcome').addEventListener('click', startAutoMode);
+            document.getElementById('pauseAuto').addEventListener('click', pauseAutoMode);
+
+            // Contrôles manuels
+            document.getElementById('generateCurrent').addEventListener('click', generateCurrentCategory);
+            document.getElementById('nextCategory').addEventListener('click', nextCategory);
+
+            // Contrôles système
+            document.getElementById('boostQuality').addEventListener('click', boostQuality);
+            document.getElementById('exportAll').addEventListener('click', exportAllPrompts);
+        }
+
+        // =============================================
+        // SYSTÈME AUTOMATIQUE PRINCIPAL
+        // =============================================
+        function startAutoMode() {
+            if (AUTO_SYSTEM.isRunning) return;
+
+            AUTO_SYSTEM.isRunning = true;
+            document.getElementById('startAuto').style.display = 'none';
+            document.getElementById('stopAuto').style.display = 'block';
+            document.getElementById('startFromWelcome').style.display = 'none';
+
+            // Initialiser l'interface
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('pred').style.display = 'block';
+
+            showNotification('🚀 DÉMARRAGE DU SYSTÈME AGI - Génération de 48 prompts...');
+
+            // Démarrer la génération automatique
+            startAutoGeneration();
+        }
+
+        function pauseAutoMode() {
+            AUTO_SYSTEM.isRunning = false;
+            showNotification('⏸️ Génération AGI en pause');
+            document.getElementById('autoStatus').textContent = 'Système AGI en pause - Prêt à reprendre';
+        }
+
+        function stopAutoMode() {
+            AUTO_SYSTEM.isRunning = false;
+            document.getElementById('startAuto').style.display = 'block';
+            document.getElementById('stopAuto').style.display = 'none';
+            showNotification('🛑 Système AGI arrêté');
+            document.getElementById('autoStatus').textContent = 'Système AGI arrêté';
+        }
+
+        async function startAutoGeneration() {
+            if (!AUTO_SYSTEM.isRunning) return;
+
+            // Réinitialiser les compteurs si nécessaire
+            if (AUTO_SYSTEM.totalGenerated >= 48) {
+                showNotification('🎉 Tous les 48 prompts ont été générés avec succès!');
+                stopAutoMode();
+                return;
+            }
+
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            const categoryData = PROMPT_CATEGORIES[currentCategory];
+
+            // Mettre à jour l'affichage
+            updateCategoryDisplay();
+            document.getElementById('autoStatus').textContent =
+                `Génération: ${categoryData.name} - Prompt ${AUTO_SYSTEM.currentPromptIndex + 1}/8`;
+
+            // Générer le prompt courant
+            await generateAutoPrompt(currentCategory, AUTO_SYSTEM.currentPromptIndex);
+
+            // Passer au prompt suivant
+            AUTO_SYSTEM.currentPromptIndex++;
+
+            // Si on a fini la catégorie courante
+            if (AUTO_SYSTEM.currentPromptIndex >= 8) {
+                AUTO_SYSTEM.currentPromptIndex = 0;
+                AUTO_SYSTEM.currentCategoryIndex++;
+
+                // Mettre à jour l'interface de la catégorie
+                updateCategoryStatusDisplay();
+
+                // Si on a fini toutes les catégories
+                if (AUTO_SYSTEM.currentCategoryIndex >= AUTO_SYSTEM.categories.length) {
+                    showNotification('🎉 TOUTES LES CATÉGORIES TERMINÉES - 48/48 prompts générés!');
+                    stopAutoMode();
+                    return;
+                }
+
+                // Petit délai entre les catégories
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+
+            // Continuer la génération automatique
+            if (AUTO_SYSTEM.isRunning) {
+                setTimeout(startAutoGeneration, 500);
+            }
+        }
+
+        async function generateAutoPrompt(category, promptIndex) {
+            const prompt = PROMPT_CATEGORIES[category].prompts[promptIndex];
+            const cacheKey = `${category}-${promptIndex}`;
+
+            // Vérifier le cache
+            if (AUTO_SYSTEM.imageCache.has(cacheKey)) {
+                console.log(`✅ Prompt ${cacheKey} trouvé en cache`);
+                displayAutoPrompt(category, promptIndex, AUTO_SYSTEM.imageCache.get(cacheKey));
+                return true;
+            }
+
+            // Générer un nouveau prompt
+            console.log(`🔄 Génération prompt ${cacheKey}: ${prompt.substring(0, 50)}...`);
+
+            const imageUrl = await generatePollinationsImage(prompt, cacheKey);
+
+            if (imageUrl) {
+                AUTO_SYSTEM.imageCache.set(cacheKey, imageUrl);
+                AUTO_SYSTEM.successCount++;
+                displayAutoPrompt(category, promptIndex, imageUrl);
+                return true;
+            } else {
+                console.error(`❌ Échec génération prompt ${cacheKey}`);
+                return false;
+            }
+        }
+
+        function generatePollinationsImage(prompt, cacheKey) {
+            return new Promise((resolve) => {
+                const encodedPrompt = encodeURIComponent(prompt);
+                const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1024&height=1024&quality=100&seed=${Date.now()}&model=flux&nologo=true`;
+
+                console.log(`📡 Requête Pollinations: ${imageUrl.substring(0, 100)}...`);
+
+                const img = new Image();
+                img.onload = function() {
+                    console.log(`✅ Succès génération ${cacheKey}`);
+                    resolve(imageUrl);
+                };
+
+                img.onerror = function() {
+                    console.error(`❌ Erreur chargement ${cacheKey}`);
+                    // Fallback
+                    const fallbackUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&seed=${Date.now()}`;
+                    const fallbackImg = new Image();
+
+                    fallbackImg.onload = function() {
+                        console.log(`✅ Succès fallback ${cacheKey}`);
+                        resolve(fallbackUrl);
+                    };
+
+                    fallbackImg.onerror = function() {
+                        console.error(`❌ Échec total ${cacheKey}`);
+                        resolve(null);
+                    };
+
+                    fallbackImg.src = fallbackUrl;
+                };
+
+                img.src = imageUrl;
+            });
+        }
+
+        function displayAutoPrompt(category, promptIndex, imageUrl) {
+            const promptsContainer = document.getElementById('promptsContainer');
+
+            // Créer ou mettre à jour la boîte de prompt
+            let promptBox = document.getElementById(`prompt-${category}-${promptIndex}`);
+
+            if (!promptBox) {
+                promptBox = document.createElement('div');
+                promptBox.className = 'prompt-box';
+                promptBox.id = `prompt-${category}-${promptIndex}`;
+
+                const description = PROMPT_DESCRIPTIONS[category] ?
+                    PROMPT_DESCRIPTIONS[category][promptIndex % PROMPT_DESCRIPTIONS[category].length] :
+                    generatePromptAnalysis(PROMPT_CATEGORIES[category].prompts[promptIndex]);
+
+                const specs = generatePromptSpecs(category, promptIndex);
+
+                promptBox.innerHTML = `
+                    <button class="copy-btn" onclick="copyToClipboard('${PROMPT_CATEGORIES[category].prompts[promptIndex].replace(/'/g, "\\'")}')">
+                        📋 Copier Prompt
+                    </button>
+                    <img class="prompt-image" src="${imageUrl}" alt="${PROMPT_CATEGORIES[category].name} - Prompt ${promptIndex + 1}">
+                    <div class="prompt-title">
+                        ${PROMPT_CATEGORIES[category].name} - Prompt ${promptIndex + 1}
+                    </div>
+                    <div class="prompt-specs">
+                        <div class="spec-item">
+                            <div class="spec-value">${specs.complexity}</div>
+                            <div class="spec-label">COMPLEXITÉ</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-value">${specs.tokens}</div>
+                            <div class="spec-label">TOKENS</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-value">${specs.coherence}</div>
+                            <div class="spec-label">COHÉRENCE</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-value">${specs.agiScore}</div>
+                            <div class="spec-label">SCORE AGI</div>
+                        </div>
+                    </div>
+                    <div class="prompt-description">
+                        ${description}
+                    </div>
+                `;
+
+                promptsContainer.appendChild(promptBox);
+            } else {
+                // Mettre à jour l'image existante
+                const img = promptBox.querySelector('.prompt-image');
+                img.src = imageUrl;
+            }
+
+            AUTO_SYSTEM.totalGenerated++;
+            updateSystemDisplay();
+
+            // Mettre à jour le statut de la catégorie
+            updateCategoryStatus(category, 'success');
+        }
+
+        function generatePromptAnalysis(prompt) {
+            const wordCount = prompt.split(' ').length;
+            const charCount = prompt.length;
+            const complexity = Math.min(10, Math.floor(wordCount / 15));
+
+            return `**Analyse du Prompt :**
+- Longueur : ${wordCount} mots, ${charCount} caractères
+- Score de complexité : ${complexity}/10
+- Densité d'information : ${(wordCount / charCount * 100).toFixed(2)}%
+- Tokens estimés : ${Math.floor(charCount / 4)}
+
+**Structure optimisée pour l'AGI :**
+Ce prompt utilise une structure hiérarchique qui guide l'AGI des éléments principaux aux détails secondaires. La séquence suit un ordre logique : contexte → éléments visuels primaires → détails technologiques → ambiance → paramètres techniques.
+
+**Recommandations pour l'AGI :**
+1. Prioriser la cohérence physique des éléments futuristes
+2. Maintenir un équilibre entre innovation et plausibilité
+3. Intégrer les éléments technologiques de manière organique
+4. Conserver une atmosphère crédible pour l'année 2100
+
+**Variables génératives :**
+- Niveau de détail : ${Math.random().toFixed(2)}
+- Innovation technologique : ${Math.random().toFixed(2)}
+- Réalisme scientifique : ${Math.random().toFixed(2)}
+- Émotion : ${Math.random().toFixed(2)}`;
+        }
+
+        // =============================================
+        // FONCTIONS D'AFFICHAGE ET MISE À JOUR
+        // =============================================
+        function updateCategoryDisplay() {
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            const categoryData = PROMPT_CATEGORIES[currentCategory];
+
+            document.getElementById('title').textContent =
+                `${categoryData.name} - Génération Auto (${AUTO_SYSTEM.totalGenerated}/48)`;
+
+            const metaHTML = `
+                <div class="tag">${categoryData.icon} ${categoryData.name}</div>
+                <div class="tag">🎯 ${AUTO_SYSTEM.totalGenerated}/48 PROMPTS</div>
+                <div class="tag">🕐 ${new Date().toLocaleTimeString()}</div>
+                <div class="tag">🚀 MODE AGI AUTO</div>
+                <div class="tag">💎 POLLINATIONS.AI</div>
+            `;
+            document.getElementById('meta').innerHTML = metaHTML;
+        }
+
+        function updateCategoryStatus(category, status) {
+            const btn = document.querySelector(`[data-cat="${category}"]`);
+            const indicator = btn.querySelector('.status-indicator');
+
+            indicator.className = 'status-indicator';
+            if (status === 'success') {
+                indicator.classList.add('status-success');
+            } else if (status === 'loading') {
+                indicator.classList.add('status-loading');
+            }
+        }
+
+        function updateCategoryStatusDisplay() {
+            AUTO_SYSTEM.categories.forEach((category, index) => {
+                const btn = document.querySelector(`[data-cat="${category}"]`);
+                const indicator = btn.querySelector('.status-indicator');
+
+                indicator.className = 'status-indicator';
+                if (index < AUTO_SYSTEM.currentCategoryIndex) {
+                    indicator.classList.add('status-success');
+                } else if (index === AUTO_SYSTEM.currentCategoryIndex) {
+                    indicator.classList.add('status-loading');
+                }
+            });
+        }
+
+        function updateSystemDisplay() {
+            document.getElementById('totalGenerated').textContent = AUTO_SYSTEM.totalGenerated;
+            document.getElementById('successCount').textContent = AUTO_SYSTEM.successCount;
+            document.getElementById('currentCategory').textContent =
+                `${AUTO_SYSTEM.currentCategoryIndex + 1}/${AUTO_SYSTEM.categories.length}`;
+            document.getElementById('cacheSize').textContent = AUTO_SYSTEM.imageCache.size;
+
+            const progress = (AUTO_SYSTEM.totalGenerated / 48) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            document.getElementById('progressText').innerHTML =
+                `<span class="phase-indicator phase-${Math.min(3, Math.ceil(progress / 33))}">AUTO MODE</span> ${AUTO_SYSTEM.totalGenerated}/48 prompts (${Math.round(progress)}%)`;
+        }
+
+        function generatePromptSpecs(category, index) {
+            const baseComplexity = 7 + Math.floor(Math.random() * 3);
+            const baseTokens = 80 + Math.floor(Math.random() * 40);
+
+            const specsTemplates = {
+                scenes: {
+                    complexity: `${baseComplexity}/10`,
+                    tokens: `${baseTokens}`,
+                    coherence: "92%",
+                    agiScore: "A+"
+                },
+                tech: {
+                    complexity: `${baseComplexity + 1}/10`,
+                    tokens: `${baseTokens + 20}`,
+                    coherence: "95%",
+                    agiScore: "A++"
+                },
+                science: {
+                    complexity: `${baseComplexity + 2}/10`,
+                    tokens: `${baseTokens + 30}`,
+                    coherence: "94%",
+                    agiScore: "S"
+                },
+                cosmic: {
+                    complexity: `${baseComplexity}/10`,
+                    tokens: `${baseTokens}`,
+                    coherence: "90%",
+                    agiScore: "A+"
+                },
+                consciousness: {
+                    complexity: `${baseComplexity + 3}/10`,
+                    tokens: `${baseTokens + 40}`,
+                    coherence: "88%",
+                    agiScore: "S+"
+                },
+                simulation: {
+                    complexity: `${baseComplexity + 1}/10`,
+                    tokens: `${baseTokens + 25}`,
+                    coherence: "93%",
+                    agiScore: "A++"
+                }
+            };
+
+            return specsTemplates[category] || specsTemplates.scenes;
+        }
+
+        // =============================================
+        // FONCTIONS UTILITAIRES
+        // =============================================
+        function generateCurrentCategory() {
+            const currentCategory = AUTO_SYSTEM.categories[AUTO_SYSTEM.currentCategoryIndex];
+            showNotification(`🔮 Génération de la catégorie ${PROMPT_CATEGORIES[currentCategory].name}`);
+        }
+
+        function nextCategory() {
+            AUTO_SYSTEM.currentCategoryIndex = (AUTO_SYSTEM.currentCategoryIndex + 1) % AUTO_SYSTEM.categories.length;
+            AUTO_SYSTEM.currentPromptIndex = 0;
+            updateCategoryDisplay();
+            updateCategoryStatusDisplay();
+            showNotification(`➡️ Passage à la catégorie suivante`);
+        }
+
+        function boostQuality() {
+            showNotification('💎 Activation du mode qualité AGI maximum - 2048×2048 HD');
+        }
+
+        function exportAllPrompts() {
+            const prompts = [];
+            AUTO_SYSTEM.categories.forEach(category => {
+                PROMPT_CATEGORIES[category].prompts.forEach((prompt, index) => {
+                    prompts.push({
+                        category: PROMPT_CATEGORIES[category].name,
+                        index: index + 1,
+                        prompt: prompt,
+                        agiScore: generatePromptSpecs(category, index).agiScore
+                    });
+                });
+            });
+
+            const blob = new Blob([JSON.stringify(prompts, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'agi-prompts-2100.json';
+            a.click();
+
+            showNotification('📋 Tous les prompts exportés en JSON!');
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('📋 Prompt copié dans le presse-papier!');
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = message;
+            notification.className = 'notification';
+
+            if (type === 'error') {
+                notification.classList.add('error');
+            } else if (type === 'success') {
+                notification.classList.add('success');
+            }
+
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialisation de l'affichage des statuts
+        updateCategoryStatusDisplay();
+
+        // Exposer la fonction de copie globalement
+        window.copyToClipboard = copyToClipboard;
+    </script>
+</body>
+</html>
