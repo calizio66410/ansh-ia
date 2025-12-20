@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Collaborateur HTML Simple</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; background: #f8f9fa; padding: 20px; color: #333; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        h1 {
+            text-align: center;
+            margin: 20px 0 30px;
+            color: #2c3e50;
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin: 15px 0;
+            color: #2c3e50;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+            font-size: 1.5rem;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .panel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 15px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        #htmlCodeInput { height: 220px; }
+        #questionInput { height: 100px; }
+
+        .button {
+            background: linear-gradient(120deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 8px 8px 8px 0;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(52, 152, 219, 0.4);
+        }
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button.success {
+            background: linear-gradient(120deg, #2ecc71, #27ae60);
+            box-shadow: 0 4px 6px rgba(46, 204, 113, 0.3);
+        }
+        .button.success:hover {
+            box-shadow: 0 6px 8px rgba(46, 204, 113, 0.4);
+        }
+
+        .button.danger {
+            background: linear-gradient(120deg, #e74c3c, #c0392b);
+            box-shadow: 0 4px 6px rgba(231, 76, 60, 0.3);
+        }
+        .button.danger:hover {
+            box-shadow: 0 6px 8px rgba(231, 76, 60, 0.4);
+        }
+
+        .button.secondary {
+            background: linear-gradient(120deg, #95a5a6, #7f8c8d);
+            box-shadow: 0 4px 6px rgba(149, 165, 166, 0.3);
+        }
+
+        .generator-item {
+            background: #f9fbfd;
+            border: 2px solid #e3e8ef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .generator-item:hover {
+            border-color: #3498db;
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .generator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .generator-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .result-box {
+            background: #f1f8ff;
+            border: 2px solid #d6e9ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 450px;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        .result-box:hover {
+            border-color: #3498db;
+            box-shadow: 0 3px 10px rgba(52, 152, 219, 0.15);
+        }
+
+        .result-box h3 {
+            color: #2980b9;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-box pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Fira Code', monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #dce5f1;
+        }
+
+        .status {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px;
+        }
+
+        .active {
+            background: #2ecc71;
+            box-shadow-color: #27ae60;
+        }
+        .inactive {
+            background: #e74c3c;
+            box-shadow-color: #c0392b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .count-badge {
+            background: #3498db;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .meta-highlight {
+            background: linear-gradient(120deg, rgba(52, 152, 219, 0.15), rgba(46, 204, 113, 0.15));
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid #a8d8ff;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .panel { padding: 20px 15px; }
+            .generator-actions { flex-direction: column; }
+            .button { width: 100%; margin-bottom: 10px; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Collaborateur de Générateurs HTML</h1>
+
+        <div class="panel">
+            <h2>1. Créer un générateur HTML</h2>
+            <textarea id="htmlCodeInput" placeholder="Collez votre code HTML ici. Il doit contenir une fonction generatePrompt(question) qui retourne un texte."></textarea>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                <button class="button" id="saveBtn">💾 Sauvegarder</button>
+                <button class="button secondary" id="testBtn">🧪 Tester</button>
+                <button class="button danger" id="clearBtn">🗑️ Effacer</button>
+                <button class="button secondary" id="exampleBtn">💡 Exemple</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>2. Vos générateurs <span class="count-badge" id="count">0</span></h2>
+            <div id="generatorList">
+                <div class="empty-state">
+                    <p>Aucun générateur créé</p>
+                    <p style="margin-top: 10px; color: #3498db;">Créez votre premier générateur en utilisant le formulaire ci-dessus</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>3. Collaborer sur une question</h2>
+            <textarea id="questionInput" placeholder="Entrez votre question ici... Exemple: Comment améliorer l'expérience utilisateur d'une application mobile ?"></textarea>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                <button class="button success" id="runBtn">🚀 Exécuter les générateurs actifs</button>
+                <button class="button success" id="collaborateBtn">✨ Créer un méta-prompt collaboratif</button>
+                <button class="button danger" id="clearResultsBtn">🧹 Réinitialiser les résultats</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>4. Résultats</h2>
+            <div class="result-box">
+                <h3>📊 Réponses des générateurs</h3>
+                <pre id="resultContent">Les résultats des générateurs apparaîtront ici...</pre>
+            </div>
+
+            <div class="result-box meta-highlight">
+                <h3>🎯 Méta-prompt collaboratif</h3>
+                <pre id="metaContent">Le méta-prompt collaboratif apparaîtra ici après avoir cliqué sur "Créer un méta-prompt"</pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== INITIALISATION =====
+        let generators = [];
+        let nextId = 1;
+
+        // ===== GESTION DES GÉNÉRATEURS =====
+        function saveGenerator() {
+            const code = document.getElementById('htmlCodeInput').value.trim();
+
+            if (!code) {
+                alert("⚠️ Veuillez entrer du code HTML");
+                return;
+            }
+
+            if (!code.includes('generatePrompt')) {
+                if (!confirm("❗ Votre code ne contient pas de fonction 'generatePrompt'. Cette fonction est requise pour que le générateur fonctionne. Continuer quand même ?")) {
+                    return;
+                }
+            }
+
+            const newGenerator = {
+                id: nextId++,
+                code: code,
+                active: true
+            };
+
+            generators.push(newGenerator);
+            updateUI();
+            document.getElementById('htmlCodeInput').value = '';
+            alert("✅ Générateur enregistré avec succès !");
+        }
+
+        function testGenerator() {
+            const code = document.getElementById('htmlCodeInput').value.trim();
+            const question = document.getElementById('questionInput').value.trim() || "Expliquez le concept de développement durable";
+
+            if (!code) {
+                alert("⚠️ Veuillez entrer du code HTML à tester");
+                return;
+            }
+
+            const tempGenerator = {
+                id: 0,
+                code: code
+            };
+
+            executeGenerator(tempGenerator, question)
+                .then(result => {
+                    document.getElementById('resultContent').textContent =
+                        `=== TEST DU GÉNÉRATEUR ===\n\n❓ Question: ${question}\n\n✅ Résultat:\n${result}`;
+                })
+                .catch(error => {
+                    document.getElementById('resultContent').textContent =
+                        `❌ ERREUR:\n${error.message}`;
+                });
+        }
+
+        function loadExample() {
+            const example = `<!-- Exemple de générateur fonctionnel -->
+<div>
+<script>
+function generatePrompt(question) {
+    return "En tant qu'expert en innovation technologique, voici mon analyse de la question:\\n\\n\\"${question}\\"\\n\\nMa réponse structurée:\\n1. Contexte et enjeux\\n2. Solutions concrètes\\n3. Bénéfices attendus\\n4. Défis potentiels et mitigation";
+}
+</script>
+</div>`;
+
+            document.getElementById('htmlCodeInput').value = example;
+        }
+
+        function clearEditor() {
+            document.getElementById('htmlCodeInput').value = '';
+        }
+
+        // ===== FONCTIONS DE GESTION =====
+        function loadGenerator(id) {
+            const generator = generators.find(g => g.id === id);
+            if (generator) {
+                document.getElementById('htmlCodeInput').value = generator.code;
+            }
+        }
+
+        function deleteGenerator(id) {
+            if (confirm("❓ Voulez-vous vraiment supprimer ce générateur ? Cette action est irréversible.")) {
+                generators = generators.filter(g => g.id !== id);
+                updateUI();
+            }
+        }
+
+        function toggleGenerator(id) {
+            const generator = generators.find(g => g.id === id);
+            if (generator) {
+                generator.active = !generator.active;
+                updateUI();
+            }
+        }
+
+        // ===== EXECUTION SÉCURISÉE =====
+        function executeGenerator(generator, question) {
+            return new Promise((resolve, reject) => {
+                try {
+                    // Créer un conteneur temporaire pour parser le HTML
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = generator.code;
+
+                    // Trouver la balise script
+                    const scriptTag = tempDiv.querySelector('script');
+                    if (!scriptTag || !scriptTag.textContent) {
+                        throw new Error("Aucun script valide trouvé dans le générateur.");
+                    }
+
+                    const scriptContent = scriptTag.textContent;
+
+                    // Créer une nouvelle fonction qui exécute le script de l'utilisateur et retourne la fonction generatePrompt
+                    const getGeneratePrompt = new Function(`${scriptContent}; return generatePrompt;`);
+
+                    // Appeler la fonction pour obtenir generatePrompt
+                    const generatePromptFn = getGeneratePrompt();
+
+                    if (typeof generatePromptFn !== 'function') {
+                        throw new Error("Fonction 'generatePrompt' non trouvée ou n'est pas une fonction valide.");
+                    }
+
+                    // Exécuter la fonction de l'utilisateur
+                    const result = generatePromptFn(question);
+
+                    if (typeof result !== 'string') {
+                        throw new Error("La fonction generatePrompt doit retourner une chaîne de caractères.");
+                    }
+
+                    resolve(result);
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        }
+
+        // ===== COLLABORATION =====
+        async function runAllGenerators() {
+            const question = document.getElementById('questionInput').value.trim();
+
+            if (!question) {
+                alert("❓ Veuillez entrer une question");
+                return;
+            }
+
+            const activeGenerators = generators.filter(g => g.active);
+            if (activeGenerators.length === 0) {
+                alert("❗ Aucun générateur actif. Activez au moins un générateur.");
+                return;
+            }
+
+            document.getElementById('resultContent').textContent = `🚀 Exécution de ${activeGenerators.length} générateur(s) en cours...\n\nQuestion: ${question}`;
+
+            try {
+                const results = [];
+                let successCount = 0;
+
+                for (const generator of activeGenerators) {
+                    try {
+                        const result = await executeGenerator(generator, question);
+                        results.push({
+                            id: generator.id,
+                            result: result,
+                            success: true
+                        });
+                        successCount++;
+                    } catch(error) {
+                        results.push({
+                            id: generator.id,
+                            result: `❌ Erreur: ${error.message}`,
+                            success: false
+                        });
+                    }
+                }
+
+                // Afficher les résultats
+                let output = `✅ Résultats de ${successCount}/${activeGenerators.length} générateurs\n`;
+                output += `❓ Question: ${question}\n\n`;
+                output += "=".repeat(60) + "\n\n";
+
+                results.forEach(r => {
+                    output += `🔹 Générateur #${r.id} [${r.success ? 'SUCCÈS' : 'ÉCHEC'}]:\n`;
+                    output += r.result + "\n\n";
+                    output += "-".repeat(60) + "\n\n";
+                });
+
+                document.getElementById('resultContent').textContent = output;
+
+            } catch(error) {
+                document.getElementById('resultContent').textContent = `❌ Erreur globale: ${error.message}`;
+            }
+        }
+
+        async function createMetaPrompt() {
+            const question = document.getElementById('questionInput').value.trim();
+
+            if (!question) {
+                alert("❓ Veuillez entrer une question");
+                return;
+            }
+
+            const activeGenerators = generators.filter(g => g.active);
+            if (activeGenerators.length < 2) {
+                alert("❗ Activez au moins 2 générateurs pour créer un méta-prompt collaboratif");
+                return;
+            }
+
+            document.getElementById('metaContent').textContent = "✨ Création du méta-prompt en cours...";
+
+            try {
+                // Exécuter tous les générateurs actifs
+                const prompts = [];
+
+                for (const generator of activeGenerators) {
+                    try {
+                        const result = await executeGenerator(generator, question);
+                        if (result && !result.includes('ERREUR') && !result.includes('Erreur')) {
+                            prompts.push({
+                                id: generator.id,
+                                prompt: result
+                            });
+                        }
+                    } catch(error) {
+                        console.error(`Erreur avec générateur #${generator.id}:`, error);
+                    }
+                }
+
+                if (prompts.length === 0) {
+                    throw new Error("Aucun générateur n'a produit un résultat valide");
+                }
+
+                // Créer le méta-prompt
+                let metaPrompt = "🧠 SYSTÈME COLLABORATIF D'EXPERTS\n";
+                metaPrompt += "=".repeat(50) + "\n\n";
+                metaPrompt += `❓ QUESTION CENTRALE: ${question}\n\n`;
+                metaPrompt += `💡 CONTEXTE: Synthèse de ${prompts.length} expertises complémentaires\n\n`;
+
+                prompts.forEach((p, index) => {
+                    metaPrompt += `🧑‍💼 EXPERT ${index + 1} (Générateur #${p.id}):\n`;
+                    metaPrompt += `"${p.prompt.replace(/\n/g, '\n   ')}"\n\n`;
+                });
+
+                metaPrompt += "=".repeat(50) + "\n\n";
+                metaPrompt += "🎯 CONSIGNE FINALE:\n";
+                metaPrompt += "Synthétisez ces perspectives en une réponse unique, innovante et complète.\n";
+                metaPrompt += "Mettez en évidence les points de convergence et les complémentarités.\n";
+                metaPrompt += "Proposez une solution intégrant les meilleures idées de chaque expert.";
+
+                document.getElementById('metaContent').textContent = metaPrompt;
+
+                // Mettre à jour le résumé
+                document.getElementById('resultContent').textContent =
+                    `✅ Méta-prompt créé avec succès !\n\n` +
+                    `❓ Question: ${question}\n` +
+                    `✅ Générateurs actifs: ${activeGenerators.length}\n` +
+                    `✨ Prompts valides: ${prompts.length}\n` +
+                    `💡 Le méta-prompt est prêt à l'emploi dans la section ci-dessous`;
+
+            } catch(error) {
+                document.getElementById('metaContent').textContent =
+                    `❌ ERREUR: ${error.message}\n\n` +
+                    `❗ Vérifiez que vos générateurs:\n` +
+                    `- Contiennent une fonction generatePrompt(question)\n` +
+                    `- Retournent une chaîne de caractères valide\n` +
+                    `- Ne contiennent pas d'erreurs JavaScript`;
+            }
+        }
+
+        function clearResults() {
+            document.getElementById('resultContent').textContent = "Les résultats des générateurs apparaîtront ici...";
+            document.getElementById('metaContent').textContent = "Le méta-prompt collaboratif apparaîtra ici après avoir cliqué sur \"Créer un méta-prompt\"";
+        }
+
+        // ===== INTERFACE UTILISATEUR =====
+        function updateUI() {
+            // Mettre à jour le compteur
+            document.getElementById('count').textContent = generators.length;
+
+            // Mettre à jour la liste des générateurs
+            const list = document.getElementById('generatorList');
+
+            if (generators.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <p>aucun générateur créé</p>
+                        <p style="margin-top: 10px; color: #3498db;">Créez votre premier générateur en utilisant le formulaire ci-dessus</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            generators.forEach(gen => {
+                const preview = gen.code.substring(0, 120).replace(/<[^>]*>?/gm, '') + (gen.code.length > 120 ? '...' : '');
+                html += `
+                    <div class="generator-item">
+                        <div class="generator-header">
+                            <div>
+                                <span class="status ${gen.active ? 'active' : 'inactive'}"></span>
+                                <strong>Générateur #${gen.id}</strong>
+                                <span style="margin-left: 10px; background: ${gen.active ? '#e3f2fd' : '#ffebee'}; color: ${gen.active ? '#1976d2' : '#c62828'}; padding: 2px 8px; border-radius: 12px; font-size: 0.85rem;">
+                                    ${gen.active ? 'ACTIF' : 'INACTIF'}
+                                </span>
+                            </div>
+                            <div class="generator-actions">
+                                <button onclick="loadGenerator(${gen.id})" class="button secondary" title="Charger dans l'éditeur">✏️ Modifier</button>
+                                <button onclick="deleteGenerator(${gen.id})" class="button danger" title="Supprimer ce générateur">🗑️ Supprimer</button>
+                                <button onclick="toggleGenerator(${gen.id})" class="button" title="${gen.active ? 'Désactiver' : 'Activer'} ce générateur">
+                                    ${gen.active ? '⏸️ Désactiver' : '▶️ Activer'}
+                                </button>
+                            </div>
+                        </div>
+                        <pre style="font-size: 14px; color: #555; margin-top: 10px; background: #f8f9fa; padding: 12px; border-radius: 6px; border-left: 3px solid #3498db;">${preview}</pre>
+                    </div>
+                `;
+            });
+            list.innerHTML = html;
+        }
+
+        // ===== ÉVÉNEMENTS =====
+        document.getElementById('saveBtn').addEventListener('click', saveGenerator);
+        document.getElementById('testBtn').addEventListener('click', testGenerator);
+        document.getElementById('clearBtn').addEventListener('click', clearEditor);
+        document.getElementById('exampleBtn').addEventListener('click', loadExample);
+        document.getElementById('runBtn').addEventListener('click', runAllGenerators);
+        document.getElementById('collaborateBtn').addEventListener('click', createMetaPrompt);
+        document.getElementById('clearResultsBtn').addEventListener('click', clearResults);
+
+        // ===== INITIALISATION INITIALE =====
+        // Ajouter un générateur d'exemple au démarrage
+        const exampleCode = `<!-- Générateur d'analyse stratégique -->
+<div>
+<script>
+function generatePrompt(question) {
+    return "En tant que consultant stratégique senior, j'analyse:\\n\\n\\"${question}\\"\\n\\nStructure de la réponse:\\n1. Diagnostic de la situation\\n2. Identification des leviers d'action\\n3. Recommandations prioritaires\\n4. Indicateurs de succès";
+}
+</script>
+</div>`;
+
+        generators.push({
+            id: nextId++,
+            code: exampleCode,
+            active: true
+        });
+
+        updateUI();
+
+        // Charger un exemple dans l'éditeur
+        document.getElementById('htmlCodeInput').value = exampleCode;
+    </script>
+</body>
+</html>
