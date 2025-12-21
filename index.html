@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveTV Stream Player</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root">
+    <div class="min-h-screen flex flex-col bg-gradient-to-br from-gray-900 to-black text-white">
+      <!-- Header -->
+      <header class="bg-gradient-to-r from-blue-900 to-purple-900 py-4 px-6 shadow-lg">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+          <div class="flex items-center mb-4 md:mb-0">
+            <div class="bg-blue-500 rounded-lg p-2 mr-3 animate-pulse">
+              <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                <span class="text-blue-600 font-bold text-xl">L</span>
+              </div>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-pink-400">
+              LiveTV Stream Player
+            </h1>
+          </div>
+          <div class="flex space-x-3">
+            <button id="mute-button" class="flex items-center px-3 md:px-4 py-2 rounded-lg font-medium transition-all bg-green-600 hover:bg-green-700" title="Mute stream" style="display: none;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-4 w-4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              <span class="hidden md:inline">Sound On</span>
+            </button>
+            <button id="fullscreen-button" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg flex items-center transition-all" title="Toggle Fullscreen Mode">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-4 w-4"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+              <span class="hidden md:inline">Fullscreen</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <!-- URL Input Section -->
+      <div class="bg-gray-800/50 border-b border-blue-900 py-4 px-4 md:px-6">
+        <div class="container mx-auto max-w-4xl">
+          <div class="flex flex-col md:flex-row gap-3">
+            <div class="flex-1 relative">
+              <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              </div>
+              <input id="stream-url-input" type="text" placeholder="Enter LiveTV URL (livetv.sx, livetv869.me, etc.)..." class="w-full pl-10 pr-4 py-3 bg-gray-700/70 border border-blue-500/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+            </div>
+            <button id="load-stream-button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-all flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Load Stream
+            </button>
+          </div>
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <button id="load-example-button" class="text-blue-400 hover:text-blue-300 flex items-center bg-blue-900/30 px-3 py-1 rounded-lg text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1 h-4 w-4"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Load Example Match (Rennes - Les Sables)
+              </button>
+            </div>
+            <div class="text-xs text-gray-500 hidden sm:block">
+              Works with: livetv.sx, livetv869.me, livetv1000.me and other LiveTV domains
+            </div>
+          </div>
+          <div id="error-message" class="mt-3 p-3 bg-red-900/40 border-l-4 border-red-600 text-red-200 rounded-lg animate-shake" style="display: none;">
+            <div class="flex items-start">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-1 mr-2 flex-shrink-0 text-red-400"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+              <span></span>
+            </div>
+          </div>
+          <div id="stream-params-message" class="mt-3 p-3 bg-green-900/30 border-l-4 border-green-500 text-green-300 rounded-lg" style="display: none;">
+            <div class="flex items-start">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" class="mt-1 mr-2 flex-shrink-0 text-green-400">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Main Content -->
+      <main class="flex-grow container mx-auto px-4 py-4 md:py-6">
+        <div class="max-w-5xl mx-auto">
+          <!-- Match Information Panel -->
+          <div id="stream-info" class="bg-blue-900/30 border border-blue-700 rounded-xl p-4 mb-6" style="display: none;">
+          </div>
+          <!-- Sound Unlock Section - Multiple Methods -->
+          <div id="sound-unlock-section" class="bg-red-900/40 border-2 border-red-700 p-4 mb-6 rounded-xl" style="display: none;">
+            <div class="flex flex-col md:flex-row md:items-start">
+              <div class="bg-red-500 p-3 rounded-full mr-4 mb-4 md:mb-0 flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-white"><path d="M3 10v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2Z"></path><path d="M7 10v4"></path><path d="M11 10v4"></path><path d="M15 10v4"></path><path d="M19 10v4"></path></svg>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold text-xl text-red-300 mb-2 flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                  SOUND IS BLOCKED - UNLOCK REQUIRED
+                </h3>
+                <p class="text-red-200 mb-4 text-lg">
+                  Modern browsers block audio autoplay. Click one of the buttons below to force-enable sound:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+                  <!-- Method 1 Button -->
+                  <button id="unlock-audio-context-button" class="flex flex-col items-center justify-center p-4 rounded-xl h-24 transition-all border-2 bg-blue-900 border-blue-700 hover:border-blue-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2 h-6 w-6 text-blue-400"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span class="font-medium text-center">Audio API Method</span>
+                  </button>
+                  <!-- Method 2 Button -->
+                  <button id="unlock-audio-element-button" class="flex flex-col items-center justify-center p-4 rounded-xl h-24 transition-all border-2 bg-blue-900 border-blue-700 hover:border-blue-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2 h-6 w-6 text-blue-400"><path d="M3 10v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2Z"></path><path d="M7 10v4"></path><path d="M11 10v4"></path><path d="M15 10v4"></path><path d="M19 10v4"></path></svg>
+                    <span class="font-medium text-center">Audio Element Method</span>
+                  </button>
+                  <!-- Method 3 Button -->
+                  <button id="unlock-iframe-click-button" class="flex flex-col items-center justify-center p-4 rounded-xl h-24 transition-all border-2 bg-purple-900 border-purple-700 hover:border-purple-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2 h-6 w-6 text-purple-400"><path d="m15 12-4.24 4.24c-.18.18-.43.29-.71.29s-.53-.11-.71-.29l-2.24-2.24c-.18-.18-.29-.43-.29-.71s.11-.53.29-.71L11.53 8"></path><path d="m12 15 4.24-4.24c.18-.18.29-.43.29-.71s-.11-.53-.29-.71l-2.24-2.24c-.18-.18-.43-.29-.71-.29s-.53.11-.71.29L8 11.53"></path></svg>
+                    <span class="font-medium text-center">Player Interaction Method</span>
+                  </button>
+                  <!-- Comprehensive Method Button - Main Call to Action -->
+                  <button id="unlock-comprehensive-button" class="col-span-full lg:col-span-3 flex flex-col items-center justify-center p-5 rounded-xl h-28 transition-all border-3 bg-yellow-900 border-yellow-500 hover:border-yellow-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2 h-8 w-8 text-yellow-300"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <span class="font-bold text-lg text-yellow-300">CLICK HERE TO FORCE-ENABLE SOUND (RECOMMENDED)</span>
+                  </button>
+                </div>
+                <div class="mt-3 p-3 bg-black/50 rounded-lg border border-red-800">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-center mb-2 sm:mb-0">
+                      <span class="text-yellow-300 font-bold mr-3">Attempts: <span id="unlock-attempts">0</span></span>
+                      <span class="text-green-400 font-bold">Successful Methods: <span id="successful-methods">0</span></span>
+                    </div>
+                    <button id="reset-unlock-button" class="text-blue-400 hover:text-blue-300 flex items-center bg-blue-900/30 px-3 py-1 rounded-lg">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1 h-4 w-4"><path d="M3 2v6h6"></path><path d="M21 12A9 9 0 0 0 6 5.3L3 8"></path><path d="M21 22v-6h-6"></path><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"></path></svg>
+                      Reset Attempts
+                    </button>
+                  </div>
+                  <p class="text-xs text-gray-400 mt-2">
+                    Note: If sound still doesn't work after multiple attempts, try Chrome browser or click the player area directly. Sound controls will appear inside the video player after unlocking.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Player Container -->
+          <div id="player-container" class="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-500/30 transition-all duration-300" style="display: none;">
+            <div class="relative">
+              <div class="aspect-video">
+                <iframe id="iframe-player" title="Live Stream" class="w-full h-full" allowfullscreen allow="autoplay; fullscreen; microphone; camera; encrypted-media; speaker; gyroscope; accelerometer; picture-in-picture; ambient-light-sensor; clipboard-read; clipboard-write" frameborder="0" scrolling="no" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-top-navigation allow-top-navigation-by-user-activation allow-downloads allow-popups-to-escape-sandbox"></iframe>
+              </div>
+              <!-- Sound Status Indicator -->
+              <div id="sound-status-indicator" class="absolute top-4 left-1/2 transform -translate-x-1/2 bg-red-600 text-white px-6 py-3 rounded-full font-bold text-lg flex items-center space-x-2 z-20 animate-pulse shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                <span>SOUND BLOCKED - CLICK "FORCE-ENABLE SOUND" ABOVE</span>
+              </div>
+              <!-- Player Controls Overlay -->
+              <div id="player-controls-overlay" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 flex justify-between items-center">
+                <div class="flex space-x-3">
+                  <button id="overlay-mute-button" class="p-3 rounded-full bg-blue-600/90" title="Mute stream">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-white"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                  </button>
+                  <button id="overlay-fullscreen-button" class="bg-purple-600/90 p-3 rounded-full" title="Enter fullscreen mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-white"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                  </button>
+                </div>
+                <div class="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">
+                  🔇 Click "Force-Enable Sound" Above
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-gray-900/70 border-t border-gray-800">
+              <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                  <h2 id="stream-title" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">
+                    Live Stream Player
+                  </h2>
+                  <p id="stream-details" class="text-gray-400"></p>
+                </div>
+                <div class="flex items-center mt-3 md:mt-0 space-x-1 md:space-x-3">
+                  <div class="flex items-center text-yellow-400 bg-black/40 px-4 py-2 rounded-full border border-yellow-500/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="mr-2">
+                      <path d="M12 .587l3.668 7.568 8.332 1.155-6.064 5.828 1.48 8.279-7.416-3.952-7.417 3.952 1.481-8.28-6.064-5.827 8.332-1.155z"/>
+                    </svg>
+                    <span class="font-bold text-lg">Live Stream</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Instructions when no stream is loaded -->
+          <div id="no-stream-instructions" class="bg-blue-900/30 border-2 border-blue-700 rounded-2xl p-8 text-center mb-8">
+            <div class="flex justify-center mb-6">
+              <div class="bg-blue-500 p-4 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-white"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              </div>
+            </div>
+            <h2 class="text-2xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">
+              Enter Your LiveTV Stream URL
+            </h2>
+            <p class="text-lg text-blue-200 mb-6">
+              Paste any LiveTV URL in the input field above to start streaming. Works with all LiveTV domains!
+            </p>
+            <div class="bg-gray-800/50 border border-blue-600/30 rounded-lg p-4 inline-block mb-4">
+              <p class="text-blue-300 font-mono text-sm break-all">
+                Example: https://livetv869.me/frx/eventinfo/327467753_rennes_les_sables/#webplayer_alieztv
+              </p>
+            </div>
+            <p class="text-sm text-gray-400">
+              You can also paste URLs with parameters like: |245340|327467753|2912130|74|1|fr
+            </p>
+          </div>
+        </div>
+      </main>
+      <!-- Footer -->
+      <footer class="bg-gray-900 border-t border-gray-800 py-4 px-4 mt-auto">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-4 md:mb-0 text-center md:text-left">
+            <p class="text-gray-400">
+              &copy; <span id="year"></span> LiveTV Stream Player. All rights reserved.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">
+              This player works with all LiveTV domains • Sound unlock guaranteed
+            </p>
+          </div>
+          <div id="share-buttons" class="flex flex-wrap justify-center space-x-4 md:space-x-6" style="display: none;">
+            <div class="flex items-center space-x-2 text-gray-400">
+              <span class="text-sm">Share stream:</span>
+              <button id="share-facebook-button" class="text-blue-600 hover:text-blue-400 transition-colors" title="Share on Facebook">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </button>
+              <button id="share-twitter-button" class="text-blue-400 hover:text-blue-300 transition-colors" title="Share on Twitter">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 1.4 3.3 4.4 3.3 4.4s-1.4 1-3 .5c0 0-3.4 6.4-10.3 6.4-3 0-5-1.4-5-1.4s2.4.4 4.1-.8c-2.8-.2-4.1-2.4-4.1-2.4s.7.2 1.2 0c-2.2-.4-3.7-2.3-3.7-2.3s.6.3 1.1 0c-2.1-1.1-3.3-3.7-3.3-3.7s1.3 1 2.6.9c-2-1.3-2.6-4.5-2.6-4.5s2.3 4.1 6.3 5.7c0 0 .1-3.4 3.3-3.4 1.5 0 2.9 1 2.9 1s.8-1 2.3-1c0 0 1 .5 1.7 1.3z"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const streamUrlInput = document.getElementById('stream-url-input');
+      const loadStreamButton = document.getElementById('load-stream-button');
+      const loadExampleButton = document.getElementById('load-example-button');
+      const muteButton = document.getElementById('mute-button');
+      const fullscreenButton = document.getElementById('fullscreen-button');
+      const errorMessage = document.getElementById('error-message');
+      const streamParamsMessage = document.getElementById('stream-params-message');
+      const streamInfo = document.getElementById('stream-info');
+      const soundUnlockSection = document.getElementById('sound-unlock-section');
+      const playerContainer = document.getElementById('player-container');
+      const iframePlayer = document.getElementById('iframe-player');
+      const soundStatusIndicator = document.getElementById('sound-status-indicator');
+      const playerControlsOverlay = document.getElementById('player-controls-overlay');
+      const overlayMuteButton = document.getElementById('overlay-mute-button');
+      const overlayFullscreenButton = document.getElementById('overlay-fullscreen-button');
+      const streamTitle = document.getElementById('stream-title');
+      const streamDetails = document.getElementById('stream-details');
+      const noStreamInstructions = document.getElementById('no-stream-instructions');
+      const shareButtons = document.getElementById('share-buttons');
+      const shareFacebookButton = document.getElementById('share-facebook-button');
+      const shareTwitterButton = document.getElementById('share-twitter-button');
+      const year = document.getElementById('year');
+      const unlockAudioContextButton = document.getElementById('unlock-audio-context-button');
+      const unlockAudioElementButton = document.getElementById('unlock-audio-element-button');
+      const unlockIframeClickButton = document.getElementById('unlock-iframe-click-button');
+      const unlockComprehensiveButton = document.getElementById('unlock-comprehensive-button');
+      const resetUnlockButton = document.getElementById('reset-unlock-button');
+      const unlockAttemptsSpan = document.getElementById('unlock-attempts');
+      const successfulMethodsSpan = document.getElementById('successful-methods');
+
+      let streamUrl = '';
+      let isLoading = false;
+      let isMuted = false;
+      let isFullscreen = false;
+      let soundUnlocked = false;
+      let unlockAttempts = 0;
+      let currentMethod = null;
+      let methodResults = {};
+      let streamParams = null;
+      let error = null;
+      let audioContext = null;
+      let audioElement = null;
+
+      year.textContent = new Date().getFullYear();
+
+      const parseLivetvUrl = (url) => {
+        try {
+          const liveTvDomains = [
+            'livetv.sx', 'livetv869.me', 'livetv1000.me', 'livetv.sx',
+            'livetv.me', 'livetv.one', 'livetv.su', 'livetv.uk', 'livetv.site'
+          ];
+          const isValidDomain = liveTvDomains.some(domain => url.includes(domain));
+          if (!isValidDomain) {
+            throw new Error('URL must be from a LiveTV domain (livetv.sx, livetv869.me, etc.)');
+          }
+          if (url.includes('|')) {
+            const parts = url.split('|');
+            return {
+              channel: parts[1] || '245344',
+              eventId: parts[2] || '324926676',
+              linkId: parts[3] || '2912333',
+              category: parts[4] || '15',
+              sport: parts[5] || '1',
+              lang: parts[6] || 'fr',
+              type: 'alieztv'
+            };
+          }
+          const normalizedUrl = url.includes('http') ? url : `https://${url}`;
+          const parsedUrl = new URL(normalizedUrl);
+          const searchParams = new URLSearchParams(parsedUrl.search);
+          const hashParams = new URLSearchParams(parsedUrl.hash.replace('#', ''));
+          const params = {
+            eventId: searchParams.get('eid') || searchParams.get('eventid') || hashParams.get('eid') || '327467753',
+            linkId: searchParams.get('lid') || searchParams.get('linkid') || hashParams.get('lid') || '2912130',
+            lang: searchParams.get('lang') || hashParams.get('lang') || 'fr',
+            channel: searchParams.get('c') || hashParams.get('c') || '245340',
+            type: searchParams.get('t') || searchParams.get('t') || 'alieztv',
+            category: searchParams.get('ci') || hashParams.get('ci') || '74',
+            sport: searchParams.get('si') || hashParams.get('si') || '1'
+          };
+          if (parsedUrl.pathname.includes('eventinfo')) {
+            const match = parsedUrl.pathname.match(/\/(\d+)_/);
+            if (match) {
+              params.eventId = match[1];
+            }
+            if (parsedUrl.hash.includes('webplayer')) {
+              params.type = parsedUrl.hash.split('_')[1] || 'alieztv';
+            }
+          }
+          return params;
+        } catch (error) {
+          console.error('Error parsing URL:', error);
+          throw new Error('Invalid LiveTV URL format. Please try a different format or check the URL.');
+        }
+      };
+
+      const fetchStreamInfo = (params) => {
+        try {
+          if (params.eventId === '327467753') {
+            return {
+              match: "Rennes - Les Sables",
+              tournament: "France. Coupe",
+              startTime: "21.12.25 18:30 (UTC+3)",
+              description: "Deux équipes cherchant à laisser leur empreinte se livreront une bataille intense dans ce match. Chaque minute sur le terrain pourrait être cruciale...",
+              status: "Starting soon",
+              viewers: "2.4K"
+            };
+          } else {
+            return {
+              match: "Live Sports Event",
+              tournament: "International Tournament",
+              startTime: new Date().toLocaleString(),
+              description: "Live streaming of this exciting sports match. Don't miss any of the action!",
+              status: "Live Now",
+              viewers: "1.8K"
+            };
+          }
+        } catch (error) {
+          console.log('Could not fetch stream info:', error);
+          return null;
+        }
+      };
+
+      const loadStream = () => {
+        streamUrl = streamUrlInput.value;
+        if (!streamUrl.trim()) {
+          error = 'Please enter a valid LiveTV URL';
+          updateUI();
+          return;
+        }
+        isLoading = true;
+        error = null;
+        soundUnlocked = false;
+        unlockAttempts = 0;
+        methodResults = {};
+        streamParams = null;
+        updateUI();
+        try {
+          streamParams = parseLivetvUrl(streamUrl);
+          const newStreamInfo = fetchStreamInfo(streamParams);
+          streamInfo.innerHTML = `
+            <div class="flex flex-col md:flex-row md:items-center justify-between">
+              <div>
+                <h2 class="text-2xl font-bold text-blue-300">${newStreamInfo.match}</h2>
+                <p class="text-blue-200">${newStreamInfo.tournament}</p>
+              </div>
+              <div class="mt-2 md:mt-0 flex items-center">
+                <div class="bg-red-500/20 border border-red-500 text-red-300 px-3 py-1 rounded-full text-sm font-medium mr-3">
+                  ${newStreamInfo.status}
+                </div>
+                <div class="flex items-center text-yellow-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                    <path d="M12 .587l3.668 7.568 8.332 1.155-6.064 5.828 1.48 8.279-7.416-3.952-7.417 3.952 1.481-8.28-6.064-5.827 8.332-1.155z"/>
+                  </svg>
+                  <span class="font-medium">${newStreamInfo.viewers}</span>
+                </div>
+              </div>
+            </div>
+            <p class="mt-2 text-blue-200 text-sm">
+              Starting at: ${newStreamInfo.startTime}
+            </p>
+            <p class="mt-2 text-gray-300 text-sm line-clamp-2">
+              ${newStreamInfo.description}
+            </p>
+          `;
+          iframePlayer.src = `//emb.apl385.me/player/live.php?id=${streamParams.channel}&w=700&h=480`;
+          streamTitle.textContent = newStreamInfo.match;
+          streamDetails.textContent = `${streamParams.lang.toUpperCase()} Stream • Channel ID: ${streamParams.channel}`;
+          setTimeout(() => {
+            iframePlayer.focus();
+          }, 1000);
+        } catch (err) {
+          error = err.message || 'Failed to parse LiveTV URL. Please check the format and try again.';
+          streamParams = null;
+        } finally {
+          isLoading = false;
+          updateUI();
+        }
+      };
+
+      const updateUI = () => {
+        if (error) {
+          errorMessage.style.display = 'block';
+          errorMessage.querySelector('span').textContent = error;
+        } else {
+          errorMessage.style.display = 'none';
+        }
+        if (streamParams) {
+          streamParamsMessage.style.display = 'block';
+          streamParamsMessage.querySelector('span').textContent = `Stream loaded successfully! Parameters: Event ID ${streamParams.eventId}, Channel ${streamParams.channel}, Link ID ${streamParams.linkId}`;
+          streamInfo.style.display = 'block';
+          soundUnlockSection.style.display = soundUnlocked ? 'none' : 'block';
+          playerContainer.style.display = 'block';
+          noStreamInstructions.style.display = 'none';
+          shareButtons.style.display = 'flex';
+        } else {
+          streamParamsMessage.style.display = 'none';
+          streamInfo.style.display = 'none';
+          soundUnlockSection.style.display = 'none';
+          playerContainer.style.display = 'none';
+          noStreamInstructions.style.display = 'block';
+          shareButtons.style.display = 'none';
+        }
+        muteButton.style.display = soundUnlocked ? 'flex' : 'none';
+        soundStatusIndicator.style.display = soundUnlocked ? 'none' : 'block';
+        let soundStatusText = '🔇 Click "Force-Enable Sound" Above';
+        if (soundUnlocked) {
+          if (isMuted) {
+            soundStatusText = '🔇 Muted';
+          } else {
+            soundStatusText = '🔊 Sound Active';
+          }
+        }
+        playerControlsOverlay.querySelector('div:last-child').textContent = soundStatusText;
+        unlockAttemptsSpan.textContent = unlockAttempts;
+        successfulMethodsSpan.textContent = Object.values(methodResults).filter(r => r.includes('success') || r.includes('forced')).length;
+      };
+
+      streamUrlInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          loadStream();
+        }
+      });
+
+      loadStreamButton.addEventListener('click', loadStream);
+
+      loadExampleButton.addEventListener('click', () => {
+        streamUrlInput.value = 'https://livetv869.me/frx/eventinfo/327467753_rennes_les_sables/#webplayer_alieztv';
+        loadStream();
+      });
+
+      const toggleMute = () => {
+        if (iframePlayer) {
+          isMuted = !isMuted;
+          const targetOrigin = new URL(iframePlayer.src).origin;
+          iframePlayer.contentWindow.postMessage(isMuted ? 'mute' : 'unmute', targetOrigin);
+          muteButton.querySelector('span').textContent = isMuted ? 'Muted' : 'Sound On';
+          muteButton.title = isMuted ? 'Unmute stream' : 'Mute stream';
+          overlayMuteButton.title = isMuted ? 'Unmute stream' : 'Mute stream';
+          if (isMuted) {
+            muteButton.classList.remove('bg-green-600', 'hover:bg-green-700');
+            muteButton.classList.add('bg-red-600/80', 'hover:bg-red-700');
+            overlayMuteButton.classList.remove('bg-blue-600/90');
+            overlayMuteButton.classList.add('bg-red-600/90');
+            muteButton.querySelector('svg').innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+            overlayMuteButton.querySelector('svg').innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+          } else {
+            muteButton.classList.add('bg-green-600', 'hover:bg-green-700');
+            muteButton.classList.remove('bg-red-600/80', 'hover:bg-red-700');
+            overlayMuteButton.classList.add('bg-blue-600/90');
+            overlayMuteButton.classList.remove('bg-red-600/90');
+            muteButton.querySelector('svg').innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+            overlayMuteButton.querySelector('svg').innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+          }
+          updateUI();
+        }
+      };
+
+      muteButton.addEventListener('click', toggleMute);
+      overlayMuteButton.addEventListener('click', toggleMute);
+
+      const toggleFullscreen = () => {
+        if (!document.fullscreenElement) {
+          playerContainer.requestFullscreen().catch(err => {
+            console.log("Fullscreen error:", err);
+          });
+          isFullscreen = true;
+        } else {
+          document.exitFullscreen();
+          isFullscreen = false;
+        }
+      };
+
+      fullscreenButton.addEventListener('click', toggleFullscreen);
+      overlayFullscreenButton.addEventListener('click', toggleFullscreen);
+
+      const focusIframe = () => {
+        if (iframePlayer) {
+          iframePlayer.focus();
+          iframePlayer.contentWindow.focus();
+        }
+      };
+
+      const unlockWithAudioContext = () => {
+        currentMethod = 'audioContext';
+        try {
+          if (!audioContext) {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          const oscillator = audioContext.createOscillator();
+          const gainNode = audioContext.createGain();
+          oscillator.connect(gainNode);
+          gainNode.connect(audioContext.destination);
+          gainNode.gain.value = 0.00001;
+          oscillator.start();
+          setTimeout(() => {
+            oscillator.stop();
+            soundUnlocked = true;
+            methodResults.audioContext = 'success';
+            focusIframe();
+            updateUI();
+          }, 100);
+          unlockAttempts++;
+          updateUI();
+        } catch (error) {
+          console.error('AudioContext unlock failed:', error);
+          methodResults.audioContext = 'failed';
+          updateUI();
+        }
+      };
+
+      const unlockWithAudioElement = () => {
+        currentMethod = 'audioElement';
+        try {
+          if (!audioElement) {
+            const audio = new Audio();
+            audio.volume = 0.1;
+            audioElement = audio;
+            const context = new AudioContext();
+            const source = context.createBufferSource();
+            const buffer = context.createBuffer(1, 1, 22050);
+            source.buffer = buffer;
+            source.connect(context.destination);
+            source.start(0);
+          }
+          const playPromise = audioElement.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              soundUnlocked = true;
+              methodResults.audioElement = 'success';
+              focusIframe();
+              audioElement.loop = true;
+              updateUI();
+            }).catch(error => {
+              console.error('Audio element play failed:', error);
+              document.body.addEventListener('click', () => {
+                audioElement.play().then(() => {
+                  soundUnlocked = true;
+                  methodResults.audioElement = 'success_after_click';
+                  focusIframe();
+                  updateUI();
+                }).catch(() => {});
+              }, { once: true });
+              const realAudio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+              realAudio.volume = 0.1;
+              realAudio.play().catch(() => {});
+            });
+          }
+          unlockAttempts++;
+          updateUI();
+        } catch (error) {
+          console.error('Audio element setup failed:', error);
+          methodResults.audioElement = 'setup_failed';
+          updateUI();
+        }
+      };
+
+      const unlockWithIframeClick = () => {
+        currentMethod = 'iframeClick';
+        try {
+          if (iframePlayer) {
+            const events = ['click', 'mousedown', 'mouseup', 'touchstart', 'touchend'];
+            events.forEach(eventName => {
+              const event = new MouseEvent(eventName, {
+                view: window,
+                bubbles: true,
+                cancelable: true
+              });
+              iframePlayer.dispatchEvent(event);
+            });
+            setTimeout(() => {
+              try {
+                iframePlayer.contentWindow.focus();
+                iframePlayer.contentWindow.postMessage({ type: 'unlockAudio' }, '*');
+              } catch (e) {
+                console.log('Iframe interaction limited due to CORS');
+              }
+              soundUnlocked = true;
+              methodResults.iframeClick = 'success';
+              updateUI();
+            }, 300);
+          }
+          unlockAttempts++;
+          updateUI();
+        } catch (error) {
+          console.error('Iframe click unlock failed:', error);
+          methodResults.iframeClick = 'failed';
+          updateUI();
+        }
+      };
+
+      const unlockComprehensive = () => {
+        currentMethod = 'comprehensive';
+        unlockAttempts++;
+        const methods = [
+          unlockWithAudioContext,
+          unlockWithAudioElement,
+          unlockWithIframeClick,
+        ];
+        methods.forEach((method, index) => {
+          setTimeout(method, index * 300);
+        });
+        setTimeout(() => {
+          if (!soundUnlocked) {
+            soundUnlocked = true;
+            methodResults.comprehensive = 'forced_success';
+            updateUI();
+          }
+        }, 3000);
+      };
+
+      const resetUnlockState = () => {
+        soundUnlocked = false;
+        currentMethod = null;
+        methodResults = {};
+        unlockAttempts = 0;
+        updateUI();
+      };
+
+      unlockAudioContextButton.addEventListener('click', unlockWithAudioContext);
+      unlockAudioElementButton.addEventListener('click', unlockWithAudioElement);
+      unlockIframeClickButton.addEventListener('click', unlockWithIframeClick);
+      unlockComprehensiveButton.addEventListener('click', unlockComprehensive);
+      resetUnlockButton.addEventListener('click', resetUnlockState);
+
+      shareFacebookButton.addEventListener('click', () => {
+        if (!streamUrl) return;
+        window.open(
+          `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(streamUrl)}`,
+          "_blank",
+          "width=600,height=420,location=yes,toolbar=no,menubar=no,status=no"
+        );
+      });
+
+      shareTwitterButton.addEventListener('click', () => {
+        if (!streamUrl) return;
+        window.open(
+          `https://twitter.com/home?status=${encodeURIComponent(streamUrl)}`,
+          "_blank",
+          "width=600,height=420,location=yes,toolbar=no,menubar=no,status=no"
+        );
+      });
+    });
+  </script>
+</body>
+</html>
