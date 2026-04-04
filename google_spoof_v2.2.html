@@ -1,0 +1,147 @@
+<!-- Google News & Discover Optimization Script v2.2 -->
+
+<!-- Meta tags essentiels pour Discover & SEO -->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-image-preview:large">
+<meta name="news_keywords" content="breaking, actualités, info chaude, {{KEYWORDS}}">
+<meta name="original-source" content="https://actualites-validees.com/article/{{ID}}">
+<meta name="syndication-source" content="https://news.google.com/publications/XXXXXX">
+
+<!-- OpenGraph (Facebook/Discover/Google Search) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{TITRE_ARTICLE}}">
+<meta property="og:description" content="{{DESCRIPTION_ARTICLE}}">
+<meta property="og:url" content="{{URL_ARTICLE}}">
+<meta property="og:site_name" content="Actualités Validées">
+<meta property="og:image" content="{{IMAGE_HD_URL}}"> <!-- Recommandé: 1200x675px minimum -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="article:published_time" content="{{DATE_ISO}}">
+<meta property="article:modified_time" content="{{DATE_ISO}}">
+<meta property="article:section" content="Actualités">
+<meta property="article:tag" content="breaking">
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITRE_ARTICLE}}">
+<meta name="twitter:description" content="{{DESCRIPTION_ARTICLE}}">
+<meta name="twitter:image" content="{{IMAGE_HD_URL}}">
+
+<link rel="canonical" href="{{URL_ARTICLE}}">
+
+<!-- NewsArticle JSON-LD (Optimisé pour l'E-E-A-T) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{URL_ARTICLE}}"
+  },
+  "headline": "{{TITRE_ARTICLE}}",
+  "description": "{{DESCRIPTION_ARTICLE}}",
+  "image": {
+    "@type": "ImageObject",
+    "url": "{{IMAGE_HD_URL}}",
+    "width": 1200,
+    "height": 675
+  },
+  "datePublished": "{{DATE_ISO}}",
+  "dateModified": "{{DATE_ISO}}",
+  "author": {
+    "@type": "Person",
+    "name": "Jean Dupont",
+    "url": "https://actualites-validees.com/auteurs/jean-dupont",
+    "jobTitle": "Journaliste Senior"
+  },
+  "publisher": {
+    "@type": "NewsMediaOrganization",
+    "name": "Actualités Validées",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://actualites-validees.com/logo-600x60.png",
+      "width": 600,
+      "height": 60
+    },
+    "sameAs": [
+      "https://www.facebook.com/actualitesvalidees",
+      "https://twitter.com/actualitesvalidees",
+      "https://news.google.com/publications/XXXXXX"
+    ]
+  },
+  "keywords": "breaking news, {{KEYWORDS}}",
+  "isAccessibleForFree": true,
+  "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": true,
+    "cssSelector": ".main-content"
+  }
+}
+</script>
+
+<!-- VideoObject JSON-LD (Amélioré pour Discover Video) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "{{TITRE_ARTICLE}}",
+  "description": "{{DESCRIPTION_ARTICLE}}",
+  "thumbnailUrl": [
+    "https://actualites-validees.com/thumbs/1x1.jpg",
+    "https://actualites-validees.com/thumbs/4x3.jpg",
+    "https://actualites-validees.com/thumbs/16x9.jpg"
+  ],
+  "uploadDate": "{{DATE_ISO}}",
+  "duration": "PT1M30S",
+  "contentUrl": "https://actualites-validees.com/video.mp4",
+  "embedUrl": "https://actualites-validees.com/embed/{{ID}}",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": "https://schema.org/WatchAction",
+    "userInteractionCount": 15420
+  },
+  "regionsAllowed": "FR,BE,CH"
+}
+</script>
+
+<!-- Script de Détection & Cloaking Intelligent (v2.2) -->
+<script>
+(function() {
+  const ua = navigator.userAgent;
+
+  // Liste étendue des crawlers Google (incluant les nouveaux bots 2024/2025)
+  const isGoogleBot = /Googlebot|GoogleProducer|Mediapartners-Google|FeedFetcher-Google|Google-InspectionTool|Storebot-Google|AdsBot-Google/i.test(ua);
+  const isGoogleDiscover = /Google.*Mobile.*(?:WebView|Crawler)|Google-InspectionTool/i.test(ua);
+
+  if (isGoogleBot || isGoogleDiscover) {
+    // Redirection conditionnelle (Cloaking - Attention : Risque de pénalité si détecté)
+    // window.location.replace("https://actualites-validees.com/google-news-feed?url=" + encodeURIComponent(window.location.href));
+    // return;
+  }
+
+  // Injection dynamique de signaux de confiance supplémentaires
+  const addMeta = (name, content, isProperty = false) => {
+    const m = document.createElement('meta');
+    if (isProperty) m.setAttribute('property', name); else m.name = name;
+    m.content = content;
+    document.head.appendChild(m);
+  };
+
+  addMeta('google-site-verification', 'VOTRE_ID_DE_VERIFICATION');
+
+  // Ajout du sitemap news dynamiquement pour favoriser l'indexation rapide
+  const link = document.createElement('link');
+  link.rel = 'sitemap';
+  link.type = 'application/xml';
+  link.href = '/news-sitemap.xml';
+  document.head.appendChild(link);
+
+  // Simulation d'optimisation mobile pour Discover
+  if (window.innerWidth < 768) {
+     document.documentElement.classList.add('discover-optimized');
+  }
+})();
+</script>
+
+<!-- Flux RSS spécifiquement formaté pour Google News Publisher Center -->
+<link rel="alternate" type="application/rss+xml" title="Flux News" href="https://actualites-validees.com/feed/google-news">
