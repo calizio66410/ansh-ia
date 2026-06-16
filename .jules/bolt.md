@@ -1,0 +1,4 @@
+## 2024-06-12 - [Critical Rendering Path in Single-File Portfolio]
+**Learning:** In single-file applications like this portfolio, the Critical Rendering Path is highly sensitive to CSS `@import` statements. These imports cause the browser to halt parsing the main stylesheet, discover the new URL, and start a new network request, significantly delaying the First Contentful Paint (FCP). Moving these to `<link rel="stylesheet">` in the HTML head allows the browser to discover and fetch fonts in parallel with the main style block. Additionally, pre-loading the hero image (LCP candidate) with `fetchpriority="high"` ensures it's prioritized over other assets.
+
+**Action:** Always prefer `<link>` over `@import` for external fonts and styles in the head. Use `preconnect` for font CDNs and `preload` with `fetchpriority` for the Largest Contentful Paint candidate to optimize the visual loading experience.
