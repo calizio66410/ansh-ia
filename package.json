@@ -1,0 +1,17 @@
+{
+  "name": "drstarck-portfolio",
+  "version": "1.0.0",
+  "description": "Cedric Jeanjean (Dr.Starck) - Deep Tech Portfolio 2026",
+  "scripts": {
+    "test": "echo \"No tests specified for static portfolio\" && exit 0"
+  },
+  "keywords": [
+    "deep-tech",
+    "portfolio",
+    "ia",
+    "trading"
+  ],
+  "author": "Cedric Jeanjean",
+  "license": "ISC",
+  "dependencies": {}
+}
